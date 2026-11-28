@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "stage": 223,
+  "status": "LOCAL_CPU_VALIDATION_REAL_SERVER_PENDING",
+  "tests": 3,
+  "seconds": 134.559,
+  "earlier_full_workflow_seconds": 144.44,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "cpu_fixture": {
+    "sources": 4,
+    "folds": 2,
+    "seeds": 2,
+    "arms": 3,
+    "models": 12,
+    "updates": 3072,
+    "readout_records": 96,
+    "real_center": true,
+    "feature_dimension": 8,
+    "search_grid_side": 4,
+    "cuda_forbidden": true,
+    "localization_detached_adapter_exact": true,
+    "joint_quality_gradient_to_adapter_positive": true,
+    "detached_quality_gradient_zero": true,
+    "frozen_native_unchanged": true,
+    "forward_call_accounting_hooks": true,
+    "checkpoint_resume": true,
+    "held_training_rejected": true,
+    "result_tamper_rejected": true
+  },
+  "evidence_binding": {
+    "reviewed_stage222_packet": true,
+    "source208_runtime": true,
+    "same_model_uuid_change_allowed": true,
+    "changed_resume_uuid_rejected": true,
+    "changed_model_rejected": true
+  },
+  "files": {
+    "tools/stage223_quality_model.py": "ee19afd356c8943b42e3dd977a5b446d5d93d12677a86225cc444b4a1891744a",
+    "tools/stage223_quality_experiment.py": "4eefced7455e273d18bc6d86d2a84b498e4ac34a850bb1b9fe16120595949ef8",
+    "tools/test_stage223_quality_gradient.py": "522dad47558fc4a66574d65d59265ec6dc1a150626100a3dae5191d449e2715d",
+    "tools/run_stage223_quality_gradient.sh": "d5ca048eb898018383bcb0da1e9463bb41f999b2e193db78dc316452a2429ae3",
+    "docs/experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md": "87a9cbe2691730b816f40556548ebae7582ac5f05db2897349ed7219ab41cbda"
+  },
+  "limitations": [
+    "Synthetic four-source frozen prefix banks and small CPU CENTER, not real UAV tracking gains.",
+    "Real Stage-194/207 physical bank validation and GPU training remain server-side pending.",
+    "No new images or full-video AUC evaluated on this host.",
+    "Protocol frame-lineage clarification added after behavioral tests; no computation changed."
+  ]
+}

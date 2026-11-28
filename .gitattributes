@@ -325,3 +325,9 @@ tools/stage222_localization_evidence.py text eol=lf
 tools/test_stage222_localization_evidence.py text eol=lf
 tools/run_stage222_localization_evidence.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE222_LOCALIZATION_EVIDENCE.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage222_results_20261128T163715Z_495089.txt -text
+tools/stage223_quality_model.py text eol=lf
+tools/stage223_quality_experiment.py text eol=lf
+tools/test_stage223_quality_gradient.py text eol=lf
+tools/run_stage223_quality_gradient.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md text eol=lf

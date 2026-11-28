@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-223空间质量梯度路径对照已实现，真实GPU缓存训练待运行。同初值/数据/预算比较原定位、分离质量、联合质量；分组clip保证分离组不间接改适配器，实测梯度与调用。38源双seed12模型3072更新，固定194/207原生父框，0新图像/完整轨迹。3项真实CPU CENTER合成测试通过；总体进度、后台和八表TXT，未观察真实新收益。 [协议与运行](experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md) · [本地验证](experiments/06_sgla_uav_tracking/results/stage223_local_validation_20261129.json)
+
+Stage-222真实结果已复核：主提供历史raw严重偏离969条、19源；源等权四类.58%适配已好、58.42%未完整覆盖、20.79%覆盖无好网格、20.21%覆盖漏读。七表及304组/15汇总/4主描述复算差0，无新AUC。覆盖缺口不等于最早原因，不据此盲目扩大裁剪；建议223检验质量监督回传空间适配器对同头detached控制的定位增量，先固定搜索状态，再独立验证反馈，尚未实现。 [结果与下一步](experiments/06_sgla_uav_tracking/STAGE222_RESULTS_REVIEW.md) · [机器核验](experiments/06_sgla_uav_tracking/results/stage222_review_audit_20261129.json)
+
 Stage-222固定留出状态定位证据审计已实现，真实CPU缓存待运行。38源双seed四历史14592点，主两历史7296点；raw偏离下区分适配已好、未完整覆盖、覆盖无好网格、覆盖漏读，源等权/零分母显式缺失。绑定215/216当前框和221误差，dense仅适配分支。5项CPU测试及语法检查通过；总体进度、后台入口、自动七表TXT，0训练/图像/GPU/新轨迹。 [协议与运行](experiments/06_sgla_uav_tracking/STAGE222_LOCALIZATION_EVIDENCE.md) · [本地验证](experiments/06_sgla_uav_tracking/results/stage222_local_validation_20261129.json)
 
 Stage-221导出结果已分析：当前定位误差模长.656166、真实运动.031824，主要差+.624342、36/38源为正，但中位差+.088186，不能把量级比当失跟因果占比。九表与汇总/来源统计已核；桌面原文件归档时已不可读，原包归档与独立帧表核验待补。建议222沿全源固定held状态核裁剪覆盖、同分支网格/读出及raw与adapted关系，尚未实现。 [结果与下一步](experiments/06_sgla_uav_tracking/STAGE221_RESULTS_REVIEW.md) · [会话核验](experiments/06_sgla_uav_tracking/results/stage221_review_audit_20261128.json)
