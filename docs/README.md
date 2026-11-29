@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-227已按用户授权实现无需联网的28源冻结确认：8冻结权重、0训练、252完整轨迹，四模型独立预测后源内平均，不融合/挑选。协议先锁定、读确认内容前记启用状态，之后清单按已使用处理；原79清单不改。输入与模型SHA、原生状态链/恢复事件、18独立spawn对照，13表TXT/总体进度/断点复用。5项CPU测试64.307秒通过，真实服务器确认待运行。[离线与后台入口](experiments/06_sgla_uav_tracking/STAGE227_FROZEN_CONFIRMATION.md) · [核验记录](experiments/06_sgla_uav_tracking/results/stage227_local_validation_20261130.json)
+
+Stage-226真实结果已复核：post/pre/native AUC65.2741/65.1365/64.4185，主增量+.85566名义区间为正、30正8负；post−pre+.13758区间为正，预设非劣通过。后置7block/2head，隔离审计延迟对pre少5.50%，仍慢于原生；补回1条原生恢复seed记录但丢2条前置已有恢复，保护未全过。15表统计复算差0，114历史摘要精确，保留后置单模块正向候选；227未启动。[结果与研究判断](experiments/06_sgla_uav_tracking/STAGE226_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage226_review_audit_20261130.json)
+
 Stage-226已实现适配位置单因素对照：原生/pre-F6/post候选块输出，原生状态推进保持。两位置同初值/147456参数/配对支持/draws/256×4在当前卡重训，pre须精确208；8模型2048更新、190完整OOF、10独立spawn对照、15表TXT/总体进度/续用。后置7block/2head，前置8/2；真实fit池前后与逐恢复事件、父进程单模型隔离计时，主post−native，预设对pre非劣.10 AUC百分点。3项完整CPU测试153.937秒通过，含真实独立spawn/同预算训练/前置控制复现，真实GPU待运行。[协议与服务器入口](experiments/06_sgla_uav_tracking/STAGE226_ADAPTER_PLACEMENT.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage226_local_validation_20261129.json)
 
 Stage-225真实结果已复核：主own_nn−native_nn−.02604区间跨零，原生反馈下未建立自身训练增量；mm下来源增益+2.67959，差中差+2.70563名义区间为正，支持反馈条件性。新native_nn AUC65.1365，对原生+.71808、29正9负，但仍丢4条原生恢复记录且增加双路计算。12表与完整统计复算差≤3.55e−15，266历史摘要精确；保留正向参照，尚无最终采用/独立确认，226未实现。[结果与主线修正](experiments/06_sgla_uav_tracking/STAGE225_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage225_review_audit_20261129.json)

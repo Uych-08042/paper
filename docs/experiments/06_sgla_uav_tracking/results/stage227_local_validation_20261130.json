@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "stage": 227,
+  "status": "CPU_PASSED_REAL_CONFIRMATION_NOT_RUN",
+  "tests": 5,
+  "seconds": 64.307,
+  "targeted_subset": {
+    "tests": 4,
+    "seconds": 10.354
+  },
+  "real_cpu_spawn": true,
+  "synthetic_full_trajectories": 252,
+  "smoke_pairs": 18,
+  "result_tables": 13,
+  "new_training_updates": 0,
+  "frozen_models": 8,
+  "confirmation_sources": 28,
+  "reviewed_roster_development_disjoint": true,
+  "exposure_record_resume_and_changed_design_rejection": true,
+  "input_pixel_annotation_tamper_rejection": true,
+  "frozen_model_sha_scope_receipt_tamper_rejection": true,
+  "four_models_within_source_then_source_equal": true,
+  "missing_model_rejected": true,
+  "complete_trace_resume_and_result_tamper_rejection": true,
+  "native_feedback_chain_exact": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "offline_entry_implemented": true,
+  "default_real_exposure_record_not_written_locally": true,
+  "limitations": [
+    "No real confirmation images or Stage226 physical GPU weights were available locally; no real confirmation AUC or GPU execution claimed.",
+    "CPU workflow uses real small repository CENTER, synthetic image tensors and independent spawn workers; input/model loaders tested with synthetic bound files separately.",
+    "Historical prior external exposure and pretrained checkpoint overlap cannot be independently verified.",
+    "No server login, real confirmation launch, old roster rewrite, commit or push."
+  ],
+  "files": {
+    "tools/stage227_confirmation.py": "c8d65ef3ac0f9c71f2b7f4cb09c0fac3c8aaf7a12f329f79e73e3b2bcdea644b",
+    "tools/test_stage227_confirmation.py": "9f965396b2c77eb8af19c80d2c21885a0a46074e801619f7cd615041a38030d8",
+    "tools/run_stage227_confirmation.sh": "880e22033df4fdcae479c3b5e363e03faf8ab6ca93e8bdf1714965b89e074817",
+    "docs/experiments/06_sgla_uav_tracking/STAGE227_FROZEN_CONFIRMATION.md": "b89eb62513caa62be46443969494e4ce7d9c8dc63c2faa88ecaf5eb6d850b9fd"
+  }
+}

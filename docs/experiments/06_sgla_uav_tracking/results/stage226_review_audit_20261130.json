@@ -1,0 +1,427 @@
+{
+  "date": "2026-11-30",
+  "schema": "stage226_review_v1",
+  "bundle_sha256": "b868f9069098fd0ff87072f190f3b6177af9692d89968126c15e996f9a7d3038",
+  "bundle_bytes": 385352,
+  "plan": "8d7f1a6fbd5a2b1df783ef041e276811dcdb7c79569956b61032d7dd59c0da9d",
+  "decision": "ca1d79fabfee39b08e718767ede95b8b85da10fad73aad09a5d9183f6ec044b3",
+  "table_hashes_verified": 15,
+  "json_fingerprints_verified": true,
+  "protocol_hash_verified": true,
+  "code": {
+    "exact": [
+      "tools/stage194_module_ablation.py",
+      "tools/stage194_module_common.py",
+      "tools/stage194_module_model.py",
+      "tools/experiment_progress.py",
+      "tracking/stage18_tracking_loss.py",
+      "tracking/stage18_environment.py",
+      "tracking/stage46_motion_runtime.py",
+      "tools/stage192_development_grid_rescue.py",
+      "tools/stage61_runtime_replay.py",
+      "tools/stage202_regret_routing.py",
+      "tools/stage202_regret_common.py",
+      "tools/stage200_pair_common.py",
+      "tools/stage200_within_video.py",
+      "tools/stage201_score_baseline.py",
+      "tools/stage199_residual_model.py",
+      "tools/stage195_router_objective_audit.py",
+      "tools/stage195_routing_common.py",
+      "tools/stage199_residual_routing.py",
+      "tools/stage198_routing_calibration.py",
+      "tools/stage196_relative_loss.py",
+      "tools/stage203_loss_clipping.py",
+      "tools/stage203_clipping_common.py",
+      "tools/stage204_target_relation.py",
+      "tools/stage204_relation_common.py",
+      "tools/stage204_relation_model.py",
+      "tools/stage205_crossfit_shrinkage.py",
+      "tools/stage205_shrinkage_common.py",
+      "tools/stage206_spatial_adaptation.py",
+      "tools/stage206_spatial_model.py",
+      "tools/stage206_spatial_common.py",
+      "tools/stage207_state_training.py",
+      "tools/stage207_state_common.py",
+      "tools/stage208_state_interaction.py",
+      "tools/stage208_factor_common.py",
+      "tools/run_stage208_state_interaction.sh",
+      "tools/stage209_reference_intervention.py",
+      "tools/stage209_reference_common.py",
+      "tools/run_stage209_reference_intervention.sh",
+      "tools/stage210_recovery_audit.py",
+      "tools/stage210_recovery_common.py",
+      "tools/run_stage210_recovery_audit.sh",
+      "tools/stage211_geometry_audit.py",
+      "tools/stage211_geometry_common.py",
+      "tools/run_stage211_geometry_audit.sh",
+      "tools/stage212_state_experiment.py",
+      "tools/stage212_state_common.py",
+      "tools/run_stage212_state_experiment.sh",
+      "tools/stage225_state_feedback.py",
+      "tools/stage225_state_feedback_common.py",
+      "tools/run_stage225_state_feedback.sh",
+      "tools/stage215_same_model_replay.py",
+      "tools/stage226_adapter_placement.py",
+      "tools/run_stage226_adapter_placement.sh"
+    ],
+    "lf_only": [
+      "tracking/stage4_runtime.py",
+      "tracking/stage1_validate.py",
+      "tracking/validation_metrics.py",
+      "lib/models/sglatrack/base_backbone.py",
+      "lib/models/sglatrack/sglatrack.py",
+      "lib/models/layers/head.py",
+      "lib/test/tracker/sglatrack.py",
+      "lib/train/data/processing_utils.py"
+    ],
+    "different": []
+  },
+  "sources_and_training_scope_verified": true,
+  "row_counts": {
+    "source_support": 76,
+    "scope": 8,
+    "training": 2048,
+    "fit_pool": 16,
+    "identity": 2,
+    "smoke": 10,
+    "source_replay": 126,
+    "seed_video": 190,
+    "policy_summary": 3,
+    "paired": 21,
+    "calls": 190,
+    "recovery_events": 153,
+    "latency": 30,
+    "latency_summary": 3,
+    "execution": 3
+  },
+  "derived_max_abs_errors": {
+    "policy_summary": 0.0,
+    "paired": 0.0,
+    "latency_summary": 0.0
+  },
+  "historical_video_summaries_exact": 114,
+  "primary": {
+    "contrast": "post_minus_native",
+    "metric": "auc",
+    "primary": true,
+    "videos": 38,
+    "mean_delta": 0.8556637479150636,
+    "median_delta": 0.7880957609218555,
+    "ci_low": 0.46074660643900145,
+    "ci_high": 1.2444011298703852,
+    "positive": 30,
+    "negative": 8,
+    "worst_leave_one_video_out": 0.7896307272735389
+  },
+  "auc_paired": [
+    {
+      "contrast": "post_minus_native",
+      "metric": "auc",
+      "primary": true,
+      "videos": 38,
+      "mean_delta": 0.8556637479150636,
+      "median_delta": 0.7880957609218555,
+      "ci_low": 0.46074660643900145,
+      "ci_high": 1.2444011298703852,
+      "positive": 30,
+      "negative": 8,
+      "worst_leave_one_video_out": 0.7896307272735389
+    },
+    {
+      "contrast": "post_minus_pre",
+      "metric": "auc",
+      "primary": false,
+      "videos": 38,
+      "mean_delta": 0.1375800402920704,
+      "median_delta": 0.1615163796014869,
+      "ci_low": 0.03843936976641338,
+      "ci_high": 0.23216502566915695,
+      "positive": 29,
+      "negative": 9,
+      "worst_leave_one_video_out": 0.11262067369037312
+    },
+    {
+      "contrast": "pre_minus_native",
+      "metric": "auc",
+      "primary": false,
+      "videos": 38,
+      "mean_delta": 0.718083707622993,
+      "median_delta": 0.5527256754465668,
+      "ci_low": 0.3862379596915076,
+      "ci_high": 1.0522583880603402,
+      "positive": 29,
+      "negative": 9,
+      "worst_leave_one_video_out": 0.6529874185522051
+    }
+  ],
+  "policy_summary": [
+    {
+      "arm": "native",
+      "videos": 38,
+      "introduced_failure_videos": 0,
+      "introduced_pre_failure_videos": 1,
+      "auc": 64.41845141920605,
+      "mean_iou": 0.6546014764206,
+      "low_iou_fraction": 0.13141385159819377,
+      "failure_events": 0.5789473684210527,
+      "longest_failure_fraction": 0.13639137405102778,
+      "unrecovered_events": 0.23684210526315788,
+      "missed_native_recoveries": 0.0,
+      "native_good_frame_loss": 0.0,
+      "median_pipeline_ms": 6.229624495302376,
+      "missed_pre_recoveries": 0.05263157894736842,
+      "pre_good_frame_loss": 0.01587278394179785
+    },
+    {
+      "arm": "pre",
+      "videos": 38,
+      "introduced_failure_videos": 0,
+      "introduced_pre_failure_videos": 0,
+      "auc": 65.13653512682906,
+      "mean_iou": 0.6620273288479754,
+      "low_iou_fraction": 0.13133050503319563,
+      "failure_events": 0.5657894736842105,
+      "longest_failure_fraction": 0.13518228779009683,
+      "unrecovered_events": 0.23684210526315788,
+      "missed_native_recoveries": 0.05263157894736842,
+      "native_good_frame_loss": 0.007527781120269604,
+      "median_pipeline_ms": 7.847703356099756,
+      "missed_pre_recoveries": 0.0,
+      "pre_good_frame_loss": 0.0
+    },
+    {
+      "arm": "post",
+      "videos": 38,
+      "introduced_failure_videos": 0,
+      "introduced_pre_failure_videos": 0,
+      "auc": 65.27411516712114,
+      "mean_iou": 0.6636291820025924,
+      "low_iou_fraction": 0.13136668913110797,
+      "failure_events": 0.5789473684210527,
+      "longest_failure_fraction": 0.13516525180656028,
+      "unrecovered_events": 0.23684210526315788,
+      "missed_native_recoveries": 0.039473684210526314,
+      "native_good_frame_loss": 0.008326850231206084,
+      "median_pipeline_ms": 7.419922168513662,
+      "missed_pre_recoveries": 0.02631578947368421,
+      "pre_good_frame_loss": 0.0037986012705103285
+    }
+  ],
+  "seed_auc": {
+    "native": {
+      "2132": 64.41845141920605,
+      "2133": 64.41845141920605
+    },
+    "pre": {
+      "2132": 65.13627714648446,
+      "2133": 65.13679310717362
+    },
+    "post": {
+      "2132": 65.28459395437658,
+      "2133": 65.26363637986567
+    }
+  },
+  "recovery_changes": {
+    "recovered_native_records": [
+      [
+        "uav0000307_04531_s",
+        2133,
+        474
+      ]
+    ],
+    "newly_lost_native_records": [],
+    "lost_pre_records": [
+      [
+        "uav0000237_00001_s",
+        2132,
+        293
+      ],
+      [
+        "uav0000237_00001_s",
+        2133,
+        293
+      ]
+    ]
+  },
+  "lost_events": [
+    {
+      "sequence": "uav0000089_00920_s",
+      "position": "pre",
+      "seed": 2132,
+      "reference": "native",
+      "reference_seed": 2132,
+      "recovery_frame": 1182,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000089_00920_s",
+      "position": "pre",
+      "seed": 2133,
+      "reference": "native",
+      "reference_seed": 2133,
+      "recovery_frame": 1182,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000089_00920_s",
+      "position": "post",
+      "seed": 2132,
+      "reference": "native",
+      "reference_seed": 2132,
+      "recovery_frame": 1182,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000089_00920_s",
+      "position": "post",
+      "seed": 2133,
+      "reference": "native",
+      "reference_seed": 2133,
+      "recovery_frame": 1182,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000237_00001_s",
+      "position": "native",
+      "seed": 0,
+      "reference": "pre",
+      "reference_seed": 2132,
+      "recovery_frame": 293,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000237_00001_s",
+      "position": "native",
+      "seed": 0,
+      "reference": "pre",
+      "reference_seed": 2133,
+      "recovery_frame": 293,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000237_00001_s",
+      "position": "post",
+      "seed": 2132,
+      "reference": "pre",
+      "reference_seed": 2132,
+      "recovery_frame": 293,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000237_00001_s",
+      "position": "post",
+      "seed": 2133,
+      "reference": "pre",
+      "reference_seed": 2133,
+      "recovery_frame": 293,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000307_04531_s",
+      "position": "pre",
+      "seed": 2132,
+      "reference": "native",
+      "reference_seed": 2132,
+      "recovery_frame": 474,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000307_04531_s",
+      "position": "pre",
+      "seed": 2133,
+      "reference": "native",
+      "reference_seed": 2133,
+      "recovery_frame": 474,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000307_04531_s",
+      "position": "post",
+      "seed": 2132,
+      "reference": "native",
+      "reference_seed": 2132,
+      "recovery_frame": 474,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000348_02415_s",
+      "position": "native",
+      "seed": 0,
+      "reference": "pre",
+      "reference_seed": 2132,
+      "recovery_frame": 565,
+      "retained": false
+    },
+    {
+      "sequence": "uav0000348_02415_s",
+      "position": "native",
+      "seed": 0,
+      "reference": "pre",
+      "reference_seed": 2133,
+      "recovery_frame": 564,
+      "retained": false
+    }
+  ],
+  "latency_summary": [
+    {
+      "position": "native",
+      "sequences": 2,
+      "source_equal_median_ms": 5.403988684217135,
+      "isolated": true,
+      "includes_audit_hooks": true
+    },
+    {
+      "position": "pre",
+      "sequences": 2,
+      "source_equal_median_ms": 7.189830144246419,
+      "isolated": true,
+      "includes_audit_hooks": true
+    },
+    {
+      "position": "post",
+      "sequences": 2,
+      "source_equal_median_ms": 6.79464948674043,
+      "isolated": true,
+      "includes_audit_hooks": true
+    }
+  ],
+  "latency_pre_to_post_reduction_pct": 5.496383775105285,
+  "latency_post_vs_native_overhead_pct": 25.7339695507663,
+  "fit_pool_means": {
+    "pre": {
+      "before": 0.9672899265921155,
+      "after": 0.9125630271970597
+    },
+    "post": {
+      "before": 0.9672899265921155,
+      "after": 0.9106527163598169
+    }
+  },
+  "clipped_steps": {
+    "pre": 457,
+    "post": 527
+  },
+  "referenced_internal_files": 530,
+  "execution": [
+    {
+      "phase": "serial",
+      "workers": 1,
+      "wall_seconds": 18.491752091795206
+    },
+    {
+      "phase": "parallel",
+      "workers": 2,
+      "wall_seconds": 18.37228712067008
+    },
+    {
+      "phase": "full",
+      "workers": 2,
+      "wall_seconds": 2458.238616861403
+    }
+  ],
+  "limitations": [
+    "PT/NPZ/receipt and real trajectory arrays unavailable locally; hook, pixel and GPU replay are server reports.",
+    "Nominal intervals on 38 repeatedly used development sources; no independent confirmation or whole-family correction.",
+    "Timing is two fixed sources, short prefixes, three repeats with audit hooks; not deployment FPS or general speedup."
+  ]
+}

@@ -351,6 +351,13 @@ tools/stage226_adapter_placement.py text eol=lf
 tools/test_stage226_adapter_placement.py text eol=lf
 tools/run_stage226_adapter_placement.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE226_ADAPTER_PLACEMENT.md text eol=lf
+tools/review_stage226_results.py text eol=lf
+tools/stage227_confirmation.py text eol=lf
+tools/test_stage227_confirmation.py text eol=lf
+tools/run_stage227_confirmation.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE227_FROZEN_CONFIRMATION.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE226_RESULTS_REVIEW.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage226_results_20261129T161503Z_1143927.txt -text
 docs/experiments/06_sgla_uav_tracking/STAGE225_RESULTS_REVIEW.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/results/stage225_results_20261129T150257Z_1056301.txt -text
 docs/experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md text eol=lf
