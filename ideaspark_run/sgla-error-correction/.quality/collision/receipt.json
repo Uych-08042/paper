@@ -1,0 +1,10 @@
+{
+  "contract_version": 2,
+  "request_id": "deterministic",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_generate\\phase2_generate_output.json": "ebbc2eed4c3dcbe700d1d1d204425042464428a9d8daa0a698c8bee793064e45"
+  },
+  "outputs_sha256": {
+    "phase3_collision\\collision_hits.json": "8cec95eff9343bb8fa091a6b07b0c1667f29626d9ae92722d794ca38d7fd456b"
+  }
+}

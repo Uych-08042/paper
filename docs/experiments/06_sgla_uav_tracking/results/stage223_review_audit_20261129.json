@@ -1,0 +1,1482 @@
+{
+  "schema": "stage223_review_v1",
+  "date": "2026-11-29",
+  "bundle_sha256": "8bca754ce70570e5af5f7d7019ff32e553579249035fafde1aff86cc9f5c934f",
+  "canonical_lf_sha256": "06aac04a07d0de67d1681092c8c9de8c5b9c2e3d362eb1b48ec1169181e8d63c",
+  "decision": "74403c41eb21439c9923cd123c3c0e0da78220fcf20a874981507a416448571c",
+  "plan": "a74f55b2af2fbe9f87b0637726d8c37154ff6b97b1ed10b31762bb11ad2f402d",
+  "row_counts": {
+    "scope": 12,
+    "training": 3072,
+    "control_replay": 4,
+    "cells": 21888,
+    "group_metrics": 456,
+    "policy_summary": 6,
+    "paired": 54,
+    "execution": 1
+  },
+  "table_hashes_verified": 8,
+  "json_fingerprints_verified": true,
+  "protocol_hash_verified": true,
+  "code": {
+    "exact": [
+      "tools/stage194_module_ablation.py",
+      "tools/stage194_module_common.py",
+      "tools/stage194_module_model.py",
+      "tools/experiment_progress.py",
+      "tracking/stage18_tracking_loss.py",
+      "tracking/stage18_environment.py",
+      "tracking/stage46_motion_runtime.py",
+      "tools/stage192_development_grid_rescue.py",
+      "tools/stage61_runtime_replay.py",
+      "tools/stage202_regret_routing.py",
+      "tools/stage202_regret_common.py",
+      "tools/stage200_pair_common.py",
+      "tools/stage200_within_video.py",
+      "tools/stage201_score_baseline.py",
+      "tools/stage199_residual_model.py",
+      "tools/stage195_router_objective_audit.py",
+      "tools/stage195_routing_common.py",
+      "tools/stage199_residual_routing.py",
+      "tools/stage198_routing_calibration.py",
+      "tools/stage196_relative_loss.py",
+      "tools/stage203_loss_clipping.py",
+      "tools/stage203_clipping_common.py",
+      "tools/stage204_target_relation.py",
+      "tools/stage204_relation_common.py",
+      "tools/stage204_relation_model.py",
+      "tools/stage205_crossfit_shrinkage.py",
+      "tools/stage205_shrinkage_common.py",
+      "tools/stage206_spatial_adaptation.py",
+      "tools/stage206_spatial_model.py",
+      "tools/stage206_spatial_common.py",
+      "tools/stage207_state_training.py",
+      "tools/stage207_state_common.py",
+      "tools/stage208_state_interaction.py",
+      "tools/stage208_factor_common.py",
+      "tools/run_stage208_state_interaction.sh",
+      "tools/stage223_quality_model.py",
+      "tools/stage223_quality_experiment.py",
+      "tools/run_stage223_quality_gradient.sh",
+      "tools/stage209_reference_common.py",
+      "tools/stage215_same_model_replay.py"
+    ],
+    "lf_only": [
+      "tracking/stage4_runtime.py",
+      "tracking/stage1_validate.py",
+      "tracking/validation_metrics.py",
+      "lib/models/sglatrack/base_backbone.py",
+      "lib/models/sglatrack/sglatrack.py",
+      "lib/models/layers/head.py",
+      "lib/test/tracker/sglatrack.py",
+      "lib/train/data/processing_utils.py"
+    ]
+  },
+  "runtime_differences": [
+    {
+      "field": "runtime.gpu_uuid",
+      "expected": "48862e47-a2db-e143-d434-ac5ae4f149d4",
+      "actual": "75aa7472-dbcf-3dfa-c22b-a1b755c44605"
+    }
+  ],
+  "artifact_references": 937,
+  "maximum_exported_statistic_recompute_error": 0.0,
+  "scope_and_training_control_checks": true,
+  "original208_readout_rows_exact": 152,
+  "raw_decode_max_error": 6.103515625e-05,
+  "primary": {
+    "split": "held",
+    "contrast": "joint_minus_detached",
+    "metric": "output_iou",
+    "primary": true,
+    "videos": 38,
+    "mean_delta": 2.289231043546777e-05,
+    "median_delta": 0.0,
+    "ci_low": -8.550144241905996e-06,
+    "ci_high": 5.703045599202748e-05,
+    "positive": 8,
+    "negative": 1,
+    "worst_leave_one_video_out": 1.1261123949817025e-05
+  },
+  "seed_contrasts": {
+    "2132__joint_minus_detached": 1.4864679780003154e-05,
+    "2132__joint_minus_localization": -0.0004243674258776928,
+    "2133__joint_minus_detached": 3.091994109093239e-05,
+    "2133__joint_minus_localization": -0.00017678716756720414
+  },
+  "readout_changes": {
+    "fit__detached": {
+      "records": 3648,
+      "changed_cells": 26,
+      "improved": 7,
+      "worsened": 8,
+      "equal": 11,
+      "groups": [
+        "uav0000003",
+        "uav0000016",
+        "uav0000070",
+        "uav0000076",
+        "uav0000085",
+        "uav0000147",
+        "uav0000204",
+        "uav0000237",
+        "uav0000349"
+      ],
+      "events": [
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000003",
+          "split": "fit",
+          "frame": 4,
+          "standard_iou": 0.8438133874239351,
+          "output_iou": 0.8608108108108108,
+          "dense_best_iou": 0.9056603773584906
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.001834550704943095
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1890,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 2078,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.001928312159709619
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "fit",
+          "frame": 107,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.16166592028660995
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "fit",
+          "frame": 142,
+          "standard_iou": 0.0,
+          "output_iou": 0.006054811982154238,
+          "dense_best_iou": 0.20720545277507302
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000003",
+          "split": "fit",
+          "frame": 4,
+          "standard_iou": 0.8438133874239351,
+          "output_iou": 0.8608108108108108,
+          "dense_best_iou": 0.9245283018867925
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000076",
+          "split": "fit",
+          "frame": 1161,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.00194859869291528
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1465,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 2078,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0019373219373219374
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 2126,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "fit",
+          "frame": 142,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.19864472410454986
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 66,
+          "standard_iou": 0.7264530040184259,
+          "output_iou": 0.7465022991879464,
+          "dense_best_iou": 0.7655008769214897
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 94,
+          "standard_iou": 0.7257054899948692,
+          "output_iou": 0.7088255733148019,
+          "dense_best_iou": 0.7795114702331197
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 119,
+          "standard_iou": 0.7757822365651746,
+          "output_iou": 0.709635585527169,
+          "dense_best_iou": 0.8063292985270526
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000085",
+          "split": "fit",
+          "frame": 1539,
+          "standard_iou": 0.36142603469471385,
+          "output_iou": 0.5642384105960265,
+          "dense_best_iou": 0.6577443609022556
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000204",
+          "split": "fit",
+          "frame": 843,
+          "standard_iou": 0.03933625427160441,
+          "output_iou": 0.027623561272850372,
+          "dense_best_iou": 0.04751860239404723
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000237",
+          "split": "fit",
+          "frame": 293,
+          "standard_iou": 0.7862903225806451,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.7862903225806451
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000016",
+          "split": "fit",
+          "frame": 611,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.6539792387543253
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 66,
+          "standard_iou": 0.7264530040184259,
+          "output_iou": 0.7565004887585532,
+          "dense_best_iou": 0.7655008769214897
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 94,
+          "standard_iou": 0.7257054899948692,
+          "output_iou": 0.7192494788047255,
+          "dense_best_iou": 0.7795114702331197
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 119,
+          "standard_iou": 0.7757822365651746,
+          "output_iou": 0.709635585527169,
+          "dense_best_iou": 0.8063292985270526
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000085",
+          "split": "fit",
+          "frame": 1539,
+          "standard_iou": 0.3585122959149109,
+          "output_iou": 0.568,
+          "dense_best_iou": 0.6577443609022556
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000204",
+          "split": "fit",
+          "frame": 843,
+          "standard_iou": 0.03962233612085244,
+          "output_iou": 0.027932450935645822,
+          "dense_best_iou": 0.04752290728373971
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000237",
+          "split": "fit",
+          "frame": 293,
+          "standard_iou": 0.7862903225806451,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.7862903225806451
+        }
+      ]
+    },
+    "fit__joint": {
+      "records": 3648,
+      "changed_cells": 26,
+      "improved": 7,
+      "worsened": 8,
+      "equal": 11,
+      "groups": [
+        "uav0000003",
+        "uav0000016",
+        "uav0000070",
+        "uav0000076",
+        "uav0000085",
+        "uav0000147",
+        "uav0000204",
+        "uav0000237",
+        "uav0000349"
+      ],
+      "events": [
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000003",
+          "split": "fit",
+          "frame": 4,
+          "standard_iou": 0.8438133874239351,
+          "output_iou": 0.8608108108108108,
+          "dense_best_iou": 0.9056603773584906
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.001836359926545603
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1890,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 2078,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.001928312159709619
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "fit",
+          "frame": 107,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.16166592028660995
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "fit",
+          "frame": 142,
+          "standard_iou": 0.0,
+          "output_iou": 0.006054811982154238,
+          "dense_best_iou": 0.20720545277507302
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000003",
+          "split": "fit",
+          "frame": 4,
+          "standard_iou": 0.8438133874239351,
+          "output_iou": 0.8608108108108108,
+          "dense_best_iou": 0.9245283018867925
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000076",
+          "split": "fit",
+          "frame": 1161,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.00194859869291528
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 1465,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 2078,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0019373219373219374
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "fit",
+          "frame": 2126,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "fit",
+          "frame": 142,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.19864472410454986
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 66,
+          "standard_iou": 0.7264530040184259,
+          "output_iou": 0.7465022991879464,
+          "dense_best_iou": 0.7655008769214897
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 94,
+          "standard_iou": 0.7257054899948692,
+          "output_iou": 0.7088255733148019,
+          "dense_best_iou": 0.7795114702331197
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 119,
+          "standard_iou": 0.7757822365651746,
+          "output_iou": 0.709635585527169,
+          "dense_best_iou": 0.8063292985270526
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000085",
+          "split": "fit",
+          "frame": 1539,
+          "standard_iou": 0.36142603469471385,
+          "output_iou": 0.5642384105960265,
+          "dense_best_iou": 0.6577443609022556
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000204",
+          "split": "fit",
+          "frame": 843,
+          "standard_iou": 0.03933625427160441,
+          "output_iou": 0.027623561272850372,
+          "dense_best_iou": 0.04751860239404723
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000237",
+          "split": "fit",
+          "frame": 293,
+          "standard_iou": 0.7862903225806451,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.7862903225806451
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000016",
+          "split": "fit",
+          "frame": 611,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.6539792387543253
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 66,
+          "standard_iou": 0.7264530040184259,
+          "output_iou": 0.7565004887585532,
+          "dense_best_iou": 0.7655008769214897
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 94,
+          "standard_iou": 0.7257054899948692,
+          "output_iou": 0.7192494788047255,
+          "dense_best_iou": 0.7795114702331197
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "fit",
+          "frame": 119,
+          "standard_iou": 0.7757822365651746,
+          "output_iou": 0.709635585527169,
+          "dense_best_iou": 0.8063292985270526
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000085",
+          "split": "fit",
+          "frame": 1539,
+          "standard_iou": 0.3585122959149109,
+          "output_iou": 0.568,
+          "dense_best_iou": 0.6577443609022556
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000204",
+          "split": "fit",
+          "frame": 843,
+          "standard_iou": 0.039505110274341046,
+          "output_iou": 0.027932450935645822,
+          "dense_best_iou": 0.04752290728373971
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000237",
+          "split": "fit",
+          "frame": 293,
+          "standard_iou": 0.7862903225806451,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.7862903225806451
+        }
+      ]
+    },
+    "held__detached": {
+      "records": 3648,
+      "changed_cells": 28,
+      "improved": 7,
+      "worsened": 8,
+      "equal": 13,
+      "groups": [
+        "uav0000003",
+        "uav0000070",
+        "uav0000076",
+        "uav0000080",
+        "uav0000147",
+        "uav0000169",
+        "uav0000204",
+        "uav0000237",
+        "uav0000348",
+        "uav0000349"
+      ],
+      "events": [
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 25,
+          "standard_iou": 0.7899461400359067,
+          "output_iou": 0.758867556134071,
+          "dense_best_iou": 0.8169761273209549
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 66,
+          "standard_iou": 0.7138382687927107,
+          "output_iou": 0.7421276595744681,
+          "dense_best_iou": 0.7861641609101991
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000204",
+          "split": "held",
+          "frame": 843,
+          "standard_iou": 0.03480832669775907,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0425
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000237",
+          "split": "held",
+          "frame": 293,
+          "standard_iou": 0.76171875,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.76171875
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000348",
+          "split": "held",
+          "frame": 343,
+          "standard_iou": 0.5247915752523037,
+          "output_iou": 0.5247915752523037,
+          "dense_best_iou": 0.8845985081175954
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000348",
+          "split": "held",
+          "frame": 617,
+          "standard_iou": 0.8460066953610712,
+          "output_iou": 0.8325358851674641,
+          "dense_best_iou": 0.8471910112359551
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 66,
+          "standard_iou": 0.7193687230989957,
+          "output_iou": 0.748069774092079,
+          "dense_best_iou": 0.7929303278688524
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 123,
+          "standard_iou": 0.826457399103139,
+          "output_iou": 0.8016647531572905,
+          "dense_best_iou": 0.8355474118185983
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000204",
+          "split": "held",
+          "frame": 843,
+          "standard_iou": 0.036616375656891,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.04458853957961459
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000237",
+          "split": "held",
+          "frame": 242,
+          "standard_iou": 0.0,
+          "output_iou": 0.41741204531902204,
+          "dense_best_iou": 0.5147058823529411
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000237",
+          "split": "held",
+          "frame": 293,
+          "standard_iou": 0.76171875,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.76171875
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000348",
+          "split": "held",
+          "frame": 617,
+          "standard_iou": 0.8460066953610712,
+          "output_iou": 0.8325358851674641,
+          "dense_best_iou": 0.8460066953610712
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 44,
+          "standard_iou": 0.7086851628468034,
+          "output_iou": 0.7113218731475993,
+          "dense_best_iou": 0.7292239955971381
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 135,
+          "standard_iou": 0.5717488789237668,
+          "output_iou": 0.5717488789237668,
+          "dense_best_iou": 0.8289473684210527
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000076",
+          "split": "held",
+          "frame": 1161,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000080",
+          "split": "held",
+          "frame": 129,
+          "standard_iou": 0.5664335664335665,
+          "output_iou": 0.5754245754245755,
+          "dense_best_iou": 0.7914831130690162
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "held",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0018194070080862533
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "held",
+          "frame": 1748,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000169",
+          "split": "held",
+          "frame": 1041,
+          "standard_iou": 0.8551136363636364,
+          "output_iou": 0.8551136363636364,
+          "dense_best_iou": 0.8551136363636364
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 306,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.10350776308223117
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 364,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 44,
+          "standard_iou": 0.7086851628468034,
+          "output_iou": 0.7113218731475993,
+          "dense_best_iou": 0.7292239955971381
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 135,
+          "standard_iou": 0.5717488789237668,
+          "output_iou": 0.5717488789237668,
+          "dense_best_iou": 0.8289473684210527
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000080",
+          "split": "held",
+          "frame": 129,
+          "standard_iou": 0.5664335664335665,
+          "output_iou": 0.5754245754245755,
+          "dense_best_iou": 0.7630057803468208
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000147",
+          "split": "held",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0018143670994765961
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000169",
+          "split": "held",
+          "frame": 1041,
+          "standard_iou": 0.8551136363636364,
+          "output_iou": 0.8551136363636364,
+          "dense_best_iou": 0.8551136363636364
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 306,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.10350776308223117
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "detached",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 364,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        }
+      ]
+    },
+    "held__joint": {
+      "records": 3648,
+      "changed_cells": 28,
+      "improved": 7,
+      "worsened": 8,
+      "equal": 13,
+      "groups": [
+        "uav0000003",
+        "uav0000070",
+        "uav0000076",
+        "uav0000080",
+        "uav0000147",
+        "uav0000169",
+        "uav0000204",
+        "uav0000237",
+        "uav0000348",
+        "uav0000349"
+      ],
+      "events": [
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 25,
+          "standard_iou": 0.7960231439980442,
+          "output_iou": 0.758867556134071,
+          "dense_best_iou": 0.8169761273209549
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 66,
+          "standard_iou": 0.7138382687927107,
+          "output_iou": 0.7421276595744681,
+          "dense_best_iou": 0.7861641609101991
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000204",
+          "split": "held",
+          "frame": 843,
+          "standard_iou": 0.03480832669775907,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0425
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000237",
+          "split": "held",
+          "frame": 293,
+          "standard_iou": 0.76171875,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.76171875
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000348",
+          "split": "held",
+          "frame": 343,
+          "standard_iou": 0.5247915752523037,
+          "output_iou": 0.5247915752523037,
+          "dense_best_iou": 0.8845985081175954
+        },
+        {
+          "fold": "0",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000348",
+          "split": "held",
+          "frame": 617,
+          "standard_iou": 0.8460066953610712,
+          "output_iou": 0.8325358851674641,
+          "dense_best_iou": 0.8471910112359551
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 66,
+          "standard_iou": 0.7193687230989957,
+          "output_iou": 0.748069774092079,
+          "dense_best_iou": 0.7929303278688524
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000070",
+          "split": "held",
+          "frame": 123,
+          "standard_iou": 0.826457399103139,
+          "output_iou": 0.8016647531572905,
+          "dense_best_iou": 0.8355474118185983
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000204",
+          "split": "held",
+          "frame": 843,
+          "standard_iou": 0.036616375656891,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.04458853957961459
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000237",
+          "split": "held",
+          "frame": 242,
+          "standard_iou": 0.0,
+          "output_iou": 0.41741204531902204,
+          "dense_best_iou": 0.5147058823529411
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000237",
+          "split": "held",
+          "frame": 293,
+          "standard_iou": 0.76171875,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.76171875
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000348",
+          "split": "held",
+          "frame": 617,
+          "standard_iou": 0.8460066953610712,
+          "output_iou": 0.8325358851674641,
+          "dense_best_iou": 0.8460066953610712
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 44,
+          "standard_iou": 0.7086851628468034,
+          "output_iou": 0.7113218731475993,
+          "dense_best_iou": 0.7292239955971381
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 135,
+          "standard_iou": 0.5717488789237668,
+          "output_iou": 0.5717488789237668,
+          "dense_best_iou": 0.8289473684210527
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000076",
+          "split": "held",
+          "frame": 1161,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000080",
+          "split": "held",
+          "frame": 129,
+          "standard_iou": 0.5664335664335665,
+          "output_iou": 0.5754245754245755,
+          "dense_best_iou": 0.7914831130690162
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "held",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0018194070080862533
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "held",
+          "frame": 1748,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000169",
+          "split": "held",
+          "frame": 1041,
+          "standard_iou": 0.8551136363636364,
+          "output_iou": 0.8551136363636364,
+          "dense_best_iou": 0.8551136363636364
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 306,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.10350776308223117
+        },
+        {
+          "fold": "1",
+          "seed": "2132",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 364,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 44,
+          "standard_iou": 0.7086851628468034,
+          "output_iou": 0.7113218731475993,
+          "dense_best_iou": 0.7292239955971381
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000003",
+          "split": "held",
+          "frame": 135,
+          "standard_iou": 0.5717488789237668,
+          "output_iou": 0.5717488789237668,
+          "dense_best_iou": 0.8289473684210527
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000080",
+          "split": "held",
+          "frame": 129,
+          "standard_iou": 0.5664335664335665,
+          "output_iou": 0.5754245754245755,
+          "dense_best_iou": 0.7630057803468208
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000147",
+          "split": "held",
+          "frame": 1323,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0018143670994765961
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000169",
+          "split": "held",
+          "frame": 1041,
+          "standard_iou": 0.8551136363636364,
+          "output_iou": 0.8551136363636364,
+          "dense_best_iou": 0.8551136363636364
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 306,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.10350776308223117
+        },
+        {
+          "fold": "1",
+          "seed": "2133",
+          "arm": "joint",
+          "group": "uav0000349",
+          "split": "held",
+          "frame": 364,
+          "standard_iou": 0.0,
+          "output_iou": 0.0,
+          "dense_best_iou": 0.0
+        }
+      ]
+    }
+  },
+  "cell_comparisons": {
+    "fit": {
+      "joint_vs_detached_selected_cell_changes": 0,
+      "joint_vs_localization_standard_cell_changes": 0,
+      "joint_vs_localization_iou_changed": 11
+    },
+    "held": {
+      "joint_vs_detached_selected_cell_changes": 0,
+      "joint_vs_localization_standard_cell_changes": 0,
+      "joint_vs_localization_iou_changed": 19
+    }
+  },
+  "execution": {
+    "device": "NVIDIA L20",
+    "seconds": "188.7442418448627",
+    "image_reads": "0",
+    "new_full_trajectories": "0",
+    "confirmation_groups_opened": "0",
+    "optimizer_updates": "3072",
+    "cached_selected_block_examples": "43776",
+    "cached_head_examples": "43776",
+    "prefix_calls": "0",
+    "crop_calls": "0"
+  },
+  "limitations": [
+    "No original PT/NPZ or source_receipt tensors locally; exported state hashes and hook/frozen reports are server assertions.",
+    "Recomputed cell-derived metrics and source-export identity, not local retraining or image inference.",
+    "Only historical development cached fixed states; no new AUC, feedback trajectory, recovery or independent confirmation.",
+    "Training batch losses are not full-pool pre/post losses or generalization estimates.",
+    "Reported fit readout uses native-parent prefixes on fit sources; it is not full-pool evaluation of the actual own_pair optimization bank."
+  ],
+  "held_adapted_standard_protection": {
+    "detached": {
+      "standard_good_to_severe": 2,
+      "standard_good_to_not_good": 2,
+      "standard_not_good_to_good": 0,
+      "events": [
+        {
+          "fold": "0",
+          "seed": "2132",
+          "group": "uav0000237",
+          "frame": "293",
+          "native_iou": "0.0",
+          "standard_iou": "0.76171875",
+          "output_iou": "0.0"
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "group": "uav0000237",
+          "frame": "293",
+          "native_iou": "0.0",
+          "standard_iou": "0.76171875",
+          "output_iou": "0.0"
+        }
+      ]
+    },
+    "joint": {
+      "standard_good_to_severe": 2,
+      "standard_good_to_not_good": 2,
+      "standard_not_good_to_good": 0,
+      "events": [
+        {
+          "fold": "0",
+          "seed": "2132",
+          "group": "uav0000237",
+          "frame": "293",
+          "native_iou": "0.0",
+          "standard_iou": "0.76171875",
+          "output_iou": "0.0"
+        },
+        {
+          "fold": "0",
+          "seed": "2133",
+          "group": "uav0000237",
+          "frame": "293",
+          "native_iou": "0.0",
+          "standard_iou": "0.76171875",
+          "output_iou": "0.0"
+        }
+      ]
+    }
+  },
+  "training_gradient_summary": {
+    "localization": {
+      "adapter_clip_steps": 467,
+      "quality_clip_steps": 0,
+      "steps": 1024,
+      "adapter_gradient_norm_max": 4.3054304122924805
+    },
+    "detached": {
+      "adapter_clip_steps": 467,
+      "quality_clip_steps": 0,
+      "steps": 1024,
+      "adapter_gradient_norm_max": 4.3054304122924805
+    },
+    "joint": {
+      "adapter_clip_steps": 467,
+      "quality_clip_steps": 0,
+      "steps": 1024,
+      "adapter_gradient_norm_max": 4.305461883544922
+    }
+  }
+}

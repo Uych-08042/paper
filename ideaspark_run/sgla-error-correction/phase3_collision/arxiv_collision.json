@@ -1,0 +1,1073 @@
+[
+ {
+  "title": "A Case-Driven Multi-Agent Framework for E-Commerce Search Relevance",
+  "title_norm": "a case driven multi agent framework for e commerce search relevance",
+  "abstract": "Relevance is a foundation of user experience in e-commerce search. We view relevance optimization as a closed-loop ecosystem involving multiple human roles: users who provide feedback, product managers who define standards, annotators who label data, algorithm engineers who optimize models, and evaluators who assess performance. Because improving relevance in practice means systematically resolving user-perceived bad cases, we ask a system-level question: can this ecosystem be reimagined by replacing its human roles with autonomous agents? To answer this question, we propose a case-driven multi-agent framework that automates the pipeline from bad-case identification to resolution. The framework instantiates an Annotator Agent for multi-turn annotation, an Optimizer Agent for autonomous bad-case analysis and resolution, and a User Agent that identifies bad cases through conversational interaction, together forming an autonomous and continually evolving system. To make the framework practical in production, we further adopt a harness-engineering paradigm and build a unified retrieval-and-ranking relevance model for efficient training, an instruction-following relevance model for real-time case resolution, Global Memory to reduce information asymmetry across agents, a Deep Search Agent to target underestimation failures, and an agent-based chatbot for human--agent collaboration. Extensive human evaluation shows that the framework performs relevance-related tasks effectively, improves annotation accuracy, and enables more timely and generalizable bad-case resolution, indicating a practical paradigm for industrial search relevance optimization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Global E-Commerce Search Relevance Team"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.05991v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.05991v1",
+  "published_iso": "2026-05-07T10:41:50Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "CANVAS: Consistency-Aware Navigation via Visual Adaptive Sampling for Long-Context Text-to-SVG Generation",
+  "title_norm": "canvas consistency aware navigation via visual adaptive sampling for long contex",
+  "abstract": "Autoregressive large models have recently advanced Text-to-SVG generation from simple icons to complex, long-context graphics, yet standard autoregressive decoding often fails to maintain global consistency across geometry, layout, occlusion, and composition. We introduce CANVAS (Consistency-Aware Navigation via Visual Adaptive Sampling), a training-free, render-aware inference framework that combines power-sharpened trajectory likelihood with visual feedback from rendered futures and derives a stroke-wise navigation rule. It effectively estimates each candidate stroke's future value under a limited generation and rendering budget and adaptively allocates samples according to candidate uncertainty, decision influence, and rollout cost. Experiments across multiple autoregressive SVG backbones and complementary benchmarks demonstrate improvements in global consistency, which includes sound geometric relationships, spatial layouts, occlusion ordering, and overall composition, without additional training, demonstrating the effectiveness and generalization ability of our framework.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yichen Wu",
+   "Haoxuan Qu",
+   "Yihang Lou",
+   "Hossein Rahmani",
+   "Jun Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.30689v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.30689v1",
+  "published_iso": "2026-08-31T12:27:46Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "Token-to-Token Alignment of Text Embeddings for Semantic Blending",
+  "title_norm": "token to token alignment of text embeddings for semantic blending",
+  "abstract": "In modern generative models, images are specified and controlled through text prompts. In practice, images are generated from sequences of tokens derived from these prompts. However, the space of token sequences lacks a consistent accessible structure: semantically similar images may correspond to sequences that differ in wording, ordering, and placement of concepts, while similar token sequences may encode very different semantics. This apparent lack of structure makes it difficult to perform smooth transitions in this space, hindering applications such as image blending and continuous control of edits. We argue that this limitation stems not from the absence of semantic structure, but from misalignment between representations. To address this misalignment, we introduce Token-to-Token alignment, a framework that establishes explicit semantic correspondence between tokens across prompts. Our approach transforms prompts into a structured representation in which semantically corresponding concepts are mapped to consistent positions across prompts, and then aligns their token embeddings based on semantic similarity. Concretely, the method consists of two stages: a structural alignment that rephrases prompts into a shared structured form, followed by an embedding-level alignment that matches token representations across prompts. With this alignment in place, simple linear interpolation becomes a meaningful operation, producing smooth and coherent semantic transitions and enabling applications such as blending and continuous editing. Our results show that text embedding spaces in text-to-image models implicitly encode a continuous semantic structure that becomes accessible once representations are properly aligned, suggesting that semantic control can be achieved by organizing existing representations rather than modifying the generative model.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Saar Huberman",
+   "Ron Mokady",
+   "Or Patashnik",
+   "Daniel Cohen-Or"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.24021v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.24021v2",
+  "published_iso": "2026-06-22T23:54:40Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Crop Yield Prediction Using Regression Models: A Comparative Evaluation of Model Performance",
+  "title_norm": "crop yield prediction using regression models a comparative evaluation of model ",
+  "abstract": "Reliable crop-yield prediction can support agricultural planning and resource allocation. This study evaluates five regression models for predicting crop yield from environmental, crop-related, and agricultural management variables. The dataset initially contained 1,000,000 observations and ten variables, with 231 observations having negative target values removed during preprocessing. Categorical variables were represented using one-hot encoding, and Boolean variables were converted into binary values. The models considered were multiple linear regression (LR), random-forest regression (RF), decision-tree regression (DT), ridge regression, and lasso regression. Their performance was evaluated using 80:20 and 70:30 training-testing splits based on the coefficient of determination (R-squared), mean squared error (MSE), and root mean squared error (RMSE). Applying an 80:20 split, LR achieved a test R-squared of approximately 0.9130 and a test RMSE of 0.5008. Applying a 70:30 split, lasso regression yielded the highest test R-squared (approximately 0.9131) and the lowest test RMSE (approximately 0.5008), with performance almost identical to LR and ridge regression. DT also showed improved test performance under the 70:30 split, whereas RF exhibited a substantial gap between training and testing performance. These results indicate that the evaluated linear regression model provides competitive baselines for this dataset. Further experimentation, including validation testing, will help determine the models' performance and predictability.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Saptak Das",
+   "Arijit Sarkar",
+   "Soumik Neogi",
+   "Suborno Naskar"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.37022v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.37022v1",
+  "published_iso": "2026-10-27T10:58:16Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "Efficient Privacy-Preserving Range Filtered Approximate Nearest Neighbor Search",
+  "title_norm": "efficient privacy preserving range filtered approximate nearest neighbor search",
+  "abstract": "Range-filtered approximate nearest neighbor search (RFANNS) is an important primitive for vector databases; it retrieves vectors that are similar to a query and satisfy a numerical range predicate, but existing RFANNS indexes expose vectors, attributes, and queries in plaintext. This assumption is unsuitable for outsourced vector databases, where sensitive data and queries must be protected from an honest-but-curious cloud server. To the best of our knowledge, this is the first study that systematically formulates and evaluates privacy-preserving RFANNS over outsourced encrypted vector databases. Our approach separates range localization from encrypted vector search: an authorized user maps the query range to a compact set of nodes in a local N-ary attribute tree, and the server searches only the corresponding proximity graph sub-indices over encrypted vectors. To reduce expensive encrypted comparisons, we use a filter-and-refine pipeline that first retrieves coarse candidates with approximate distance-comparison-preserving encryption and then reranks a small candidate set with exact distance-comparison encryption. We then analyze the computation, storage, communication, and leakage of the protocol. Experiments on four widely used vector datasets show that our method improves the QPS-Recall trade-off over representative secure adaptations of existing RFANNS approaches, scaling effectively to large datasets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haoyu Wang",
+   "Yandi Zhang",
+   "Jiadong Xie",
+   "Yingfan Liu",
+   "Hui Li",
+   "Jeffrey Xu Yu",
+   "Jiangtao Cui"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.16488v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.16488v1",
+  "published_iso": "2026-08-17T12:28:25Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "Finite-horizon quantile martingale posteriors: raw-urn laws and matrix-gain regression",
+  "title_norm": "finite horizon quantile martingale posteriors raw urn laws and matrix gain regre",
+  "abstract": "Martingale posteriors quantify uncertainty by forward-imputing observations from one-step-ahead predictive distributions, but implementations stop after finitely many imputations. For the empirical Pólya-urn posterior of a quantile the law of the stopped state is derived. The quantile of the stopped urn measure keeps the familiar martingale tail-sum variance fraction; the deployed stochastic-approximation tracker with frozen gain $c$ does not. Its variance carries an explicit factor $G_a$ with $a=cf_0(q_τ)$, which may fall below or exceed the tail fraction, and a density-adapted gain restores calibration through a density-free inflation. Shared urn innovations yield the joint law of finitely many quantile levels. For conditional quantile regression, a smoothed martingale posterior started at the ordinary quantile-regression estimator with a full inverse-Jacobian matrix gain satisfies a process Bernstein--von Mises theorem with calibrated finite-horizon bands; scalar or diagonal gains cannot match the sandwich covariance process.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nam Anh Le"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.19839v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.19839v2",
+  "published_iso": "2026-07-22T07:21:59Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "Representation Redistribution in Sparse Autoencoders",
+  "title_norm": "representation redistribution in sparse autoencoders",
+  "abstract": "Presenting the same request with different context or formatting can change which sparse autoencoder (SAE) features respond inside a language model. Understanding these changes raises two questions. Which feature responses recur across related inputs, and which of them contribute to downstream computation?\n  We study this phenomenon as representation redistribution and introduce the redistribution sensitivity score (RSS) to identify large feature changes that recur in a consistent direction. We select features on one set of prompt variants and evaluate them on separate variants. Across 27 pretrained SAEs spanning eight language models, RSS reveals a consistent pattern of redistribution. Context and wrapper transformations produce stronger recurring responses than local edits.\n  We then use two frozen safety readouts to measure how these changes contribute to downstream computation. RSS identifies features with approximately twice the mean held out contribution of features selected by the largest readout coefficients, using activation responses alone. An exact decomposition explains how feature changes and readout coefficients determine their effects on the decision margin. Combining RSS contributions with the clean margin improves recurrent failure AUROC from 0.863 to 0.935 and from 0.901 to 0.958, approaching the full readout results of 0.965 and 0.964.\n  These findings show that recurring changes in sparse representations provide a way to identify features with meaningful downstream contributions. Code is available at https://github.com/OpenSAE/Redistribution-Sensitivity-Score.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ziye Mei",
+   "Haotian Ma"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.21240v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.21240v2",
+  "published_iso": "2026-10-15T04:37:53Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Spatially Conditioned Trajectory Diffusion",
+  "title_norm": "spatially conditioned trajectory diffusion",
+  "abstract": "Multi-Robot Motion Planning (MRMP) requires trajectories that avoid environmental obstacles and collisions between robots in a shared workspace. Diffusion-based planners often address obstacle avoidance through sampling-time guidance, while some conditioned approaches aggregate map geometry into a global representation. We present Spatially Conditioned Trajectory Diffusion (SCTD), a map-conditioned trajectory generator for multi-robot planning. SCTD retains multiple position-aware occupancy tokens accessed through cross-attention throughout a temporal U-Net, with hard endpoint inpainting enforcing start and goal states. One model trained on single-robot demonstrations across procedural environments generates obstacle-aware trajectories without sampling-time obstacle-cost guidance. High-level Conflict-Based Search (CBS) coordinates these trajectories through constrained replanning, retaining inter-agent guidance during sampling and reusing the model across workspace layouts and team sizes. Experiments assess single-robot success and trajectory quality, generalization to unfamiliar layouts with added obstacles, and coordinated multi-robot planning. On 15,000 held-out tasks, SCTD achieves higher success than the evaluated guided diffusion baseline, with the largest gains on hard-detour tasks, while trajectory-quality comparisons show smoother trajectories. Conditioning ablations show higher success with spatial tokens than with a global map embedding, and map-replacement tests demonstrate dependence on the supplied geometry. The resulting multi-robot system achieves higher team success than the compared diffusion baselines, with experiments covering teams of up to 15 robots.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yefim Nudelman",
+   "Dor Atzmon",
+   "Tom Tirer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.26127v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.26127v1",
+  "published_iso": "2026-11-19T13:51:02Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "An Event Preserving Velocity Invariant Representation for Event Cameras",
+  "title_norm": "an event preserving velocity invariant representation for event cameras",
+  "abstract": "Event cameras provide low-latency, high temporal resolution perception for real-time vision tasks such as robotics.The novel circuitry (i.e. asynchronous, independent pixels) that enables these advantages also introduces new algorithmic challenges. Velocity-invariant representations alleviate missing observations under slow motion and motion blur under fast motion, but most discard temporal information by converting events into image-like representations. We propose Set of Centre Active Receptive Fields (SCARF), a real-time velocity-invariant representation that preserves raw events while consistently handling fast motion, stationary scenes, and independently moving objects. SCARF achieves state-of-the-art performance in both computational efficiency and representation quality.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mikihiro Ikura",
+   "Luna Gava",
+   "Jiahang Wu",
+   "Chiara Bartolozzi",
+   "Arren Glover"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.19973v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.19973v1",
+  "published_iso": "2026-09-17T09:46:38Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "Existence and consistency of weighted maximum likelihood estimator for extreme quantile regression",
+  "title_norm": "existence and consistency of weighted maximum likelihood estimator for extreme q",
+  "abstract": "Estimating extreme conditional quantiles faces two major challenges: understanding complex nonlinear relationships between variables and accurately extrapolating into the tails of the distribution, where data are sparse. To address both issues, we introduce a novel approach that combines the theoretical framework of block maxima with the predictive power of generalized random forests. The conditional distribution of maxima is modeled by a generalized extreme value (GEV) distribution whose parameters depend on the covariates and are estimated via a weighted maximum likelihood procedure, with weights derived from generalized random forests to capture complex high-dimensional structures. The conditional quantile estimator follows from the inversion of the estimated GEV distribution function. We establish theoretical results ensuring the existence and consistency of the proposed weighted maximum likelihood estimator. The method provides a robust and flexible framework for extreme quantile regression. The performance of the proposed approach is illustrated using simulated data, as well as an application to financial portfolio losses from stocks listed on the NYSE, AMEX, and NASDAQ.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Lucien M. Vidagbandji",
+   "Alexandre Berred",
+   "Cyrille Bertelle",
+   "Laurent Amanton"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.07344v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.07344v1",
+  "published_iso": "2026-10-05T20:16:40Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "Position: LLM Inference Should Be Evaluated as Energy-to-Token Production",
+  "title_norm": "position llm inference should be evaluated as energy to token production",
+  "abstract": "LLM inference is still evaluated mainly as a model or software problem: accuracy, latency, throughput, and hardware utilization. This is incomplete. At deployment scale, the relevant output is a quality-conditioned token produced under joint constraints from effective compute, delivered data-center power, cooling capacity, PUE, and utilization.\n  We argue that the ML community should treat inference as \\emph{energy-to-token production}. We formalize this view with a dimensionally consistent Token Production Function in which token rate is bounded by both compute-per-token and energy-per-token ceilings. Listed API prices vary by over an order of magnitude across providers, but we use price dispersion only as directional motivation, not as causal evidence of marginal cost. The core physical question is instead: under fixed quality and service targets, when does the binding constraint move from theoretical peak compute toward delivered power, cooling, and operational efficiency?\n  Under this framing, system optimizations -- latent KV-cache compression, sparse or heavily compressed attention, quantization, routing, and difficulty-adaptive reasoning -- are not merely local engineering tricks. They are energy-to-token levers because they reduce FLOPs/token, joules/token, memory traffic, or utilization losses under fixed $(q^{*},s^{*})$. We therefore call for inference papers and benchmarks to report Joules/token, active binding constraint, PUE-adjusted delivered power, and utilization-adjusted token output alongside accuracy and latency.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiang Liu",
+   "Shimiao Yuan",
+   "Zhenheng Tang",
+   "Peijie Dong",
+   "Kaiyong Zhao",
+   "Qiang Wang",
+   "Bo Li",
+   "Xiaowen Chu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.11733v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.11733v1",
+  "published_iso": "2026-05-12T08:15:04Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Pivot-Centric Trajectory Prediction: Bridging Long Horizons via Dynamical Guidance",
+  "title_norm": "pivot centric trajectory prediction bridging long horizons via dynamical guidanc",
+  "abstract": "Forecasting precise future motion of surrounding agents is essential for reliable autonomous vehicles. However, as the demand for longer prediction horizons increases, existing endpoint-completion or iterative-refine methods increasingly struggle with weak guidance and compounding errors. To tackle the long-horizon prediction challenge, we propose Pivot-Centric Trajectory Prediction (PCTP). By introducing ``pivots'' and focusing on predicting pivot points along extended trajectories, we divide the long-term prediction task into short-term sub-tasks at various scales. Specifically, PCTP decouples the long-term trajectory predicting process into two processes: pivot prediction and pivot-based trajectory refinement. The pivot prediction process aims to utilize global map context and agent-to-agent interactions to identify these ``pivot points'', while the pivot-based trajectory refinement process focuses on local map details and refines the short-term trajectory based on predicted ``pivot points''. Compared with existing methods, PCTP provides more intermediate guidance while reducing compounding errors. Moreover, PCTP is a flexible approach that can be integrated into most state-of-the-art trajectory prediction models. Experimental results show that PCTP improves the prediction accuracy of leading models on both Argoverse I and Argoverse II datasets with minimal impact on model size. Specifically, PCTP combined with QCNet outperforms all published ensemble-free methods on the Argoverse II leaderboard at submission.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiucong Zhao",
+   "Jindong Tian",
+   "Hao Miao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.03521v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.03521v1",
+  "published_iso": "2026-08-04T12:05:15Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "Biases-Informed Job Search Guidance: Characterization, Implications, and Targeting Support",
+  "title_norm": "biases informed job search guidance characterization implications and targeting ",
+  "abstract": "Job seekers' expectations about reemployment are increasingly used to study job search, but what their biases reveal about underlying beliefs and preferences is ambiguous. We combine new survey data, structural modeling, and machine learning to uncover the informational content of these expectations and show how they can be used to improve the targeting of employment support. Using a new panel of French job seekers' subjective expectations linked to administrative records, we show that reemployment expectation biases are strongly associated with, and summarize, biases in beliefs about the two fundamentals of search, job offer arrival rates and the wage distribution. These underlying biases are heterogeneous but strongly positively correlated, so their effects on search compound. We then estimate a structural job search model with multiple sources of biased beliefs and show that correcting them helps pessimistic job seekers but can demotivate and hurt optimistic ones, providing a rationale for targeting. Finally, we develop a machine-learning stratification that recovers policy-relevant groups, with distinct patterns of biased beliefs and behaviors, from easily elicited reemployment expectations alone. This gives employment services a simple tool to target informational interventions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Bruno Crépon",
+   "Aurélien Frot",
+   "Christophe Gaillac"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.16827v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.16827v1",
+  "published_iso": "2026-08-17T17:14:23Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "Weighted Gaussian Approximations for Increments of the Uniform Empirical and Quantile Processes: Fixed-Endpoint Extensions to the Finite-Count Scale",
+  "title_norm": "weighted gaussian approximations for increments of the uniform empirical and qua",
+  "abstract": "We establish weighted Gaussian approximations for the uniform empirical and quantile processes and for their increments ending at a fixed point t in (0,1). We first place the classical weighted approximations for the ordinary processes in a common framework and then show that the corresponding increment approximations remain valid uniformly down to the finite-count scale lambda/n, for every fixed lambda > 0. For the empirical increments, the proof splits the sample at t, couples the two resulting conditional empirical processes with independent Brownian bridges, and approximates the binomial fluctuation at t by a Gaussian variable. The three Gaussian components are then combined into a single standard Brownian bridge. For the quantile increments, the Renyi representation and a reversal of the relevant exponential spacings reduce the problem to the weighted approximation of an ordinary uniform quantile process. The resulting bounds hold for 0 <= nu < 1/4 in the empirical case and for 0 <= eta < 1/2 in the quantile case. As an application of the empirical increment approximation, we derive simultaneous weighted Gaussian approximations for the censored and uncensored empirical subdistribution-tail processes arising under random right censoring.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Abdelhakim Necir"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.28222v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.28222v2",
+  "published_iso": "2026-06-26T16:11:52Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "Unlocking Token Rewards via Training-Free Reward Attribution",
+  "title_norm": "unlocking token rewards via training free reward attribution",
+  "abstract": "In this paper, we propose an extremely efficient, training-free method to extract token-level reward signals directly from an existing deep reward model. Our core idea is to attribute the overall process reward to individual tokens by estimating each token's influence. This influence is defined as the change in the final macroscopic reward (e.g., the process reward) when a token is replaced with a semantically null token. Naively calculating this influence is computationally infeasible, requiring N forward passes through the PRM for an N-token sequence. We overcome this bottleneck by proposing a highly efficient gradient-based estimator. Specifically, we use a first-order Taylor approximation, which simplifies the influence calculation to the inner product of the difference between the token embedding and the null token embedding, and the gradient of the reward with respect to the token embedding. This requires only a single forward and backward pass. The resulting token-level rewards enable standard RL algorithms to perform precise credit assignment without requiring additional reward model training. Experiments on challenging reasoning benchmarks demonstrate that our method substantially improves policy optimization efficiency and enhances the generalization of LLM reasoning capabilities. Our P2T outperforms the outcome reward by +4.9% on MathVista for Qwen2.5-VL-7B-Instruct, and +11.5% on AIME24 for Qwen2.5-Math-7B. The code will be released via https://github.com/stonewst/P2T.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sitong Wu",
+   "Haoru Tan",
+   "Bin Xia",
+   "Xichen Zhang",
+   "Jingyao Li",
+   "Shaofeng Zhang",
+   "Xiaojuan Qi",
+   "Bei Yu",
+   "Jiaya Jia"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.18704v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.18704v1",
+  "published_iso": "2026-10-13T16:53:27Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Cropland PAtteRNS: Parallel Dimensional Attention Networks and Attention to Dataset Disparity for Crop Segmentation in Satellite Imagery Time Series Data",
+  "title_norm": "cropland patterns parallel dimensional attention networks and attention to datas",
+  "abstract": "The landscape of satellite imagery time series datasets and boundary-pushing architectures for cropland segmentation has never been richer. However, in this gold rush, important truths are being missed on both fronts, as a drive for the most novel concepts or the largest datasets pushes finer details to the side. In this paper, we present our hybrid transformer-convolutional model, Cropland Parallel Attention and Refinement Network for Segmentation (PAtteRNS), the first model to use self-attention mechanisms separately for each of the temporal, spectral, and spatial aspects of Sentinel-2 multispectral SITS data. To achieve fully-factorised attention in our proposed model, we introduce a novel parallel transformer architecture which significantly reduces the computational complexity of triple-factorised self-attention. We validate our architecture with an in-depth ablation study, and analyse the performance of our model against state-of-the-art crop segmentation models on multiple tile-size variants of the popular PASTIS and MTLCC datasets. Our findings show our model to outperform all others in the task of crop class segmentation, verified across multiple important segmentation metrics, with especially strong performance against compared models seen in the often under-reported parcel delineation quality, for which we use the Boundary IoU metric. We also find that flawed class groupings within datasets can have a significant negative impact on model performance, and report that alternate tile-size variants of crop segmentation datasets produce results incomparable to one-another, invalidating fair comparison between model performance when trained on different tile-sizes. Based on these findings, we suggest further work is required to standardise best practices when constructing SITS crop segmentation datasets, and to enable future dynamic-tile-sizing for ideal model performance.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Joseph Metcalfe",
+   "Sara Sharifzadeh",
+   "Fabio Caraffini"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.38165v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.38165v1",
+  "published_iso": "2026-09-29T17:59:29Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "Semantics for 2D Rasterization",
+  "title_norm": "semantics for 2d rasterization",
+  "abstract": "Rasterization is the process of determining the color of every pixel drawn by an application. Powerful rasterization libraries like Skia, CoreGraphics, and Direct2D put exceptional effort into drawing, blending, and rendering efficiently. Yet applications are still hindered by the inefficient sequences of instructions that they ask these libraries to perform. Even Google Chrome, a highly optimized web browser co-developed with the Skia rasterization library, still produces inefficient instruction sequences even on the top 100 most visited websites. The underlying reason for this inefficiency is that rasterization libraries have complex semantics and opaque and non-obvious execution models.\n  To address this issue, we introduce $μ$Skia, a formal semantics for the Skia 2D graphics library, and mechanize this semantics in Lean. $μ$Skia covers language and graphics features like canvas state, the layer stack, blending, and color filters, and the semantics itself is split into three strata to separate concerns and enable extensibility. We then identify four patterns of sub-optimal Skia code produced by Google Chrome, and then write replacements for each pattern. $μ$Skia allows us to verify that the replacements are correct, including identifying numerous tricky side conditions. We then develop a high-performance Skia optimizer that applies these patterns to speed up rasterization. On 139 Skia programs gathered from the top 100 websites, this optimizer yields a speedup of 1.12$\\times$ over Skia's most modern GPU backend, while taking just 0.03 ms for optimization. The speedups persist across a variety of websites, Skia backends, and GPUs. To provide true, end-to-end verification, optimization traces produced by the optimizer are loaded back into the $μ$Skia semantics and translation validated in Lean.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Bhargav Kulkarni",
+   "Henry Whiting",
+   "Pavel Panchekha"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.23696v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.23696v2",
+  "published_iso": "2026-03-24T20:14:34Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "VibeEdit: Image Editing with Canvas Instructions",
+  "title_norm": "vibeedit image editing with canvas instructions",
+  "abstract": "In text-guided image editing, describing the desired change is often straightforward, but identifying the intended object or region can be cumbersome, especially when several objects look alike. We introduce a new image editing interface that lets users place spatial marks and optional short notes directly on the image. Together, these annotations form a canvas instruction that specifies where to edit and what to change. Our editor, VibeEdit, follows these instructions to perform object addition, removal, replacement, attribute modification, and movement without a separate text prompt. We construct 1.55 million source-target edit pairs with object masks and structured edit descriptions, from which we render canvas instructions during training. We adapt Qwen-Image-Edit with layer-decoupled conditioning that separately encodes source images and canvas instructions for image editing. We train the model with region-weighted supervised fine-tuning, followed by rubric-guided reinforcement learning to improve edit completion, local edit quality, and preservation of unedited regions. We evaluate VibeEdit on an independently constructed, human-curated benchmark of 419 cases emphasizing target selection among similar objects. VibeEdit achieves a VLM rubric score of 79.9 and an outside-region PSNR of 32.8 dB, compared with 67.4 and 24.0 dB for FireRed, the highest-scoring text-instructed baseline in our evaluation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jinjing Zhao",
+   "Fangyun Wei",
+   "Yitong Wang",
+   "Xiuyu Wu",
+   "Yunuo Chen",
+   "Yang Yue",
+   "Sirui Zhang",
+   "Wenbo Wang",
+   "Hongyang Zhang",
+   "Dong Chen",
+   "Yan Lu",
+   "Chang Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.12229v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.12229v1",
+  "published_iso": "2026-10-08T16:15:46Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "Removable and Irreducible: A Token-Cost Ledger for the Multilingual Tokenization Tax",
+  "title_norm": "removable and irreducible a token cost ledger for the multilingual tokenization ",
+  "abstract": "Large language models pay a well-documented tax on non-English text: the same content costs several times more tokens, and because attention is quadratic in sequence length, far more compute. We ask how much of this tax is removable. Framing the token layer as source coding -- transformer compute is monotone in sequence length, whose per-atom floor is the Shannon rate $H/\\log_2 V$, an object already applied to tokenizers in prior work -- we assemble a token-cost ledger that splits each language's cost, at fixed parallel content, into a removable coding redundancy, a residual coding slack, an intrinsic-content term, and an orthogonal, irreducible grapheme-to-phoneme term that governs the multimodal rather than the text cost. On FLORES-200 across eight languages, a production tokenizer costs up to $8.9\\times$ more tokens for Indic scripts than for English; a script-matched code trained on $1,012$ sentences removes a median $64\\%$ of that excess (bootstrap 95\\% CI $[0.638, 0.647]$), and a script-fair information floor shows the intrinsic content differs by under $6\\%$ -- the tax is representational, not informational. A constructed code removes $98\\%$ of a controlled source's redundancy, and the token tax implies up to $79\\times$ attention cost. We are explicit about scope and failure: this is compute-and-memory accounting, not a model-quality claim; we neither measure nor claim the cross-lingual direction of the orthographic term; and our matched code is a conservative small-data demonstration. We contribute the unifying ledger, the removable-versus-intrinsic attribution, and an open one-command harness.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Madhulatha Mandarapu",
+   "Sandeep Kunkunuru"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.00378v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.00378v1",
+  "published_iso": "2026-07-17T15:51:49Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "FedXCrop: Privacy-Preserving Crop Disease Detection via Federated Learning with Post-Aggregation Explainability under Non-IID Farm Distributions",
+  "title_norm": "fedxcrop privacy preserving crop disease detection via federated learning with p",
+  "abstract": "Deep learning can classify crop diseases accurately from benchmark leaf images, but centralized training requires farms to share raw data, and predictions without explanations offer limited support for treatment decisions. We present FedXCrop, a federated crop disease classification pipeline that quantitatively evaluates explanations of the aggregated global model. A MobileNetV2 model trained centrally on PlantVillage achieved 99.38% test accuracy (standard deviation 0.05 over three seeds) on a fixed test set of 5,428 images across 38 classes. Federated models initialized with ImageNet weights were trained for 30 rounds across five clients. FedAvg achieved 98.81% accuracy with identically distributed clients and 98.81%, 98.59%, and 97.78% under Dirichlet label skew (alpha = 1, 0.5, and 0.1, respectively). FedProx was not significantly different from FedAvg at any heterogeneity level (McNemar p > 0.3). Grad-CAM and SmoothGrad explanations were evaluated on 380 test images. Both attributed more energy to the leaf than chance (0.70-0.78 versus 0.60), while Grad-CAM maps from federated and centralized models showed Spearman correlations of 0.74-0.76. Agreement decreased as heterogeneity increased, lesion localization was only modestly above chance, and a model-randomization test indicated that SmoothGrad maps depended substantially on image structure rather than learned parameters. In this setting, label skew reduced federated accuracy by 0.6-1.6 percentage points relative to centralized training. FedAvg largely preserved Grad-CAM behavior, while FedProx provided no measurable benefit.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kriti Saini",
+   "Manikandan P"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.06221v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.06221v1",
+  "published_iso": "2026-11-04T09:30:40Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "DocArena: Turning Raw Documents into Controllable Training Environments for Document Search Agents",
+  "title_norm": "docarena turning raw documents into controllable training environments for docum",
+  "abstract": "Recent methods train search agents via reinforcement learning from (question, answer, evidence) tuples without requiring expert trajectories. The tuples serve as the training environment, and whose properties directly shape what search strategies and generalization abilities the agent can develop. While prior works have made encouraging progress in improving training data quality, existing environments remain predominantly text-based and existing approaches can struggle to construct training environments that are controllable, scalable, and account for multimodal data. Given this, we propose DocArena, a fully automated data curation pipeline building on the practical need for multimodal document search and question-answering. It transforms raw document collections into training environments for search agents without any human annotation. The pipeline first structures and indexes documents through MLLM-based visual perception, then profiles and leverage the cross-page information distribution to construct reasoning-intensive QA pairs, as well as performs cascaded quality assurance operations via MLLM. We introduce DocArena-79K with QA pairs from 8,336 documents spanning 16 domains and 49 languages. We further design a Doc-Search agent infrastructure that decouples visual perception from the policy model, allowing text-based LLMs to serve as the reasoning backbone for multimodal document retrieval and QA. Under a unified evaluation framework where only the policy model differs, experiments on six multimodal document scenarios and seven text-based QA benchmarks show that agents trained on DocArena data achieve the best performance on both retrieval accuracy and QA quality. Further analysis on agent search behaviors confirms the effectiveness and controllability of the constructed training environment.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiamian Wang",
+   "Ruiyi Zhang",
+   "Tong Yu",
+   "Jing Shi",
+   "Samyadeep Basu",
+   "Rajiv Jain",
+   "Zhiqiang Tao",
+   "Tong Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.26122v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.26122v1",
+  "published_iso": "2026-05-27T21:21:42Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "A weighted quantile filter based framework for interface optimal design problems",
+  "title_norm": "a weighted quantile filter based framework for interface optimal design problems",
+  "abstract": "We present a robust and efficient numerical framework based on a median filter scheme for solving a broad class of interface optimal design problems, from image segmentation to topology optimization. A key innovation of our work is the extension of the binary scheme into a level-set scheme via a weighted quantile interpretation. Unlike traditional binary iterative convolution-thresholding method (ICTM), this continuous weighted quantile filter scheme effectively overcomes the pinning effect caused by spatial discretization, achieving interface evolution even with small time steps. We also provide a rigorous theoretical analysis, proving the unconditional energy stability of the iterative scheme. Furthermore, we prove that for a wide class of data fidelity terms, the convex relaxation inherently enforces a binary solution, justifying the effectiveness of the method without explicit penalization. Numerical experiments on the Chan--Vese model, the local intensity fitting (LIF) model, and topology optimization in Stokes flow demonstrate that the proposed efficient continuous framework effectively eliminates the pinning effect, guarantees unconditional energy stability, and accurately converges to binary solutions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sihao Cheng",
+   "Ziming Shao",
+   "Dong Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.19155v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.19155v2",
+  "published_iso": "2026-02-22T12:35:16Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?",
+  "title_norm": "do new attention mechanisms actually fix attention sinks at million token contex",
+  "abstract": "Long context language models now advertise windows of one million tokens, but two habits limit how much of that window is used. Attention heads with nothing useful to read still spend their budget on the first token, which is called the attention sink, and where a fact sits in the context changes whether the model finds it. Gated attention cut first token attention from 46.7 percent to 4.8 percent at NeurIPS 2025, and Kimi K3 pairs that idea with Kimi Delta Attention and Attention Residuals behind a one million token window, eight times past the range where these diagnostics have been reported. This paper asks whether the fix survives that jump. We build SinkProbe, a suite that measures sink mass, massive activation, position resolved recall and the recency gap, and apply it to four small models that differ only in how they mix tokens and depth. Three results follow. The training objective produces the sink, not the architecture. Gating did not reproduce its published effect at our scale. Sink mass, activations and position bias moved independently. Code, data and the measurement protocol are released at https://github.com/sararizwan7/Attention-Mechanisms-in-1M-Context-Window",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sara Rizwan",
+   "Samaanah Abdus Salam",
+   "Mohammed Mudassir Uddin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.08574v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.08574v2",
+  "published_iso": "2026-09-08T11:10:11Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "The Role of Feedback Alignment in Self-Distillation",
+  "title_norm": "the role of feedback alignment in self distillation",
+  "abstract": "Conditioning a language model on additional context, such as feedback on a previous attempt, typically improves its response. Self-distillation trains the model to retain this improvement when the context is not present. The method works by matching the model's output distribution under two settings: a student that sees only the question, and a self-teacher that also sees the context. What the model learns therefore depends on what context the self-teacher receives, yet the design of this context remains largely unexplored.\n  We study context design for self-distillation by training a solver on feedback from a frozen critic. We compare three conditions: (i) a binary reward (GRPO), (ii) the reference solution, and (iii) a step-by-step critique aligned to the solver's reasoning trace.\n  Step-aligned critique yields the largest gains, outperforming GRPO by 16.11 points and reference-solution-conditioned self-distillation by 5.27 points (Avg@12). Per-token advantage analysis reveals why: step-aligned feedback targets only the tokens where reasoning fails, leaving correct behavior intact. Conditioning on the reference solution, by contrast, pressures the model to change its behavior at every token (even correct steps) because an alternative derivation inevitably differs in phrasing and approach. This suggests that structural alignment between feedback and the solver's reasoning is a key driver of self-distillation effectiveness.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Semih Kara",
+   "Oğuzhan Ersoy"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.11173v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.11173v1",
+  "published_iso": "2026-06-09T17:50:09Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "Search Contests",
+  "title_norm": "search contests",
+  "abstract": "We study contests in which players search sequentially, drawing from a distribution at a cost per draw, and the highest accepted value wins the prize. We analyze unlimited and bounded search, with and without recall. Equilibria are distribution-free, depending only on the number of players, search depth, and the cost-prize ratio. With multiple prizes, equilibrium depends only on the average and the last-place prize. Entry has two effects, discouragement, which lowers the acceptance threshold, and selectivity, which raises it. With unlimited search, competition dissipates all rents, leaving only discouragement. With bounded search, rents survive, selectivity dominates at low cost, and the threshold is single-peaked in the number of players. In large fields discouragement prevails. A planner's optimal prize is invariant to location shifts and rises with tail thickness. Two players are optimal with unlimited search, while heavy tails favor larger fields when search is bounded.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Emre Ozdenoren",
+   "Murat Erkurt"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.20683v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.20683v4",
+  "published_iso": "2026-03-21T06:55:08Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "Plan Canvas: Fixed Reasoning Regions for Continuous Language Flows",
+  "title_norm": "plan canvas fixed reasoning regions for continuous language flows",
+  "abstract": "Continuous language flows generate text by denoising all positions of a target canvas together. The natural way to add reasoning to such a model is to write a trace ahead of the answer, but the trace length changes from question to question. The answer start is therefore unknown during denoising, and the model has to decide the trace length, the place of every trace token, and the answer at the same time. We propose Plan Canvas to fix the boundary between the trace and the answer. A plan region of fixed capacity holds a compact trace, supervised padding fills its unused positions, and the answer starts at a fixed position. The fixed regions also allow separate denoising clocks for the plan and for the answer. With the trace text, backbone, and canvas length of the free-trace baseline held fixed, Plan Canvas improves accuracy on ProsQA and on Deep ProsQA, a graph benchmark with longer proofs. On Deep ProsQA, accuracy rises from 73.0\\% to 87.0\\%, the share of questions answered with a valid path rises from 30.8\\% to 59.1\\%, and the gain is largest on the longest proofs.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Miaohe Niu",
+   "Pengxiang Li",
+   "Jingbo Zhu",
+   "Tong Xiao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.05815v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.05815v1",
+  "published_iso": "2026-10-05T05:11:04Z",
+  "from_query": [
+   "response weighted quantile canvas"
+  ]
+ },
+ {
+  "title": "AdaptToken: Entropy-based Adaptive Token Selection for MLLM Long Video Understanding",
+  "title_norm": "adapttoken entropy based adaptive token selection for mllm long video understand",
+  "abstract": "Long video understanding remains challenging for Multi-modal Large Language Models (MLLMs) due to high memory costs and context-length limits. Prior approaches mitigate this by scoring and selecting frames/tokens within short clips, but they lack a principled mechanism to (i) compare relevance across distant video clips and (ii) stop processing once sufficient evidence has been gathered. We propose AdaptToken, a training-free framework that turns an MLLM's self-uncertainty into a global control signal for long-video token selection. AdaptToken splits a video into groups, extracts cross-modal attention to rank tokens within each group, and uses the model's response entropy to estimate each group's prompt relevance. This entropy signal enables a global token budget allocation across groups and further supports early stopping (AdaptToken-Lite), skipping the remaining groups when the model becomes sufficiently certain. Across four long-video benchmarks (VideoMME, LongVideoBench, LVBench, and MLVU) and multiple base MLLMs (7B-72B), AdaptToken consistently improves accuracy (e.g., +6.7 on average over Qwen2.5-VL 7B) and continues to benefit from extremely long inputs (up to 10K frames), while AdaptToken-Lite reduces inference time by about half with comparable performance. Project page: https://haozheqi.github.io/adapt-token",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haozhe Qi",
+   "Kevin Qu",
+   "Mahdi Rad",
+   "Rui Wang",
+   "Alexander Mathis",
+   "Marc Pollefeys"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.28696v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.28696v1",
+  "published_iso": "2026-03-30T17:14:15Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "SWE-Trail: History-Guided Trajectory Collection for Coding Agent Training",
+  "title_norm": "swe trail history guided trajectory collection for coding agent training",
+  "abstract": "Coding agents solve repository issues through long sequences of exploration, editing, and validation. These trajectories are increasingly used as post-training data, so how they are collected shapes what the trained model learns. A common approach is to sample multiple trajectories independently for each issue and then select or curate them. However, as more trajectories are sampled independently, later trajectories become increasingly redundant, even though earlier trajectories could guide where subsequent collection effort should be spent. A natural way to use this history is to expose it to the coding agent as advice. But training on such trajectories can make the model rely on advice that is unavailable at test time, creating a train-test mismatch. Instead, we argue that history should guide where collection effort is spent, while the coding agent decides what to generate. We introduce SWE-Trail, a trajectory collector that uses earlier trajectories to guide subsequent collection while keeping that history outside the coding agent's context. During a new rollout, SWE-Trail uses history to identify a state where additional collection effort may be useful. There, the coding agent proposes candidate next actions from its ordinary context, and SWE-Trail briefly executes them from the same checkpoint to decide which route continues. We evaluate collection approaches by training student models on the trajectories they produce. For a 124B student initialized from Ling-3.0-flash-base, SWE-Trail improves mean resolution over independent sampling by 2.33 and 1.60 percentage points on SWE-bench Multilingual and SWE-bench Pro, respectively. Without history, the same pipeline produces more resolved trajectories than independent sampling, but improves by only 0.11 points on Multilingual. These results show the value of using history to guide collection without exposing it to the coding agent.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ziming Li",
+   "Lu Yu",
+   "Jiatan Huang",
+   "Qing Cui",
+   "Jun Zhou",
+   "Chuxu Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.02074v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.02074v1",
+  "published_iso": "2026-11-01T17:26:42Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "CuRast: Cuda-Based Software Rasterization for Billions of Triangles",
+  "title_norm": "curast cuda based software rasterization for billions of triangles",
+  "abstract": "Previous work shows that small triangles can be rasterized efficiently with compute shaders. Building on this insight, we explore how far this can be pushed for massive triangle datasets without the need to construct acceleration structures in advance.\n  Method: A 3-stage rasterization pipeline first rasterizes small triangles directly in stage 1, using atomicMin to store the closest fragments. Larger triangles are forwarded to stages 2 and 3.\n  Results: CuRast can render models with hundreds of millions of triangles up to 2-5x (unique) or up to 12x (instanced) faster than Vulkan. Vulkan remains an order of magnitude faster for low-poly meshes.\n  Limitations: We currently focus on dense, opaque meshes that you would typically obtain from photogrammetry/3D reconstruction. Blending/Transparency is not yet supported, and scenes with thousands of low-poly meshes are not implemented efficiently.\n  Future Work: To make it suitable for games and a wider range of use cases, future work will need to (1) optimize handling of scenes with tens of thousands of nodes/meshes, (2) add support for hierarchical clustered LODs such as those produced by Meshoptimizer, (3) add support for transparency, likely in its own stage so as to keep opaque rasterization untouched and fast.\n  Source Code: https://github.com/m-schuetz/CuRast",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Markus Schütz",
+   "Lukas Lipp",
+   "Elias Kristmann",
+   "Michael Wimmer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.21749v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.21749v2",
+  "published_iso": "2026-04-23T14:57:24Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "Token Warping Helps MLLMs Look from Nearby Viewpoints",
+  "title_norm": "token warping helps mllms look from nearby viewpoints",
+  "abstract": "Can warping tokens, rather than pixels, help multimodal large language models (MLLMs) understand how a scene appears from a nearby viewpoint? While MLLMs perform well on visual reasoning, they remain fragile to viewpoint changes, as pixel-wise warping is highly sensitive to small depth errors and often introduces geometric distortions. Drawing on theories of mental imagery that posit part-level structural representations as the basis for human perspective transformation, we examine whether image tokens in ViT-based MLLMs serve as an effective substrate for viewpoint changes. We compare forward and backward warping, finding that backward token warping, which defines a dense grid on the target view and retrieves a corresponding source-view token for each grid point, achieves greater stability and better preserves semantic coherence under viewpoint shifts. Experiments on our proposed ViewBench benchmark demonstrate that token-level warping enables MLLMs to reason reliably from nearby viewpoints, consistently outperforming all baselines including pixel-wise warping approaches, spatially fine-tuned MLLMs, and a generative warping method.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Phillip Y. Lee",
+   "Chanho Park",
+   "Mingue Park",
+   "Seungwoo Yoo",
+   "Juil Koo",
+   "Minhyuk Sung"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.02870v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.02870v1",
+  "published_iso": "2026-04-03T08:37:08Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Privacy Evaluation of Generative Models for Trajectory Generation",
+  "title_norm": "privacy evaluation of generative models for trajectory generation",
+  "abstract": "Trajectory data is fundamental to modern urban intelligence, yet its sensitivity raises significant privacy concerns. Generative models such as Generative Adversarial Networks, Variational Autoencoders, and Diffusion Models have been developed to generate realistic synthetic trajectory data by capturing underlying spatiotemporal distributions and mobility patterns. Although these models are often assumed to preserve privacy due to their generative nature, this assumption does not necessarily hold. In this work, we investigate the intersection of generative trajectory modeling and privacy evaluation. By identifying applicable empirical methods for assessing privacy preservation in trajectory generation tasks, we demonstrate a significant gap in the evaluation of privacy for generative trajectory models. Motivated by this gap, we implement Membership Inference Attacks against representative models, demonstrating the feasibility of using such empirical privacy evaluation methods and showing that their generative nature does not eliminate privacy risks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Stavros Bouras",
+   "Ioannis Kontopoulos",
+   "Chiara Pugliese",
+   "Francesco Lettich",
+   "Emanuele Carlini",
+   "Hanna Kavalionak",
+   "Chiara Renso",
+   "Konstantinos Tserpes"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.15246v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.15246v1",
+  "published_iso": "2026-05-14T10:57:34Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "Search-to-World: Evaluation of 3D World Delivery from User Request through Web Search",
+  "title_norm": "search to world evaluation of 3d world delivery from user request through web se",
+  "abstract": "Agentic systems can interpret user requests, search the live web, and use external tools, but their ability to transform retrieved web content into a usable 3D world has not been systematically evaluated. No established end-to-end pipeline or benchmark exists for this capability. We introduce Search-to-World, an end-to-end evaluation task covering request understanding, web visual-content retrieval, and 3D-world delivery. We define Observed Retrieval Rate (ORR) and World Delivery Rate (WDR) to distinguish observing relevant content from successfully delivering a request-aligned, perceptually acceptable world. We also present WorldSearcher, a reuse-then-reconstruction harness that connects existing search agents to world delivery: it first retrieves reusable 3D worlds and, when none are available, reconstructs a world from video. A structured recovery controller revises temporal grounding, replaces source videos, or reformulates queries after failure. Using WorldSearcher, we benchmark representative models on Search-to-World and study supervised fine-tuning (SFT) for recovery subagents. Results show that delivery depends on the underlying agentic model, and that relevant-content observation does not ensure world delivery. Jointly training recovery agents improves delivery success and action efficiency. Search-to-World makes agentic 3D-world delivery measurable, while WorldSearcher provides a practical evaluation harness with recovery capabilities.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zixiao Gu",
+   "Yabo Chen",
+   "Xunzhi Xiang",
+   "Yu He",
+   "Haibin Huang",
+   "Chi Zhang",
+   "Yunbo Wang",
+   "Xuelong Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.07605v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.07605v2",
+  "published_iso": "2026-09-07T15:13:50Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "Good Token Hunting: A Hitchhiker's Guide to Token Selection for Visual Geometry Transformers",
+  "title_norm": "good token hunting a hitchhiker s guide to token selection for visual geometry t",
+  "abstract": "Visual geometry transformers have become powerful architectures for multi-view 3D reconstruction, enabling joint prediction of multiple 3D attributes in a feed-forward manner. However, their computational cost grows quadratically with the input sequence length due to the global attention layers inside these models. This limits both their scalability and efficiency. In this work, we address this challenge with a simple yet general strategy: restricting the number of key/value tokens that each query interacts with during global attention. To achieve effective token selection, we introduce a two-stage framework. First, an inter-frame selection step operates at the frame level to identify frames that should be preserved. Second, an intra-frame selection step further discards more redundant tokens within the selected frames. Our analysis highlights the advantage of a diversity-based strategy for inter-frame selection, which ensures broad coverage of the scene. For intra-frame selection, we show that layer-aware sparsification is necessary, with the selection process guided by the entropy of the global attention pattern. Our approach offers a superior speed-accuracy trade-off compared to existing solutions. Extensive experiments show that it accelerates visual geometry transformers by over 85% for scenes with 500 images while maintaining, or even improving, baseline performance, which hints that how our token selection strategy can play a crucial role in future applications of visual geometry transformers. Our project website is available at https://zsh2000.github.io/good-token-hunting.github.io.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shuhong Zheng",
+   "Michael Oechsle",
+   "Erik Sandström",
+   "Marie-Julie Rakotosaona",
+   "Federico Tombari",
+   "Igor Gilitschenski"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.23892v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.23892v2",
+  "published_iso": "2026-05-22T17:55:13Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Not Every Divergence Should Be Suppressed: Counterfactual Recoverability in On-Policy Distillation",
+  "title_norm": "not every divergence should be suppressed counterfactual recoverability in on po",
+  "abstract": "On-policy distillation (OPD) supervises student-visited trajectories, yet divergence-based rules cannot determine whether an erroneous prefix remains correctable. We formulate this decision as counterfactual recoverability and replay each error state through budget-matched teacher-continuation and rollback branches. Based on their relative success, states are categorized as recoverable, irreversible-but-avoidable, or ambiguous, and these labels guide whether training retains, rolls back, or conventionally supervises the corresponding trajectory. On AIME branch diagnostics, the mean continuation-minus-rollback effect is 0.185 for recoverable states and -1.000 for irreversible-but-avoidable states, demonstrating opposite intervention preferences. A branch-derived recoverability proxy achieves an AUC of 1.000, substantially outperforming divergence alone at 0.392. Across frozen evaluations, recoverability-aware control achieves the strongest recorded performance, reaching 0.578 success on held-out AIME2025 compared with 0.517 for the best baseline. It also improves AIME2024-2025 average@32 from 0.2656 to 0.3125 and GPQA-Diamond average@32 from 0.2702 to 0.3070. Component ablations further show that retaining teacher-correctable prefixes provides the largest individual contribution. These findings establish recoverability as an outcome-grounded decision variable for selective supervision in OPD.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "De Jiang",
+   "Zhengyang Zhang",
+   "Kehong Yuan",
+   "Shaohua Ma"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.04408v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.04408v3",
+  "published_iso": "2026-08-05T03:32:08Z",
+  "from_query": [
+   "crop feedback trajectory recoverability"
+  ]
+ },
+ {
+  "title": "Information Redistribution Under Reductions in NP Search",
+  "title_norm": "information redistribution under reductions in np search",
+  "abstract": "Using reductions from structured P-matrix violation search to classical NP-complete formulations such as 3-SAT and Subset Sum, we examine the relationship between representational expansion, auxiliary variables, local inferability, and information accessibility. Rather than viewing reductions purely as computational transformations, we interpret them as mechanisms that redistribute hidden witness information across enlarged representations. From this perspective, reductions, gadgets, and auxiliary structures may expose globally encoded witness information to local propagation and inference, while search algorithms act as decoding procedures attempting to recover the original hidden witness. The resulting observations suggest that representational expansion may improve local inferability by introducing auxiliary variables and consistency structures, while preserving the need to recover the underlying witness information. This work is exploratory in nature and proposes a conceptual framework for understanding how reductions reshape information accessibility in NP search.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jing-Yuan Wei"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.20236v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.20236v1",
+  "published_iso": "2026-05-17T02:11:06Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "NEBULA: A Language - Independent Specification for Opaque Rotating Refresh Tokens",
+  "title_norm": "nebula a language independent specification for opaque rotating refresh tokens",
+  "abstract": "Refresh tokens are among the most sensitive credentials in modern authentication systems: long-lived, bearer-style, and sufficient to mint access tokens for days or weeks. RFC 9700, the current Best Current Practice for OAuth 2.0 security, mandates that refresh tokens issued to public clients be rotated on every use with replay (reuse) detection, or be sender-constrained. But the BCP specifies policy, not mechanism: it prescribes no wire format, no storage schema, no ordering of verification steps, no concurrency contract, and no semantics for edge cases such as lost-response retries or key rotation. Implementations may therefore diverge in precisely the corner cases that determine security outcomes.\n  We present NEBULA, a precise, language-independent specification of the RFC 9700 refresh-token model, together with ten conformant reference implementations (TypeScript, Python, Go, Rust, Java, PHP, C#, Ruby, Elixir, Dart). NEBULA tokens are opaque -- a 128-bit public selector and a 256-bit secret verifier, both CSPRNG output, carrying no claims and no signature -- so token validity is a property of server-side state rather than of cryptographic verification. Its conformance methodology publishes the behavioural suite as data rather than as prose: 38 scenarios in one machine-readable file that every implementation executes through a thin per-language runner, so that drift by transcription is structurally excluded. We describe the specification -- including a compare-and-set rotation contract that closes a reproducible bypass of reuse detection under concurrent refresh -- analyse its security properties including its post-quantum posture, and report on cross-language conformance as a method for multi-implementation security specifications. The specification, implementations, and conformance artefacts are open source under the Apache License 2.0.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Matteo Teodori"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.04115v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.04115v1",
+  "published_iso": "2026-08-04T18:10:55Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Mycelial Search: A Graph-Structured Metaheuristic for Continuous Optimisation",
+  "title_norm": "mycelial search a graph structured metaheuristic for continuous optimisation",
+  "abstract": "Continuous optimisation methods need to balance sharing information and maintaining alternative search directions. In this paper, we introduce Mycelial Search (Myco), a graph-structured metaheuristic designed around active tips, community-weighted flow, adaptive cord plasticity, and anchor-based injection. Candidate solutions form an evolving spatial graph in which a Louvain partition distinguishes within-community from cross-community information exchange. Adaptive cord plasticity subsequently modifies active tip-to-tip edges according to their alignment with the local flow. An anchor-based injection mechanism supplements the graph-driven tip dynamics. We evaluated Myco on the CEC 2022 single-objective bound-constrained benchmark suite at dimensions $D=10$ and $D=20$, using 30 independent runs per algorithm-function pair. The comparison includes eleven established optimisers from several search families. Myco reaches competitive results on selected functions across both dimensions. The ablation analysis further shows that community structure regulates the range of graph-based information exchange, whereas cord plasticity controls the persistence of local directional influence. These findings indicate that graph-structured local interaction can support continuous optimisation, while its effectiveness depends on landscape structure and information transfer across local search regions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mohammad Mahdi Dehshibi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.23323v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.23323v2",
+  "published_iso": "2026-08-24T14:39:00Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "GreedTok Is a 0.3287-Approximation, and Greedy Tokenizers Lose Order $1/\\log k$ on Fixed Alphabets",
+  "title_norm": "greedtok is a 0 3287 approximation and greedy tokenizers lose order 1 log k on f",
+  "abstract": "A tokenizer's vocabulary is built once and used on every input, so it matters how much compression a greedy construction can lose. We study two greedy constructions: GreedTok (Lim et al., 2025), which adds the string that saves the most tokens, and byte-pair encoding (BPE), which merges a most frequent adjacent pair. We prove that GreedTok saves at least $0.3287$ of the optimal number of tokens saved on every corpus, while no constant above $0.33862$ is possible. The key idea is that, given the order of greedy's choices, the damage inside an optimal token is fixed by two numbers. On a fixed alphabet both algorithms are asymptotically optimal and their worst deficit with budget $k$ has order $1/\\log k$: one counting argument gives the upper bound for both, and one binary corpus, whose first greedy commitment erases a boundary between optimal tokens, gives the matching lower bound for both (for GreedTok, on its committed segmentation), even if greedy's continuation may use almost twice the budget. For BPE on one binary string, a forced first merge can cost $Ω(k)$ final tokens, yet $2k+3$ rules always repair it.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kundan Baliga",
+   "Aiden Xie",
+   "Aditya Byju"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.07346v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.07346v3",
+  "published_iso": "2026-11-05T02:36:12Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Found by Search, Broken by a Shortcut: Transfer and Tampering of Searched Intrinsic Rewards",
+  "title_norm": "found by search broken by a shortcut transfer and tampering of searched intrinsi",
+  "abstract": "Can a search over innate drives find intrinsic rewards that help a reinforcement-learning agent learn, transfer to a task it never saw, and resist an exploit that was absent during the search? Each candidate reward combines four generic events (a new view, a pickup, a drop and a toggle), each with a weight, a relief and a refill rate. We ran three pre-registered stages; the search protocol was locked in a public, timestamped commit before any search result existed. CMA-ES and an equal-budget random search used 1,560 PPO training runs, and the final evaluation and tamper test used 340. On the held-out task, KeyCorridorS3R2, the CMA-ES-selected reward (E) beat task-only PPO, episodic novelty and the random-search-selected reward (R) in all 3 registered comparisons, all of them meaningful by the registered size rule. Among these generic rewards E transferred best; the earlier paper's satiation reward, which on this task is given hand-wired key and locked-door events, did better (20 of 20 seeds solved against 4 of 20; descriptive). On UnlockPickup, where that reward uses generic events, E's mean area exceeded it by 0.276 (descriptive). On the training tasks there was no registered difference between E and R: both E-over-R tests missed. A free reset action, absent during the search, collapsed E's learning on DoorKey-8x8 (mean area 0.829 without it, 0.136 with it; registered) to below task-only PPO (descriptive). The searched drives helped on every task tested, but a reward given task-specific events did better on the held-out task, and selection gave E no protection against an exploit absent from the search.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chase J. Metoyer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.04838v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.04838v1",
+  "published_iso": "2026-11-03T13:06:42Z",
+  "from_query": [
+   "support preserving search rasterization"
+  ]
+ },
+ {
+  "title": "The Token Games: Evaluating Language Model Reasoning with Puzzle Duels",
+  "title_norm": "the token games evaluating language model reasoning with puzzle duels",
+  "abstract": "Evaluating the reasoning capabilities of Large Language Models is increasingly challenging as models improve. Human curation of hard questions is highly expensive, especially in recent benchmarks using PhD-level domain knowledge to challenge the most capable models. Even then, there is always a concern about whether these questions test genuine reasoning or if similar problems have been seen during training. Here, we take inspiration from 16th-century mathematical duels to design The Token Games (TTG): an evaluation framework where models challenge each other by creating their own puzzles. We leverage the format of Programming Puzzles - given a function that returns a boolean, find inputs that make it return True - to flexibly represent problems and enable verifying solutions. Using results from pairwise duels, we then compute Elo ratings, allowing us to compare models relative to each other. We evaluate 10 frontier models on TTG, and closely match the ranking from existing benchmarks such as Humanity's Last Exam, spending less than $200 USD and without involving any human effort in creating puzzles. We also find that creating good puzzles is still a highly challenging task for current models. Overall, our work suggests new paradigms for evaluating reasoning that avoid saturation by design, and that allow testing models for other skills like creativity and task creation alongside problem solving.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Simon Henniger",
+   "Gabriel Poesia"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.17831v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.17831v3",
+  "published_iso": "2026-02-19T20:49:15Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Selective Amortization of Full-Budget Counterfactual Reasoning for Visual Token Communication",
+  "title_norm": "selective amortization of full budget counterfactual reasoning for visual token ",
+  "abstract": "Generative image communication transmits compact semantic tokens under a limited packet budget, where token selection directly affects the final reconstruction quality after the complete packet is decoded. However, accurately estimating the terminal value of every candidate token requires repeated receiver-side reconstruction, resulting in substantial encoder-side computation. To address this problem, we propose ACV-Gate, an adaptive candidate evaluation framework that learns to approximate full-budget counterfactual evaluation and selectively assigns exact evaluations to the most informative candidates. Specifically, a set-aware student is trained using terminal advantages and regrets to predict candidate rankings directly, while a selective refinement mechanism evaluates only a bounded candidate set containing both Local-MDL and direct actions; cost-based thresholds further enable explicit control of the average evaluation workload. Experiments on CIFAR-10 show that ACV-Gate consistently improves reconstruction quality while substantially reducing candidate evaluations; at 0.20 bpp, the primary adaptive configuration improves PSNR over LocalMDL by 0.636 dB with only 2.13 candidate evaluations per image, corresponding to 27.60% of the calls required by the Exact-Full expert. Matched-candidate comparisons, synchronized GPU measurements, and evaluations on STL-10 and 384 *384 scale transfer further demonstrate consistent quality computation trade-offs, with particularly pronounced gains at low bit rates. These results show that combining terminal-value learning with selective candidate evaluation provides an effective and controllable mechanism for allocating encoder computation in packet-constrained generative image communication.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qinglei Qi",
+   "Zhihe Liang",
+   "Fengzhan Jing",
+   "Shenao Zhu",
+   "Lei Zhang",
+   "Chenyang Zhang",
+   "Shuqing He",
+   "Jia Guo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.30756v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.30756v1",
+  "published_iso": "2026-09-25T03:31:35Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Where a Model Sends Its Own Repeated Token",
+  "title_norm": "where a model sends its own repeated token",
+  "abstract": "Black-box model identification works by scoring a model's response to natural-language prompts. One line of work feeds models a degenerate input -- their own token, repeated -- to find a failure mode rather than an identity. We take that input and ask where the model goes when it does not. For each token t, read argmax p(. | t, t) in one forward pass; the result is a map on the whole vocabulary, with two halves. The first -- which tokens are fixed points -- is partially anticipated, and we report it as a failed estimand: the natural distance on it is 83% cardinality, separates a corpus manipulation by two bits in 3471 against a precision floor of zero, and attributes families at 0.5833. The second half, where the map sends tokens that are not fixed points, is unrecorded; the one paper holding those tokens logged them as a zero. Pairing on the source token removes the cardinality confound by construction (r from 0.9128 to -0.0932) and attributes families at 0.8333 -- twelve models scored against a pool of nineteen -- with chance 0.1389, across seven tokenizer groups and several corpora. Two nulls clear it: frequency-matched destinations agree at 0.1429, independent marginals at 0.0798. Family predicts agreement better than tokenizer (0.2031 against 0.1205), and recurrent architectures cluster at balanced accuracy 1.0 against a 0.7895 majority rate, or 0.90 once each model's dominant destination is excluded -- the figure we stand behind. We measure the robustness envelope: 8-bit weight rounding moves the map less than deduplicating the training corpus does (0.9004 against 0.6353, on one support), 4-bit destroys it (0.0098; 0.1812 at deployment granularity, so not a coarseness artefact), and the precision floor varies by model from 0.201 to 0.9778. All estimands and kill conditions were registered before the data, and the failed one is reported as fully as the surviving one.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nicolás Vera Zúñiga"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.31181v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.31181v1",
+  "published_iso": "2026-09-25T12:13:31Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Efficient Training-Free Multi-Token Prediction via Embedding-Space Probing",
+  "title_norm": "efficient training free multi token prediction via embedding space probing",
+  "abstract": "Large Language Models (LLMs) possess latent multi-token prediction (MTP) abilities despite being trained only for next-token generation. We introduce ESP (Embedding-Space Probing), a simple and training-free MTP method that probes an LLM using on-the-fly mask tokens drawn from its embedding space, enabling parallel future-token prediction without modifying weights or relying on draft models. ESP constructs a speculative token tree by sampling Top-K candidates from mask-token logits and applies a lightweight pruning rule to retain high-probability continuations. During generation, predictions are verified in parallel, yielding lossless decoding while significantly reducing model calls and increasing token throughput. ESP consistently outperforms existing training-free baselines, improving acceptance length by 7-11% over LADE on LLaMA3 and 7-8% on Qwen3, and increasing throughput by up to 15-19% over the strongest baseline. Finally, we provide theoretical insight and empirical evidence showing that decoder layers naturally align mask-token representations with next-token states, enabling accurate multi-step prediction without retraining or auxiliary models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Raghavv Goel",
+   "Mukul Gagrani",
+   "Mingu Lee",
+   "Chris Lott"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.17942v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.17942v2",
+  "published_iso": "2026-03-18T17:14:01Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Does a Language Server Save Tokens for Coding Agents? A Measurement Methodology and Preliminary Study",
+  "title_norm": "does a language server save tokens for coding agents a measurement methodology a",
+  "abstract": "Coding agents spend most of their context budget on retrieval. Lexical retrieval (grep) is universal, instant, and zero-setup, but noisy: it cannot tell a definition from a call from a comment. Semantic retrieval via the Language Server Protocol (LSP) is precise and typed, but needs a running, indexed server and pays a per-symbol round-trip. The claim that semantic retrieval is more token-efficient is, we find, asserted almost everywhere and measured almost nowhere: no public source isolates the LSP-vs-lexical token delta for an agent at equal task-success. This paper formalizes the question with one metric (tokens-to-success), specifies a five-arm ablation isolating semantic retrieval from confounds, maps three pre-stated failure modes onto measurable variables, and reports a preliminary study (Python and TypeScript repos; Claude Opus 4.8, Sonnet 4.6, Haiku 4.5). The answer is conditional and usually negative. On symbol-named localization the LSP costs tokens (+6% to +118%) and the agent ignores it when free. On reference-completeness it buys precision but not token savings and cannot raise the recall ceiling set by agent thoroughness; it saves tokens only for the weakest model. Tool choice is task-dependent: models default to grep on localization (0-6% semantic use) but reach for the LSP about half the time on reference tasks, unprompted. On edits scored by real test execution the gap is starkest: grep solves multi-file renames perfectly, a location-only LSP fails three-quarters of them by missing a call site, and even a complete, index-warmed, text-enriched LSP (each reference's line inline, as production LSP-MCP servers do) recovers most of the gap but cannot close it, since a rename must touch comments and strings that semantic references exclude. The implication is not LSP-always but an adaptive router keyed on task class, model capability, and lexical noise.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Pengcheng Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.13568v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.13568v1",
+  "published_iso": "2026-06-29T04:09:18Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Token-Budgeted Escalation for Financial Document Question Answering: Cost Is Predictable, Benefit Is the Bottleneck",
+  "title_norm": "token budgeted escalation for financial document question answering cost is pred",
+  "abstract": "Retrieval-augmented generation systems can route difficult queries to deeper context, but batch deployments must allocate a shared token budget across calls whose costs vary by query. We formulate selective escalation as finite-batch allocation for financial document question answering. Each of 150 FinanceBench questions first receives a top-1 retrieval answer. Predictors estimate the adjudication-quality gain and token cost of an optional top-5 call, and the allocator prioritizes calls by predicted gain per token. At the nominal 10% budget, gain-per-token allocation improves adjudication quality over gain-only ranking by 0.034 (95% document-bootstrap confidence interval [0.001, 0.072]) while using 46.6% fewer total tokens than one-pass top-5 retrieval. Additional-call cost is accurately predictable (R-squared 0.93), whereas beneficial escalation remains difficult to rank (area under the receiver operating characteristic curve 0.60). These results show that heterogeneous cost is actionable under tight constraints, while progress across the full budget frontier depends on stronger query-specific benefit estimates.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Junru Zhu",
+   "Yixin Yang",
+   "Xiaoqing Ding",
+   "Ruoyu Qi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.07760v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.07760v2",
+  "published_iso": "2026-10-06T04:55:53Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Certified Splitting: Decidability and Anchor Supply for Maximal-Munch Tokenization",
+  "title_norm": "certified splitting decidability and anchor supply for maximal munch tokenizatio",
+  "abstract": "A certificate is a window of bytes with an origin inside it such that, wherever the window occurs in a completely tokenizable input, the token covering the window's final byte begins at that origin. Certification is decided from the token set alone, and a certificate's occurrences mark where work may soundly begin. This paper decides certification and applies it to cuts, edits and audits. It is decided two ways, online with a completeness cutoff for literal vocabularies and offline through an armed-run verifier for arbitrary regular token sets. Either route, under a declared window budget, yields the anchor inventory, with a counterexample on each refutation. Cutting a completely tokenizable input at certified anchors and scanning the chunks independently reproduces the sequential segmentation, with no speculation or fixup pass. A tokenizability-preserving byte substitution moves boundaries only strictly between the certified anchors witnessed in the unchanged bytes on either side of it. For tokens of length at most L, an edit at p moves no boundary at or below p - L + 1. Cutting at every occurrence of a delimiter is sound exactly when it occurs only at token starts, and cutting after every occurrence exactly when it occurs only at token ends. Two instruments follow. The anchor-free span of a finite certified inventory is decided bounded or not with its exact supremum, three for the UTF-8 shape; and a differential auditor decides whether two token sets place different boundaries on an input both tokenize, with a differing input. Every theorem carries an executable check. Every measurement is a named program's output or arithmetic on such outputs, and each program ships with the paper or is pinned by commit in the munch library. That library's threaded scanner splits the archived campaign corpus at certified anchors and reproduces the sequential boundary stream byte for byte.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nicklas Nidhögg"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.08854v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.08854v2",
+  "published_iso": "2026-10-04T15:44:29Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "Fewer Words, Not Fewer Tokens: Measuring the Sanskrit Tokenization Penalty per Proposition",
+  "title_norm": "fewer words not fewer tokens measuring the sanskrit tokenization penalty per pro",
+  "abstract": "Sanskrit fuses case, number, person and tense into word endings and chains clauses into compounds, so it is information-dense per word. Whether that density survives subword tokenization is a separate question, to be asked per unit of meaning rather than per word. On identical FLORES-200 devtest content, Sanskrit costs 1.774-2.187 times the English tokens under deployed tokenizers with vocabularies of 200,019 ids or more, but only 1.325-1.353 times the Hindi tokens. Against a deployed English tokenizer, Sanskrit-trained BPE arms then look cheaper per proposition than English on contemporary prose (0.887). Against a matched English control, the same algorithm and vocabulary trained on the English side of the same corpus, that flip disappears: at 32,000 and 64,000 pieces all 8 matched pairs, each size-matched arm against both a pair-matched and a byte-matched control, sit above 1.0 on prose with 95% intervals excluding it. The gap closes as the vocabulary grows: at 128,000 pieces the BPE pair reads 0.983 in domain while staying above parity out of domain (1.025) and on FLORES (1.116). The ratio factorises into a character-length ratio and a tokens-per-character ratio, the second near 1 throughout: what survives matched tokenization is character-level length, which Sanskrit prose lacks over English in SLP1 (1.028) and Sanskrit verse has (0.596). The robust statement is about deployed practice: on contemporary prose and on FLORES, with the Sanskrit side in SLP1 against the deployed o200k English pivot, Sanskrit costs 1.831-2.899 English tokens per proposition under the tokenizers people actually ship. Code, the results snapshot and every table here are public.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Devansh Sharma"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.12960v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.12960v1",
+  "published_iso": "2026-09-11T15:19:48Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents",
+  "title_norm": "in model context compression with agentic soft tokens for long horizon llm agent",
+  "abstract": "Long-horizon LLM agents play an important role in solving complex and sustained tasks, with ever-growing interaction contexts. However, these accumulated contexts will raise substantial computational cost and obscure key decision-relevant evidence. Existing methods typically train external compressors or context-management agents to rewrite context as shorter hard-token sequences, but such external selection may not align with the LLM's evolving representation and is necessarily lossy. In this paper, we introduce Agentic Soft-Token Compression (ASTC), a training-free compression method using soft tokens within LLM agent for long-horizon tasks. Specifically, ASTC uses the model's native recurrent dynamics to determine the already absorbed information, leveraging the commonly-used hybrid Gated Delta Network (GDN)-attention. It then carries this information forward as agentic soft tokens while retaining exact values as hard tokens. The resulting compact sequence reduces later-layer computation and yields reusable KV caches, extending the savings across the agent's trajectory. Extensive experiments on long-horizon tasks show that ASTC matches or exceeds the uncompressed agent's accuracy with up to 59.84% fewer end-to-end Attention Pairs, while trained compressors require 12.3 to 194.9 times more Attention Pairs per successful task. These findings highlight agentic soft tokens as a model-native way to carry absorbed context forward as the task representation evolves.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xuning He",
+   "Kai Fan",
+   "Runyu Zhang",
+   "Binghuan Wang",
+   "Yuxiang Zhang",
+   "Xue Jiang",
+   "Yihong Dong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.41291v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.41291v2",
+  "published_iso": "2026-10-30T05:52:25Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ },
+ {
+  "title": "ScribeTokens: Fixed-Vocabulary Tokenization of Digital Ink",
+  "title_norm": "scribetokens fixed vocabulary tokenization of digital ink",
+  "abstract": "Digital ink -- the coordinate stream captured from stylus or touch input -- lacks a unified representation. Continuous vector representations produce long sequences and suffer from training instability, while existing token representations require large vocabularies, face out-of-vocabulary issues, and underperform vectors on recognition. We propose ScribeTokens, a tokenization that decomposes pen movement into unit pixel steps. Together with two pen-state tokens, this fixed 10-token base vocabulary suffices to represent any digital ink and enables aggressive BPE compression. On handwritten text generation, ScribeTokens dramatically outperforms vectors (17.33% vs. 70.29% CER), showing tokens are far more effective for generation. On recognition, ScribeTokens is the only token representation to outperform vectors without pretraining. We further introduce next-ink-token prediction as a self-supervised pretraining strategy, which consistently improves recognition across all token-based models and accelerates convergence by up to 83x. With pretraining, ScribeTokens achieves the best recognition results across all representations on both datasets (8.27% CER on IAM, 9.83% on DeepWriting).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Douglass Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.02805v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.02805v1",
+  "published_iso": "2026-03-03T09:45:49Z",
+  "from_query": [
+   "fixed token observation redistribution"
+  ]
+ }
+]

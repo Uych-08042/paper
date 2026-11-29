@@ -1,0 +1,31 @@
+{
+  "contract_version": 2,
+  "selected_gaps": [
+    {
+      "gap": "At the V1 and DTP frontier, when the propagated spatial estimate is already wrong, a current-frame improvement has not been shown to predict the sign of its effect on later target recoverability under the same bounded compute; the unmet outcome is correction that gains useful future target evidence without sacrificing existing recoveries, not any particular correction mechanism — stakes: resource-limited UAV trackers can report a better box on a fixed state yet lose the target on subsequent frames, so fixed-state gains can mislead deployment and method selection.",
+      "chosen_pattern_id": "generative_process_redesign",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "sibling_dependency": null,
+      "companion_dependency": null,
+      "companion_rationale": "",
+      "selection_rationale": "This construction gap directly demands a runnable correction of the evidence-removal feedback, whereas the other gaps demand causal analyses; liberating the spatial sampling substrate can change later evidence without adding a parent-coordinate predictor. Reframe-as-solvable-object and assumption-audit-and-pivot also fit the residual, but their natural artifacts here are already occupied active-sensing decisions or the locally tested report/parent split; select generative_process_redesign specifically to replace uniform single-rectangle rasterization with a bounded, nonuniform single search canvas, rather than memory retrieval, confidence-triggered enlargement, multiple crops, multiple propagated particles, or another pair of readouts."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → generative_process_redesign constructs the next-frame RGB sampling map and its coordinate decoder inside the native V1 inference loop.",
+  "user_direction_disposition": {
+    "verdict": "n_a"
+  },
+  "composition_note": "One observation-operator construction; analyses of coupling and correctable regimes remain falsification, not additional method components. Novelty is conditional on this supplied retrieval scope and subsequent verification against search-region adaptation and foveated-sampling prior art, including the author-named SRRT/SAT/DATDT threats. Alias terms identify pending collision checks, not completed retrieval: Condensation / particle-filter visual tracking supplies importance-allocation vocabulary, while foveated/foveation tracking, non-uniform image sampling, adaptive image warping/retargeting and saliency-based sampling are direct observation-sampling comparators. The other Phase 1 collateral mechanisms are unreachable from this construction as defined: POMDP active sensing / information-gain observation control requires an action-value or information-gain planner, TLD tracking-learning-detection requires detection and online learning, ATOM IoU-based box refinement / DiMP discriminative target modeling requires refinement or online appearance adaptation, and forward-backward tracking consistency checks require a reverse-time consistency computation; none of those operations is present in the deterministic forward sampler.",
+  "deferred_gaps": [
+    {
+      "gap": "At those same crop-feedback leaves, the shared inherited assumption is that the state used to report the current target location is also an adequate state for controlling the next observation; is that coupling necessary under localization uncertainty? — stakes: if this assumption fails, comparisons of current-box heads and temporal representations can attribute gains or losses to representation quality when they actually arise from different future observations, blocking transferable conclusions.",
+      "reason": "The new sampler is a construction without needing a separate publishable coupling analysis; the matched-output intervention belongs in falsification, and the state-split formulation alone was already tested locally."
+    },
+    {
+      "gap": "The V1 frontier does not resolve which severe-error regimes remain online-correctable when missing spatial support, absent good candidates and wrong readout coexist; Stage222 identifies these only retrospectively on repeatedly used development states and does not identify their first causal onset — stakes: spending a one-L20 prototype budget on a correction outside its observable regime can consume the available experiment budget without improving trajectory recovery.",
+      "reason": "Regime labels are evaluation-only and not consumed by the sampler; stratify falsification by support and candidate availability without claiming a new online onset detector."
+    }
+  ]
+}

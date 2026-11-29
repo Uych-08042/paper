@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Drift-Resilient Temporal Priors for Visual Tracking",
+    "id_hint": "https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Drift-Resilient_Temporal_Priors_for_Visual_Tracking_CVPR_2026_paper.html",
+    "why": "User-required DTPTrack direct neighbor, absent from table. Its historical reliability calibration and synthesized temporal priors directly constrain novelty claims about suppressing accumulated prediction errors; must distinguish explicit correction from reliability-weighted memory. Recent 2026 title identified by search; runner must verify record and mechanism.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "Learning Adaptive Two-Stream One-Stage Vision Transformers for Real-Time UAV Tracking",
+    "id_hint": "10.1109/TPAMI.2026.3757128",
+    "why": "User-required SGLATrackV2 direct neighbor and literal extension of chosen backbone. Search identifies this November 2026 title; selective appearance-token propagation and reorganized adaptive architecture could already cover an inexpensive temporal module. Bibliographic and mechanism verification required, since the title was surfaced by a secondary index.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "Toward Low-Cost yet Effective Temporal Learning for UAV Tracking",
+    "id_hint": "https://openaccess.thecvf.com/content/CVPR2026/html/Xue_Toward_Low-Cost_yet_Effective_Temporal_Learning_for_UAV_Tracking_CVPR_2026_paper.html",
+    "why": "Recent LETrack is a same-domain direct mechanism comparator: propagating and merging representative appearance tokens at low computational cost. Its precision-per-FLOP framing also makes cost-matched controls load-bearing for any small temporal addition to native SGLATrack.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "When Trackers Fail: VLM-Guided Verification and Recovery for Robust Video Object Segmentation",
+    "id_hint": "arxiv:2610.15929",
+    "why": "Recent adjacent segmentation work explicitly separates failure verification from correction and recovery before propagation resumes. It could defeat a broad novelty claim based only on detecting drift and repairing state, even though its VLM resources and output modality differ. Search nomination only; runner must verify.",
+    "relevance": "adjacent",
+    "source": "websearch"
+  },
+  {
+    "title": "P-SRM: Selective Recovery of Rejected Predictions in Visual Tracking",
+    "id_hint": "arxiv:2609.39832",
+    "why": "Recent search hit explicitly targets verification and selective recovery of previously rejected predictions across trackers. This is load-bearing if the proposed mechanism reuses discarded alternatives or claims recovery beyond confidence gating. Search nomination only; runner must verify the title and actual task scope.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "STMTrack: Template-free Visual Tracking with Space-time Memory Networks",
+    "id_hint": "arxiv:2104.00324",
+    "why": "Older exception required explicitly by user as a direct baseline: historical target information and pixel-level space-time memory already provide current-frame guidance. Needed to reject novelty based merely on storing history and attending to it.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "HIPTrack: Visual Tracking with Historical Prompts",
+    "id_hint": "arxiv:2311.02072",
+    "why": "Older exception required explicitly by user as a direct baseline. Historical foreground masks and visual features supply plug-in prompts to an existing tracker; essential comparator for claims of historical correction without retraining the whole backbone.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking",
+    "id_hint": "https://openaccess.thecvf.com/content/CVPR2025/html/Xue_Similarity-Guided_Layer-Adaptive_Vision_Transformer_for_UAV_Tracking_CVPR_2025_paper.html",
+    "why": "Older exception because it is the literal native SGLATrack V1 backbone selected by the user and is absent from the supplied table. Its layer-similarity selection and efficiency rationale define which changes are inherited baseline behavior rather than new contributions.",
+    "relevance": "core",
+    "source": "websearch"
+  }
+]

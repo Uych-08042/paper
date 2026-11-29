@@ -1,0 +1,78 @@
+{
+  "contract_version": 2,
+  "pdf": "compiled_not_visually_verified",
+  "pdf_errors": {},
+  "scientific_validation": "not_experimentally_validated",
+  "validation_findings": [
+    {
+      "severity": "pass",
+      "validator": "kill_switch_integrity",
+      "message": "All 2 kill-switch fields byte-identical across Phase 2 → 3.3 → 4 (revise path; falsification_prediction re-based at 3.3 via audited rewrite, compute_budget full-chain)"
+    },
+    {
+      "severity": "pass",
+      "validator": "subpattern_citation_consistency",
+      "message": "All gap_closure[] sub-pattern citations resolve to real clusters under their cited parents."
+    },
+    {
+      "severity": "warn",
+      "validator": "alias_collateral_coverage",
+      "message": "alias_terms[] covers 1/5 of Phase 1's collateral families; not queried: POMDP active sensing / information-gain observation control; TLD tracking-learning-detection; ATOM IoU-based box refinement / DiMP discriminative target modeling; Forward-backward tracking consistency checks. A family can legitimately be unreachable from this mechanism — if so, ideate_generate.txt asks for which and why in composition_note, and the Phase 3.2 audit weighs that defense. If it is reachable, the multi-year alias channel is the only place it would have been caught."
+    },
+    {
+      "severity": "pass",
+      "validator": "expansion_completeness",
+      "message": "All required Phase 4 sections present and non-empty."
+    },
+    {
+      "validator": "chinese_word_order",
+      "severity": "pass",
+      "message": "Chinese fields carry no over-long pre-nominal modifier and no known calque."
+    },
+    {
+      "validator": "motivation_opener",
+      "severity": "pass",
+      "message": "plain_motivation_en opens on a claim."
+    },
+    {
+      "validator": "technical_trace_stopped_claim_dependent",
+      "severity": "warn",
+      "message": "S1: The supplied inputs do not include a versioned native V1 source/config/checkpoint or audited replay specification. — a claim depends on this step"
+    },
+    {
+      "validator": "technical_trace_stopped_claim_dependent",
+      "severity": "warn",
+      "message": "S3: No actual native dense CENTER tensor, source-pinned decoding/selection or initialized replay is supplied. — a claim depends on this step"
+    },
+    {
+      "validator": "technical_trace_stopped_claim_dependent",
+      "severity": "warn",
+      "message": "S5: The source-pinned native network/checkpoint, actual next RGB frame and verified native coordinate interface are unavailable in the supplied inputs. — a claim depends on this step"
+    },
+    {
+      "validator": "technical_trace_stopped_claim_dependent",
+      "severity": "warn",
+      "message": "S6: No actual S5 outputs or accessible subsequent native video replay are supplied. — a claim depends on this step"
+    },
+    {
+      "validator": "technical_trace_stopped_claim_dependent",
+      "severity": "warn",
+      "message": "S7: Accessible grouped annotated development trajectories and user-run native-versus-warped latency/memory profiles are absent. — a claim depends on this step"
+    },
+    {
+      "validator": "technical_trace_stopped_claim_dependent",
+      "severity": "warn",
+      "message": "S8: Actual native fork states, annotated continuations, replay outputs and pinned adapted comparator implementations are not supplied. — a claim depends on this step"
+    },
+    {
+      "validator": "technical_trace_negative_control_unexecuted",
+      "severity": "warn",
+      "message": "negative control was not executed on the instance"
+    },
+    {
+      "severity": "pass",
+      "validator": "implementability_readability",
+      "message": "No placeholder leaks or bare-jargon regressions in the std-register audit fields."
+    }
+  ]
+}

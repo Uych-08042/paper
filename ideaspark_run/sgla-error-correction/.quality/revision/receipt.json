@@ -1,0 +1,16 @@
+{
+  "contract_version": 2,
+  "request_id": "5c57d31d-698e-49cf-b08a-8ae61cc857ee",
+  "spec_hash": "61e46058da66d2842236bf3a8cc281b45a4b1b574d943bb6bce33f0aea173a1b",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_generate\\phase2_generate_output.json": "ebbc2eed4c3dcbe700d1d1d204425042464428a9d8daa0a698c8bee793064e45",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase3_critique\\phase3_critique_output.json": "e6cbdfc79c6ad9e4364a23fb698985d68201d16b2283f6fc3c645349b6f10aea",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_select\\phase2_select_output.json": "8656d782a4ac4ff5c5dcd6a454b0336631e591bf31d406bbf16a750ab2b543a8",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_coherence\\blocking_findings.json": "2c4baced0ccc6dc66002e2033fd55d5a4ecefa5d59a32d71b1893f57647718e2",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "52148eb9b0a82adad17e4ee98b8e20fc1069677b41b23bd93c780cbe2f521b14",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\revise.txt": "895974716f5a8c2b6fa3e5d3738ffcd004fc1bfbe3f3bc4607d047cf71b2506e"
+  },
+  "outputs_sha256": {
+    "phase3_revise/phase3_revise_output.json": "769381b10914794d7a4f91bda93c79ed53bfa7586ed70158b899d3ab8d2efe7c"
+  }
+}

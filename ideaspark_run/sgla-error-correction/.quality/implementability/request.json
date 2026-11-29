@@ -1,0 +1,47 @@
+{
+  "contract_version": 2,
+  "request_id": "abfa4cb7-303d-4a01-80b9-b97dc1961357",
+  "stage": "implementability",
+  "inputs": [
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase3_revise\\final_candidate.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\mechanism_record.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\fovea_prior_art.md",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\retrieval_bounds.md",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\runtime_differences.md",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\run_without_ss.py"
+  ],
+  "outputs": [
+    "phase4/work/phase4_implementability.json",
+    "phase4/work/cost_assessment.json"
+  ],
+  "prompts": [
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\implementability_audit.txt"
+  ],
+  "notes": "Two artifacts: the audit-only report and cost_assessment.json bound to candidate_sha256 from request candidate_digests, keeping user budget and original estimate verbatim. DEPTH=idea: list, step by step, what an implementer would still have to decide or what is missing (status instantiated | stopped with the reason). Executing is optional: dry_run.execution.mode may be \"unexecuted\" with reason \"idea depth\". Cost is an order-of-magnitude judgement against the ceiling, with the driver named. Nothing here gates the card; it informs the reader.",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json": "2be7234b10e08337fe16ab9241d97e65132bb4e40a689d9844458d272e61b619",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase3_revise\\final_candidate.json": "99c1944cce4a2b5a308ac9d1ec7e6502fdf9c2020af8f7935706bd663fb7187d",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\mechanism_record.json": "96cd14d46776b932c41913af6dc28062cc63ef18f601084969e8a01763d91bcb",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json": "8a65ae8390e353c40c96d59b22d36216fbfe7e32e64659467e68d3773011ca82",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "52148eb9b0a82adad17e4ee98b8e20fc1069677b41b23bd93c780cbe2f521b14",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\fovea_prior_art.md": "bd417090f3015070598d0d453b9b820ddd7a8cda0df3e099d6e80ae9e65ba6a6",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\retrieval_bounds.md": "ea5659fe4fb18e8a9ed264215f6b50eaee93ca4d08b1d7c32a8f60e44c2d0152",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\runtime_differences.md": "72fdc9a875f895fa626ec68f8dee146a15532cb138071538891bac1fab8488d1",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\run_without_ss.py": "1e5a626a05182d5f5f4b059a904b7514d55ad032733cd00202f78b672a31d500",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\implementability_audit.txt": "521871e5323b24694fbf6c2bd6bc5d090e3b9b596dbb8260dcd1ce8fca1b06f6"
+  },
+  "output_before": {
+    "phase4/work/phase4_implementability.json": null,
+    "phase4/work/cost_assessment.json": null
+  },
+  "candidate_digests": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json": "914beda0da90e230389fe1e61a385857e4af60d3e5b874dc565aea2d05ef6ab0",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase3_revise\\final_candidate.json": "babf83fec8755c6d01ee9c89d013232662e78d90e83286ec26a962232d4e94e1",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\mechanism_record.json": "ce7ce37d74fb147baaa4b79bd3a74534e09f7ea46a0495644ca36f2eda0bb831",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json": "0268c76cc0033fc7eeaaf9a45c6ad9168ea1c697171842ea4a393351d1df060a",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "e7cfedbb53afd52d4c3b356212b319ef90e44181b5aa693756a28134fee96f3c"
+  }
+}

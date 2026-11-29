@@ -1,0 +1,150 @@
+{
+  "lit_grounding_mode": "real",
+  "fulltext_degraded": false,
+  "intake": {
+    "domain": "UAV RGB single-object bounding-box tracking with native SGLATrack V1",
+    "venue": "Not specified; assess a defensible research contribution before selecting venue",
+    "time": "Bounded prototype first; no submission deadline stated",
+    "data": ["38 source groups with repeatedly consumed two-fold/two-seed development evidence", "Native and adapted trajectory/fixed-state reviews through Stage223; many underlying server arrays are unavailable locally", "Independent confirmation sources are sealed and unavailable for ideation or tuning"],
+    "compute": "USER-EXPLICIT CEILING: one NVIDIA L20, approximately 46 GiB; local CPU only; user operates the server; bounded prototype; no GPU training or server experiment authorized by this request",
+    "expertise": "Existing SGLATrack implementation, frozen-backbone adapters, grouped OOF evaluation and tracking diagnostics",
+    "preference": "empirical",
+    "baseline": "Native SGLATrack V1: six shared prefix blocks plus one independent candidate among L7-L12, fixed first-frame template, CENTER head; observed development runs select L9",
+    "user_direction": "n_a",
+    "excluded_direction": "不将换质量损失、普通历史特征注意力、再加父框预测容量或常规动态选层当作充分创新。",
+    "limitation": "Existing bounded adaptations show small dispersed accuracy gains but do not repair severe offsets or protect recoveries across changed trajectories; current localization, crop coverage, dense candidate supply and readout errors coexist and their causal ordering is unresolved",
+    "contribution_type": "method",
+    "_inferred_fields": ["venue", "time", "expertise", "preference", "contribution_type"]
+  },
+  "bottleneck_statement": "In closed-loop local-search tracking, a localization estimate also controls which pixels and spatial resolution are available next: an erroneous committed state can therefore remove the evidence needed to correct that same error. The primary instance is native SGLATrack V1 (arxiv:2503.06625v1), whose efficient target-conditioned CENTER readout produces a current box but does not estimate whether committing that state preserves subsequent recoverability. HIPTrack's ground-truth-parent crop intervention demonstrates the sensitivity to this feedback channel (arxiv:2311.02072v2); its learned historical prompts still encode predicted boxes, while DTPTrack's reliability-weighted predicted-box summaries and prior tokens mitigate contaminated history without separately establishing the downstream observation value of a committed spatial state (arxiv:2604.02654v1). Thus current localization quality or historical reliability alone does not identify which online correction will improve later recoverability rather than destroy an otherwise useful trajectory. Stage212 supplies development evidence of this conflict, and Stage222 shows why neither reranking nor simply enlarging a crop is a sufficient diagnosis: candidate absence, insufficient support and missed readout coexist. This is a conditional research bottleneck for lightweight crop-feedback trackers, not a theorem that all temporal tracking or recovery fails, and not a claim that verification, memory, uncertainty or search expansion are new.",
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2503.06625v1",
+      "is_anchor": true,
+      "summary_and_residue": "SGLATrack executes six shared prefix blocks and one selected later block, using similarity supervision for the selector and a center-based current-box head. Its extracted method defines layer and current-cell selection but does not supply a criterion relating an accepted spatial correction to later crop-dependent recoverability; native online crop/update details require source-code pinning rather than inference from the paper."
+    },
+    {
+      "paper_id": "arxiv:2311.02072v2",
+      "is_anchor": false,
+      "summary_and_residue": "HIPTrack freezes the ViT backbone, combines predicted-box masks with candidate-elimination masks, encodes historical visual/position features and retrieves FIFO key-value prompts by Euclidean-distance attention. Its ground-truth-parent crop experiment establishes the importance of accurate spatial support, but its deployed prompt construction retains predicted-state dependence and does not separately validate the future recoverability of a current correction."
+    },
+    {
+      "paper_id": "arxiv:2104.00324v2",
+      "is_anchor": false,
+      "summary_and_residue": "STMTrack retrieves pixel-level target evidence from six memory frames including initialization and the previous frame, using foreground/background maps and a classification/centerness/regression head. The extracted procedure adapts appearance through memory retrieval but does not define an outcome measuring whether a changed propagated state preserves subsequent access to target evidence; ordinary dense temporal correspondence is already occupied ground."
+    },
+    {
+      "paper_id": "arxiv:2604.02654v1",
+      "is_anchor": false,
+      "summary_and_residue": "DTPTrack summarizes patch embeddings within predicted-box masks for three historical search regions, predicts frame reliability with an MLP, fixes initialization reliability to one and synthesizes prior tokens for a causal five-frame backbone. This already occupies confidence-filtered temporal guidance, but its extracted mechanism neither changes the information originally omitted by a historical crop nor separately evaluates whether a spatial correction improves future observation support rather than only present localization."
+    },
+    {
+      "paper_id": "openalex:W7239419946",
+      "is_anchor": false,
+      "summary_and_residue": "The verified V2 abstract describes cached-template and joint-search branches with selected appearance-token propagation; author-provided official-code inspection further records a CAEv2-Small384 4+1 path, six hlist tokens replaced each frame and four-search-frame training. Bibliographic fulltext retrieval failed, so lack of a downstream recoverability criterion is an unconfirmed scope hypothesis, not an established method omission; adding V1 history tokens alone cannot establish a delta over V2."
+    },
+    {
+      "paper_id": "openalex:W4409494140",
+      "is_anchor": false,
+      "summary_and_residue": "UncTrack predicts corner uncertainty and verifies target prototypes using historical memory; its online fallback resamples a reliable template, doubles the search region and uses a Kalman filter. This directly occupies uncertainty-triggered search expansion and motion fallback, while the extracted procedure does not separately establish a relation between current correction quality and future evidence preservation at V1's fixed lightweight operating point."
+    },
+    {
+      "paper_id": "openalex:W7151416410",
+      "is_anchor": false,
+      "summary_and_residue": "DAM separates recent appearance and distractor-resolving memory, uses multi-mask divergence to retain discriminative anchor frames and prevents empty-mask updates to improve re-detection. It already addresses distractor ambiguity and post-absence recovery in a SAM2 segmentation system; its method does not instantiate the crop-feedback decision problem in native V1, so transfer of its recovery gains to that setting remains an open empirical question rather than a missing general recovery mechanism."
+    },
+    {
+      "paper_id": "arxiv:2609.39832v1",
+      "is_anchor": false,
+      "summary_and_residue": "P-SRM cross-fits spatial quality, accepted-history geometry and native margins to readmit selected rejected predictions while preserving accepted outputs and candidate coordinates. Its fixed-coordinate and acceptance-preservation constraints leave incorrect committed coordinates and absent target candidates outside its recovery class, so reassessing discarded scores alone cannot close the present feedback failure."
+    },
+    {
+      "paper_id": "arxiv:2610.15929v1",
+      "is_anchor": false,
+      "summary_and_residue": "The retrieved Dual-Agent abstract explicitly separates VLM failure verification from temporal-context correction and reports transfer to long-term tracking. Its fulltext is absent from the cache, so neither an absence of feedback-aware reasoning nor specific computational limits can be asserted; it is a load-bearing novelty threat to any generic detect-drift-then-recover proposal, with the V1-specific delta requiring further verification."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "At the V1 and DTP frontier, when the propagated spatial estimate is already wrong, a current-frame improvement has not been shown to predict the sign of its effect on later target recoverability under the same bounded compute; the unmet outcome is correction that gains useful future target evidence without sacrificing existing recoveries, not any particular correction mechanism — stakes: resource-limited UAV trackers can report a better box on a fixed state yet lose the target on subsequent frames, so fixed-state gains can mislead deployment and method selection.",
+    "At those same crop-feedback leaves, the shared inherited assumption is that the state used to report the current target location is also an adequate state for controlling the next observation; is that coupling necessary under localization uncertainty? — stakes: if this assumption fails, comparisons of current-box heads and temporal representations can attribute gains or losses to representation quality when they actually arise from different future observations, blocking transferable conclusions.",
+    "The V1 frontier does not resolve which severe-error regimes remain online-correctable when missing spatial support, absent good candidates and wrong readout coexist; Stage222 identifies these only retrospectively on repeatedly used development states and does not identify their first causal onset — stakes: spending a one-L20 prototype budget on a correction outside its observable regime can consume the available experiment budget without improving trajectory recovery."
+  ],
+  "method_lineage": {
+    "line": "Sequential target-state estimation with prediction-dependent observations, from classical recursive tracking to efficient crop-based Transformer trackers and temporal conditioning",
+    "nodes": [
+      {"node_id":"n0","method":"Recursive Bayesian target-state estimation","move":"Maintain and update a target-state estimate from sequential observations","parent":null,"provenance":"parametric","age_band":">16y","confidence":"high","residual_problem":"Appearance evidence and computationally feasible visual observation models remain to be supplied","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"n1","method":"Local-search predict-localize-commit tracking","move":"Restrict visual processing around a propagated spatial estimate and use localization to drive later observations","parent":"n0","provenance":"parametric","age_band":">16y","confidence":"high","residual_problem":"The reported point estimate doubles as observation control, allowing spatial errors to alter later evidence","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"n2","method":"SiamFC-style fixed-template local matching","move":"Offline-learn target-template matching rather than fitting the appearance model entirely online","parent":"n1","provenance":"parametric","age_band":"8-16y","confidence":"high","residual_problem":"Fixed appearance and limited template-search interaction constrain difficult-frame localization","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"n3","method":"OSTrack one-stream template-search Transformer","move":"Jointly encode target template and local search tokens with a center-style localization head","parent":"n2","provenance":"parametric","age_band":"4-8y","confidence":"high","residual_problem":"Full-backbone cost and single-template/current-search limitations motivate efficient and temporal descendants","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"v1","method":"SGLATrack V1","move":"Replace the full deep stack with a shared prefix and one similarity-selected candidate layer","parent":"n3","provenance":"retrieved:arxiv:2503.06625v1","age_band":"0-2y","confidence":"high","residual_problem":"Efficient current localization does not assess how committing a spatial correction changes later evidence and recoverability; severe failures mix support, candidate-supply and readout limitations","is_frontier_leaf":true,"is_collateral":false},
+      {"node_id":"stm","method":"STMTrack space-time memory retrieval","move":"Retrieve pixel-level evidence from multiple historical frames instead of relying solely on a fixed template","parent":"n1","provenance":"retrieved:arxiv:2104.00324v2","age_band":"4-8y","confidence":"high","residual_problem":"Predicted foreground support and unverified historical states can contaminate temporal evidence","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"hip","method":"HIPTrack historical prompts","move":"Condition a frozen one-stream backbone readout on masks refined by candidate elimination and historical visual key-values","parent":"n3","provenance":"retrieved:arxiv:2311.02072v2","age_band":"2-4y","confidence":"high","residual_problem":"Historical prompts depend on predicted spatial support and do not separate the utility of reporting a state from its utility for subsequent observation","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"dtp","method":"DTPTrack reliability-calibrated temporal priors","move":"In the local-search temporal-Transformer family, weight masked historical summaries and synthesize guidance tokens; this edge denotes formulation ancestry, not a claim of direct OSTrack implementation descent","parent":"n3","provenance":"retrieved:arxiv:2604.02654v1","age_band":"0-2y","confidence":"high","residual_problem":"Reliability of cropped historical content does not itself establish the effect of committing a corrected spatial state on subsequent target evidence and recoverability","is_frontier_leaf":true,"is_collateral":false},
+      {"node_id":"v2","method":"SGLATrackV2","move":"Reorganize template caching and early joint search interaction, with appearance-token propagation","parent":"v1","provenance":"retrieved:openalex:W7239419946","age_band":"0-2y","confidence":"high","residual_problem":"Future observation utility of committed coordinates is unconfirmed by available abstract and local code facts; bibliographic method fulltext is unavailable","is_frontier_leaf":true,"is_collateral":false},
+      {"node_id":"c1","method":"Condensation / particle-filter visual tracking","move":"Retain a distribution of motion/target hypotheses instead of only one point estimate","parent":null,"provenance":"parametric","age_band":">16y","confidence":"high","residual_problem":"Hypothesis maintenance can be costly and still depends on informative observations","is_frontier_leaf":false,"is_collateral":true},
+      {"node_id":"c2","method":"POMDP active sensing / information-gain observation control","move":"Value an observation action by its downstream information rather than solely by immediate estimation error","parent":null,"provenance":"parametric","age_band":">16y","confidence":"high","residual_problem":"General planning does not automatically provide a lightweight calibrated UAV visual-tracking implementation","is_frontier_leaf":false,"is_collateral":true},
+      {"node_id":"c3","method":"TLD tracking-learning-detection","move":"Combine local tracking with broader detection to recover from tracking failure","parent":null,"provenance":"parametric","age_band":"8-16y","confidence":"high","residual_problem":"Global re-detection is existing recovery machinery and introduces appearance/compute tradeoffs","is_frontier_leaf":false,"is_collateral":true},
+      {"node_id":"c4","method":"ATOM IoU-based box refinement / DiMP discriminative target modeling","move":"Improve current box refinement and target-background discrimination with trained localization and online appearance adaptation","parent":null,"provenance":"parametric","age_band":"4-8y","confidence":"high","residual_problem":"Better current localization is not identical to a demonstrated gain in later observation recoverability","is_frontier_leaf":false,"is_collateral":true},
+      {"node_id":"c5","method":"Forward-backward tracking consistency checks","move":"Detect unreliable trajectories through temporal round-trip inconsistency","parent":null,"provenance":"parametric","age_band":"8-16y","confidence":"high","residual_problem":"Consistency alone need not recover target identity or reveal pixels excluded by a crop","is_frontier_leaf":false,"is_collateral":true}
+    ],
+    "collateral_family_check": ["Multi-hypothesis state estimation: particle filtering present", "Observation control: POMDP active sensing present", "Global recovery: TLD present", "Current localization and appearance adaptation: ATOM/DiMP present", "Temporal self-verification: forward-backward consistency present"],
+    "notes": "Retrieved nodes are grounded and citable; parametric nodes are awareness-only, with approximate ages and no hard novelty claims. The 2-4y band is covered by retrieved HIPTrack rather than invented uncertain ancestors; STM/HIP are historical retrieved nodes, not legal frontier gap sites. Edges represent formulation inheritance, not identical code or an asserted chain STM->HIP->DTP. V2 confidence is high only for the verified abstract and explicitly supplied official-code facts; its residue remains unconfirmed. V1 is both an intermediate efficiency ancestor and a current deployable frontier baseline for this research boundary. The subtractive gap concerns n1's crop-feedback descendants, not full-frame SAM segmentation generally. DAM, UncTrack, P-SRM and Dual-Agent are concrete occupied alternatives described in closest_adjacent, not evidence that all recovery methods share one failure. No claimed gap is the already-solved absence of memory, confidence gating, multi-hypothesis estimation, active sensing, reranking or re-detection."
+  },
+  "anchor_rule_pinning": {
+    "paper_id": "arxiv:2503.06625v1",
+    "method_chars": 10795,
+    "pinned": [
+      "Layer selection: \"A layer with the highest probabilities will be retained while the remaining layers will be disabled.\"",
+      "Current-cell selection: \"The location with the highest classification score is taken as the target’s location, and the final tracking result is calculated by combining the offset size and the bounding box size.\""
+    ],
+    "unpinned": [
+      "Native online accept/reject behavior: the method gives argmax selection, not an explicit rejection predicate",
+      "Exact checkpoint-specific template/search crop sizes, Hann or other postprocessing and clipping",
+      "Next-frame center/size update rule, including smoothing, scale limits and handling of boundaries",
+      "Training population, minibatch size and iteration count are not fixed by the cached method section",
+      "Tie-breaking for layer probabilities and score-map maxima",
+      "Exact online iteration/retry count beyond the described forward prediction"
+    ],
+    "sufficient_for_faithful_generator": false,
+    "why": "The paper fixes architectural and raw head selection rules but not the complete executable online crop/update procedure. Local intake pins six-prefix-plus-one independent candidate and observed L9, but cannot replace a versioned native source/config/checkpoint audit for faithful replay. No synthetic simulator based on the unpinned choices may certify V1 behavior."
+  },
+  "phase2_hard_constraints": [
+    "Claims depending on any unpinned anchor parameter must hold across an explicit bounded grid over that parameter, never at a single guessed setting; a verified source/config value can subsequently remove a parameter from that grid.",
+    "Preserve native V1 as the system under study, with six shared prefix blocks and one independent candidate block; do not silently substitute V2 or a detector.",
+    "One L20 approximately 46 GiB is the resource ceiling; propose only bounded prototypes and local CPU work. No GPU training or remote execution is authorized.",
+    "Keep independent confirmation sources sealed; development evidence is repeatedly consumed, fixed-state IoU is not trajectory AUC, and oracle candidates are not deployable evidence.",
+    "Do not treat local category proportions as causal failure attribution or assume all not-fully-covered targets are invisible. Any observation-control hypothesis needs a causal test before being called the cause.",
+    "Current-output/future-crop coupling was already investigated locally in Stages212-220. The problem formulation alone is not the novelty; a downstream mechanism must exceed the tested double readouts, next-parent regression and ordinary multi-crop recovery. Author-provided SRRT/SAT/DATDT are additional conceptual prior-art threats requiring method verification if a candidate depends on those channels; their contents have not been reconstructed here.",
+    "Do not claim ordinary temporal attention, historical tokens, confidence calibration, search expansion, Kalman fallback, drift verification, re-detection or ranking as a unique mechanism. Directly differentiate against actual STM/HIP/DTP methods, V2 source facts, UncTrack, DAM and P-SRM; verify Dual-Agent further if the cure overlaps it.",
+    "Choose the mechanism downstream. Phase1 does not preselect temporal memory, a state split, crop expansion, candidate reranking or a predictor."
+  ],
+  "domain_pattern_distribution": {
+    "n_total": 29,
+    "n_on_topic": 19,
+    "patterns": [
+      {"pattern_id":"assumption_audit_and_pivot","count":2,"share":0.11,"saturation_band":"mid_frequency"},
+      {"pattern_id":"architectural_operator_substitution","count":5,"share":0.26,"saturation_band":"mid_frequency"},
+      {"pattern_id":"generative_process_redesign","count":5,"share":0.26,"saturation_band":"mid_frequency"},
+      {"pattern_id":"controlled_diagnostic_design","count":0,"share":0.0,"saturation_band":"untested"},
+      {"pattern_id":"unify_into_shared_representation","count":0,"share":0.0,"saturation_band":"untested"},
+      {"pattern_id":"reframe_as_solvable_object","count":1,"share":0.05,"saturation_band":"untested"},
+      {"pattern_id":"self_supervised_signal_engineering","count":0,"share":0.0,"saturation_band":"untested"},
+      {"pattern_id":"structural_prior_encoding","count":1,"share":0.05,"saturation_band":"untested"},
+      {"pattern_id":"algebraic_equivalence_unification","count":0,"share":0.0,"saturation_band":"untested"},
+      {"pattern_id":"heterogeneous_decomposition","count":6,"share":0.32,"saturation_band":"mid_frequency"},
+      {"pattern_id":"decompose_and_delegate","count":4,"share":0.21,"saturation_band":"mid_frequency"},
+      {"pattern_id":"relax_discrete_search_to_continuous","count":0,"share":0.0,"saturation_band":"untested"},
+      {"pattern_id":"adapt_via_conditioning","count":4,"share":0.21,"saturation_band":"mid_frequency"},
+      {"pattern_id":"characterize_limit_then_surpass","count":0,"share":0.0,"saturation_band":"untested"},
+      {"pattern_id":"targeted_self_supervised_objective","count":0,"share":0.0,"saturation_band":"untested"}
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "excluded_off_core_paper_ids": ["openalex:W4415124347", "openalex:W7223931554", "openalex:W4412444687", "openalex:W4413156055", "arxiv:2611.34370v1", "arxiv:2607.23669v1", "arxiv:2608.10485v1"],
+    "counting_notes": "Drop three outside_taxonomy rows plus seven rows whose described tasks are multimodal/event tracking, MOT, 3D lifting or 6D pose rather than the RGB SOT problem; retain nearby RGB VOS/recovery works as applicable threats. DAM CVPR and journal extension are distinct publications with additional method/evaluation scope, not duplicate source records. All primary/secondary tags count. The unresolved user URL is not a lit_table row and is not counted.",
+    "notes": "Heterogeneous decomposition is most frequent (6/19); several closest methods distinguish evidence streams or reliability but do not separately establish the downstream observation utility of a current spatial correction; this distribution is informational only."
+  },
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

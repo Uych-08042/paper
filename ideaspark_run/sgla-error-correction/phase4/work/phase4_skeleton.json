@@ -1,0 +1,1564 @@
+{
+  "title": "Support-Preserving Quantile Search Canvases for SGLATrack V1",
+  "title_zh": "<TODO[title_zh]: Chinese translation; keep proper nouns and method acronyms in English>",
+  "method_name": "<TODO[method_name]: short handle for the proposed method, e.g. 'Persistent Baseline GRPO (PB-GRPO)'>",
+  "hook": "A support-preserving quantile search canvas changes which image pixels SGLATrack V1 observes, keeping a share of its previous observation support while concentrating the remaining fixed search tensor around competing current responses. The empirical prediction is that this can improve closed-loop success AUC on ambiguous corrections even when the current reported box is held identical to native V1, without additional search forward passes.",
+  "abstract_draft": "<TODO[abstract_draft]: 150-250 words. Order: problem → bottleneck (cite ≥ 1 Phase 0 paper) → contribution (one sentence) → falsification prediction → expected outcome.>",
+  "motivation": {
+    "problem_framing": "<TODO[motivation.problem_framing]: 2-3 paragraphs framing the user's problem. Reference the bottleneck_statement from Phase 1 and the closest_adjacent papers. NOT a category label.>",
+    "why_now": "<TODO[motivation.why_now]: one paragraph on what makes this gap timely. Cite the most recent Phase 0 papers (within last 4-12 months) that get close but stop short.>",
+    "why_prior_stopped": [
+      {
+        "paper_id": "arxiv:2503.06625v1",
+        "venue_year": "arXiv 2025",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[0].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[0].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[0].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2311.02072v2",
+        "venue_year": "arXiv 2023",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[1].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[1].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[1].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2104.00324v2",
+        "venue_year": "arXiv 2021",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[2].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[2].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[2].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2604.02654v1",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[3].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[3].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[3].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "openalex:W7239419946",
+        "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[4].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[4].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[4].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "openalex:W4409494140",
+        "venue_year": "IEEE Transactions on Image Processing 2025",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[5].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[5].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[5].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "openalex:W7151416410",
+        "venue_year": "International Journal of Computer Vision 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[6].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[6].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[6].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2609.39832v1",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[7].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[7].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[7].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2610.15929v1",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[8].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[8].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[8].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      }
+    ],
+    "what_changes_when_gap_closes": "<TODO[motivation.what_changes_when_gap_closes]: 2-3 sentences naming downstream consequences. NOT \"better numbers\" — name the specific capability or theoretical statement that becomes available>"
+  },
+  "core_claim": "<TODO[core_claim]: one sentence; should mirror the candidate's hook stripped to its load-bearing assertion>",
+  "sub_claims": "<TODO[sub_claims]: only source-supported subordinate claims; [] is valid>",
+  "key_equations": "<TODO[key_equations]: optional 3-6 equations; each {id, linked_step_id, latex, description, description_zh}. Emit [] (literal empty list) for a pure-prose candidate.>",
+  "method_flow": {
+    "high_level_pipeline": "<TODO[method_flow.high_level_pipeline]: 3-5 sentences narrating the method end-to-end as a story: input → key transformation → output>",
+    "steps": "<TODO[method_flow.steps]: derive from candidate.core_mechanism_steps; emit a list where each entry is {step_id, title, what_changes, why_this_step, linked_component, linked_falsification, input, output}. Each step_id MUST be S1, S2, ... in reading order. linked_component ∈ {theory, engineering, both}; linked_falsification ∈ {metric_specification, mechanism_distinguisher, both}.>",
+    "design_reasoning_echo": "<TODO[method_flow.design_reasoning_echo]: one paragraph echoing or condensing candidate.core_mechanism_reasoning>"
+  },
+  "plain_motivation_en": "<TODO[plain_motivation_en]: plain-language English rendering of motivation for a reader outside this subfield. Simplify LANGUAGE only — never drop the load-bearing mechanism. Spell out every abbreviation on first use.>",
+  "plain_motivation_zh": "<TODO[plain_motivation_zh]: Chinese 普通版 counterpart. Same content; keep identifiers/symbols/acronyms in English.>",
+  "plain_method_steps_en": "<TODO[plain_method_steps_en]: list of {step_id, what_to_do, why_this_makes_sense}; SAME step_ids and SAME order as method_flow.steps.>",
+  "plain_method_steps_zh": "<TODO[plain_method_steps_zh]: Chinese 普通版 counterpart; English for identifiers/symbols/acronyms.>",
+  "plain_method_modules_en": "<TODO[plain_method_modules_en]: group the CONTRIBUTION steps into named modules; list of {module_id, purpose_oneline, step_ids}.>",
+  "plain_method_modules_zh": "<TODO[plain_method_modules_zh]: Chinese 普通版 counterpart.>",
+  "falsification_prediction": "On the existing repeatedly consumed SGLATrack V1 development source groups, fork actual native trajectories at development-defined ambiguous states, hold the fork-frame reported box identical and compare subsequent success AUC and losses of native-successful continuations using the unchanged checkpoint; sample membership and continuation horizon H are specified from source-disjoint development folds before running, with H bounded by available annotated continuation and checked across admissible horizons, while confirmation sources stay sealed. If the method works, paired continuation AUC improves against native sampling and matched-envelope uniform enlargement without a compensating loss of previously successful recoveries; support-absent and detail-insufficient regimes are reported separately, and no full-coverage oracle is treated as deployable evidence. The named load-bearing variable is the spatial density p_t: permute the association between cell logits s_tj and box centers b_tj within each fork while keeping envelope, mixture weights, inherited mass, input shape and inference count fixed, and predict that the response-aware AUC benefit decreases, rather than merely predicting a changed density. Compare also a center-only foveated map and an offline annotation-centered density upper-bound control to distinguish generic foveation from useful placement and from an incapable frozen backbone. Reject the mechanism claim if permutation or generic foveation retains the downstream effect, uniform enlargement explains it, or the nonuniform canvas consistently damages native recoveries; the retrospective support/readout strata do not establish first causal onset. Add a source-faithful FOVEA-style previous-prediction temporal KDE plus reflected Gaussian-attraction baseline, adapted to the same V1 interface with matched envelope E_t, native canvas, inference count and development tuning opportunities, and a map-only arm feeding the candidate's own p_t into that reflected-attraction map while retaining its entire mixture; KDE bandwidth h and attraction scale sigma are positive variables selected only on the same grouped development trajectories, the adaptation and source implementation are pinned before comparison, preprocessing latency is reported rather than assumed equal, both added arms use the already committed paired continuation AUC and native-recovery outcomes, and if they retain the effect no method advance over prediction-guided foveation is claimed.",
+  "compute_budget": "USER CEILING retained: one NVIDIA L20, approximately 46 GiB, with local CPU work only and server operation by the user; no GPU training or remote experiment is authorized here. The initial deliverable is a CPU sampler/decoder and a frozen-V1 inference proposal, not a trained adapter; no paid model APIs or judges are needed (API cost zero). GPU-days G and full-prototype wall time are unmeasured variables to be obtained from a user-run native-versus-warped latency/memory profile before fixing campaign scale, and the allowable evaluation set is selected to fit that bounded single-L20 envelope; assigning an absolute GPU-day estimate without the native resolution/runtime would invent experimental arithmetic. Extra CPU resampling and antialiasing can reduce speed despite equal network forwards, so feasibility requires measured total latency and memory rather than an asserted equal-compute guarantee.",
+  "almost_prior_paper_id": "arxiv:2108.12102v1",
+  "almost_prior_venue_year": "",
+  "what_step_was_missed": "Relative to the separately supplied FOVEA sections 3.2–3.3, prediction-guided fixed-canvas foveation, separability, backward box decoding and anti-cropping support protection are already present. The remaining candidate hypothesis is the specified bounded mixture of inherited support and dense CENTER-response rectangles, coupled to marginal inverse-CDF sampling under frozen V1. FOVEA's temporal KDE and Gaussian reflected-attraction map are operationally different, but that difference and standard quantile mathematics do not establish novelty or superiority. A matched FOVEA-style baseline and a map-only comparison using the candidate density are required to determine whether the mixture/map choice advances paired continuation AUC and native-recovery preservation; unavailable search-region methods remain unknown.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "unknown",
+      "rationale": "Awaiting current-version resource assessment"
+    },
+    "data": {
+      "verdict": "<TODO[feasibility_validation.data.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.data.rationale]: one sentence: required data sources accessible; if any closed/private, name a public substitute>"
+    },
+    "theoretical": {
+      "verdict": "<TODO[feasibility_validation.theoretical.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no theoretical contribution)>",
+      "rationale": "<TODO[feasibility_validation.theoretical.rationale]: one sentence; if tight, name the missing prerequisite>"
+    },
+    "engineering": {
+      "verdict": "<TODO[feasibility_validation.engineering.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no engineering contribution)>",
+      "rationale": "<TODO[feasibility_validation.engineering.rationale]: one sentence; if tight, name the binding implementation cost>"
+    },
+    "falsification": {
+      "verdict": "<TODO[feasibility_validation.falsification.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.falsification.rationale]: one sentence: the falsification_prediction experiment is concrete enough to run with available tooling>"
+    },
+    "overall": "<TODO[feasibility_validation.overall]: feasible | tight | infeasible>"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "arxiv:2503.06625v1",
+      "venue_year": "arXiv 2025",
+      "delta": "The supplied extracted V1 method selects a deep layer and current CENTER location; this candidate changes the next RGB sampling lattice and maps the existing head back to image coordinates while retaining that architecture."
+    },
+    {
+      "paper_id": "arxiv:2104.00324v2",
+      "venue_year": "arXiv 2021",
+      "delta": "STMTrack retrieves historical pixel features through a memory network, whereas the proposed artifact allocates the next raw-frame sampling coordinates with no historical feature retrieval or memory network."
+    },
+    {
+      "paper_id": "arxiv:2311.02072v2",
+      "venue_year": "arXiv 2023",
+      "delta": "HIPTrack's extracted method constructs historical mask/visual prompts, whereas the candidate constructs a nonuniform raw-image observation grid whose density includes support that immediate recentering would erase."
+    },
+    {
+      "paper_id": "arxiv:2604.02654v1",
+      "venue_year": "arXiv 2026",
+      "delta": "DTPTrack reliability-weights masked historical embeddings and generates prior tokens; the candidate retains the native template and changes where the next fixed search tensor gets its RGB pixels, not the reliability of already cropped history."
+    },
+    {
+      "paper_id": "openalex:W7239419946",
+      "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2026",
+      "delta": "Against V2's abstract and supplied code facts only, this candidate retains V1's architecture and constructs a bounded nonuniform RGB sampling lattice instead of propagated appearance tokens; whether V2 already supplies related observation sampling remains unverified."
+    },
+    {
+      "paper_id": "openalex:W4409494140",
+      "venue_year": "IEEE Transactions on Image Processing 2025",
+      "delta": "UncTrack's supplied extracted fallback expands a rectangular search and uses motion/prototype reliability, whereas this candidate tests a nonuniform density at the same tensor shape against matched-envelope uniform expansion."
+    },
+    {
+      "paper_id": "openalex:W7151416410",
+      "venue_year": "International Journal of Computer Vision 2026",
+      "delta": "DAM's supplied extracted method changes distractor-resolving SAM memory and update policy; the candidate changes V1's raw-image rasterization without adding re-detection memory or segmentation machinery."
+    },
+    {
+      "paper_id": "arxiv:2609.39832v1",
+      "venue_year": "arXiv 2026",
+      "delta": "P-SRM preserves candidate coordinates and reassesses rejected outputs, whereas the candidate changes the future pixels available to generate boxes without requiring a native reject predicate."
+    },
+    {
+      "paper_id": "arxiv:2610.15929v1",
+      "venue_year": "arXiv 2026",
+      "delta": "Abstract-only inference: Dual-Agent explicitly verifies and corrects identity failures using temporal context, while the candidate is a continuous sampling-geometry intervention without a verifier or correction agent; absence of an equivalent sampler in Dual-Agent is not established."
+    },
+    {
+      "paper_id": "openalex:W7164480366",
+      "venue_year": "",
+      "delta": "Pool collision hit DECNN, primary method https://arxiv.org/html/2606.12869v1, sections 3.2 and 4–5: density equalization already converts spatial importance into nonuniform sampling, using diffusion and a learned shared density for convolution. This occupies density-based allocation; the candidate instead tests a response-conditioned rectangle mixture and marginal inverse-CDF mapping for frozen V1. That operational distinction alone establishes neither novelty nor tracking superiority."
+    },
+    {
+      "paper_id": "arxiv:2108.12102v1",
+      "venue_year": "",
+      "delta": "Separately supplied FOVEA evidence, rather than a pool collision hit, https://arxiv.org/html/2108.12102v1, sections 3.2–3.3: previous predictions guide a small fixed canvas, separable maps permit backward box decoding, reflected padding avoids cropping, and saliency incorporates a floor and mixed priors. Prediction guidance, sampling redistribution, separability, box decoding, frozen-network compatibility and support protection are therefore occupied operations. FOVEA uses temporal KDE and Gaussian attraction; these are not identical to the specified bounded inherited-support/dense-response rectangle mixture and marginal quantiles. The residual is the empirical hypothesis that this particular mixture/map combination improves paired continuation AUC while preserving native recoveries under frozen V1 relative to matched prediction-guided FOVEA-style foveation. The standard quantile construction is not claimed as new, a density floor or the UAV task label is not the novelty, and superiority remains untested. The audit's same-density coordinate difference demonstrates map nonidentity only, without establishing an advance; unavailable methods remain unknown."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: openalex:W7164480366 (collision_hits). The pool's DECNN paper already converts importance density into nonuniform sampling by density equalization; its actual §3.2 and §4–5 use diffusion and a learned shared density for convolution, rather than the candidate's response-conditioned rectangle mixture and marginal quantiles ([primary method](https://arxiv.org/html/2606.12869v1)). The independently supplied FOVEA source is the closer operational threat: previous predictions guide a small canvas, separable maps enable box decoding, reflected padding avoids cropping, and saliency includes a floor and mixed priors ([§3.2–3.3](https://arxiv.org/html/2108.12102v1)). Thus sampling redistribution, separability, backward box mapping, frozen-network compatibility and support protection are occupied mechanisms, irrespective of task labels. FOVEA's Gaussian attraction is nevertheless not the candidate's inverse-CDF map, and its temporal KDE is not the specified inherited-support/dense-response mixture: exact whole-mechanism subsumption is not established. Executed CPU quadrature using the same marginal saliency distinguishes the maps: illustrative alpha=0, beta=.6, tau=1, kappa=4, R=E=[0,1]², C_star=[.375,.625]², a 32² midpoint lattice and attraction sigma=.15 yield maximum coordinate difference .13477869; at u=.265625, quantile=.41629464 versus attraction=.37415869. This is a mathematical distinction, not novelty or tracking efficacy evidence. Current native/uniform/center-only comparisons cannot establish an advance beyond prediction-guided foveation.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[0].response]: 2-3 sentences: explain where in the candidate (which field) the defense is anchored; reference the Phase 3.2 verdict_rationale when relevant>",
+      "fields_changed_to_address": [
+        "differentiation_from_lit",
+        "almost_prior_paper_id",
+        "what_step_was_missed",
+        "gap_closure[0].how_closed",
+        "core_mechanism",
+        "core_mechanism_reasoning",
+        "core_mechanism_steps",
+        "composition_note",
+        "falsification_prediction"
+      ]
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 19,
+    "pattern_distribution": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.11,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 5,
+        "share": 0.26,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 5,
+        "share": 0.26,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 1,
+        "share": 0.05,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 1,
+        "share": 0.05,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 6,
+        "share": 0.32,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 4,
+        "share": 0.21,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 4,
+        "share": 0.21,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "generative_process_redesign",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C15 (Liberate a Fixed Generative Component)",
+        "saturation_in_domain": "unknown"
+      }
+    ],
+    "position_note": "<TODO[domain_landscape.position_note]: one sentence describing how the candidate's chosen patterns sit relative to the area's pattern usage; descriptive, not prescriptive>"
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 29,
+      "n_phase0_on_topic": 26,
+      "n_phase0_outside_taxonomy": 3,
+      "n_phase3_collision": 203
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "pattern_name": "Adapt by Conditioning, Not Retraining",
+        "papers": [
+          {
+            "paper_id": "arxiv:2607.26511v1",
+            "title": "Semantic-Aware Temporal Adaptation for UAV Anti-UAV Tracking",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "Language anchors temporal context; online statistics align features without parameter updates."
+          },
+          {
+            "paper_id": "arxiv:2311.02072v2",
+            "title": "HIPTrack: Visual Tracking with Historical Prompts",
+            "venue_year": "arXiv 2023",
+            "bottleneck_targeted": "Existing trackers underuse history; refined historical masks and visual features provide prompts without retraining the entire tracker."
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "openalex:W7116843550",
+            "title": "Occlusion-Resistant Visual Tracking for UAVs",
+            "venue_year": "IEEE International Conference on Unmanned Systems (ICUS) 2025",
+            "bottleneck_targeted": "Lightweight StarNet-S2 replacement; trajectory prediction handles occlusion."
+          },
+          {
+            "paper_id": "openalex:W4412444687",
+            "title": "MambaEVT: Event Stream-Based Visual Object Tracking Using State Space Model",
+            "venue_year": "IEEE Transactions on Circuits and Systems for Video Technology 2025",
+            "bottleneck_targeted": "Linear-complexity Mamba replaces Transformer; Memory Mamba updates static templates dynamically."
+          },
+          {
+            "paper_id": "openalex:W7165666838",
+            "title": "Lightweight Transformer Target Tracking Algorithm Integrating Feature Enhancement",
+            "venue_year": "IEEE International Conference on Control, Electronics and Computer Technology (ICCECT) 2026",
+            "bottleneck_targeted": "Lightweight context and convolution modules preserve information; Alpha-refine improves boxes."
+          },
+          {
+            "paper_id": "openalex:W7239419946",
+            "title": "Learning Adaptive Two-Stream One-Stage Vision Transformers for Real-Time UAV Tracking",
+            "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2026",
+            "bottleneck_targeted": "Repeated template extraction and redundant ViT interactions burden UAV computation; separate cached-template and joint-search branches plus selective appearance"
+          },
+          {
+            "paper_id": "arxiv:2104.00324v2",
+            "title": "STMTrack: Template-free Visual Tracking with Space-time Memory Networks",
+            "venue_year": "arXiv 2021",
+            "bottleneck_targeted": "Fixed templates poorly adapt to appearance changes and template updating can be costly; space-time memory guides current-frame localization."
+          },
+          {
+            "paper_id": "arxiv:2503.06625v1",
+            "title": "Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "Redundant layer representations make full ViTs expensive; similarity-guided selection disables repetitive layers."
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "pattern_name": "Audit and Pivot an Assumption",
+        "papers": [
+          {
+            "paper_id": "arxiv:2611.32011v1",
+            "title": "Distractors are the Real Enemy: Visual Distraction Adversarial Perturbations on SAM2-Based Video Tracking and Segmentation",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Parallel clean and attacked trajectories discover distractors that persistently derail tracking."
+          },
+          {
+            "paper_id": "arxiv:2609.39832v1",
+            "title": "P-SRM: Selective Recovery of Rejected Predictions in Visual Tracking",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Native rejection discards some correctly localized candidates; reassessment selectively restores reliable rejected outputs."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "openalex:W7161554297",
+            "title": "Tracker-LLM: Enhancing Visual Object Tracking via Bi-directional Chain-of-Thought Reasoning and Spatio-Temporal Memory",
+            "venue_year": "International Conference on Generative Artificial Intelligence and Information Security (GAIIS) 2026",
+            "bottleneck_targeted": "MLLM reasoning supplies evolving localization logic through asynchronous memory."
+          },
+          {
+            "paper_id": "arxiv:2611.27398v1",
+            "title": "Taking Apart and Putting Together: Tracking Objects Through Physical Transformations",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Generates transformation proposals, scores geometric overlap, delegates semantic judgment to MLLM."
+          },
+          {
+            "paper_id": "arxiv:2607.23669v1",
+            "title": "RRTrack: Robust and Recoverable Object 6D Pose Tracking for Dynamic Scenes",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "VOS localizes; pose branch verifies geometry before memory updates; template bank recovers targets."
+          },
+          {
+            "paper_id": "arxiv:2610.15929v1",
+            "title": "When Trackers Fail: VLM-Guided Verification and Recovery for Robust Video Object Segmentation",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Propagation trackers cannot recognize and recover from identity drift; verification and correction agents handle failure separately."
+          }
+        ]
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "pattern_name": "Liberate a Fixed Generative Component",
+        "papers": [
+          {
+            "paper_id": "openalex:W4413147546",
+            "title": "A Distractor-Aware Memory for Visual Object Tracking with SAM2",
+            "venue_year": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings 2025",
+            "bottleneck_targeted": "Redesigns temporal memory using distractor awareness and introspective updates."
+          },
+          {
+            "paper_id": "openalex:W7123905231",
+            "title": "SAMURAI: Motion-Aware Memory for Training-Free Visual Object Tracking With SAM 2",
+            "venue_year": "IEEE Transactions on Image Processing 2026",
+            "bottleneck_targeted": "Replaces indiscriminate fixed-window memory retention with motion-aware selection."
+          },
+          {
+            "paper_id": "openalex:W7151416410",
+            "title": "Distractor-Aware Memory-Based Visual Object Tracking",
+            "venue_year": "International Journal of Computer Vision 2026",
+            "bottleneck_targeted": "Drop-in distractor-aware memory and introspective management improve redetection."
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "openalex:W7223931554",
+            "title": "UAV detection and tracking in video using deep learning",
+            "venue_year": "arXiv 2026-01",
+            "bottleneck_targeted": "Hierarchical association exploits low- and high-confidence detections."
+          },
+          {
+            "paper_id": "openalex:W4409494140",
+            "title": "UncTrack: Reliable Visual Object Tracking With Uncertainty-Aware Prototype Memory Network",
+            "venue_year": "IEEE Transactions on Image Processing 2025",
+            "bottleneck_targeted": "Localization uncertainty selects confident observations for prototype memory updates."
+          },
+          {
+            "paper_id": "arxiv:2611.34370v1",
+            "title": "MoCA4D: Monocular 3D Bounding Box Lifting and Tracking with Camera and Object Motion",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Separates shared camera and per-object rigid motion; geometric history refines current boxes."
+          },
+          {
+            "paper_id": "arxiv:2604.02654v1",
+            "title": "Drift-Resilient Temporal Priors for Visual Tracking",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "Noisy historical predictions contaminate temporal aggregation; reliability calibration filters history and synthesizes dynamic priors."
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "openalex:W7204607830",
+            "title": "Object Tracking Algorithms for UAV",
+            "venue_year": "Electronic Kyiv-Mohyla Academy Institutional Repository (National University of Kyiv-Mohyla Academy) 2026",
+            "bottleneck_targeted": "Recasts tracker postprocessing parameter selection as NSGA-II multiobjective optimization."
+          },
+          {
+            "paper_id": "openalex:W4413156055",
+            "title": "Multiple Object Tracking as ID Prediction",
+            "venue_year": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings 2025",
+            "bottleneck_targeted": "Recasts heuristic association as in-context ID prediction from labeled trajectories."
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "pattern_name": "Encode Structure by Construction",
+        "papers": [
+          {
+            "paper_id": "arxiv:2611.27383v1",
+            "title": "PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild",
+            "venue_year": "arXiv 2026-11",
+            "bottleneck_targeted": "Latitude-adaptive search and periodic seam sampling encode spherical projection geometry."
+          },
+          {
+            "paper_id": "arxiv:2608.10485v1",
+            "title": "JitTrack: Onboard Multi-Object Tracking Against Viewpoint Jitter for Agile UAVs",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Motion rectifies queries; motion-inspired denoising supervision improves jitter robustness."
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "openalex:W4415124347",
+            "title": "UniSOT: A Unified Framework for Multi-Modality Single Object Tracking",
+            "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2025",
+            "bottleneck_targeted": "One parameter set handles three reference and four video modalities."
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "openalex:W7116377112",
+        "title": "A history-aware framework with multi-scale hybrid attention for robust visual object tracking",
+        "venue_year": "Expert Systems with Applications 2025",
+        "bottleneck_targeted": "No abstract supplied."
+      },
+      {
+        "paper_id": "openalex:W4409366074",
+        "title": "MM-Tracker: Motion Mamba for UAV-platform Multiple Object Tracking",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2025",
+        "bottleneck_targeted": "Models local and global motion jointly with cross-correlation and bidirectional Mamba."
+      },
+      {
+        "paper_id": "openalex:W7161149255",
+        "title": "Towards a prompt-driven framework with state space models for UAV object tracking",
+        "venue_year": "Knowledge-Based Systems 2026",
+        "bottleneck_targeted": "No abstract supplied."
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "arxiv:2611.06221v1",
+        "title": "FedXCrop: Privacy-Preserving Crop Disease Detection via Federated Learning with Post-Aggregation Explainability under Non-IID Farm Distributions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.20236v1",
+        "title": "Information Redistribution Under Reductions in NP Search",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.31181v1",
+        "title": "Where a Model Sends Its Own Repeated Token",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7155638693",
+        "title": "PAXIS-SCIENCE #1 | PALEORYX: Participatory Science Infrastructure for Archaeology and Palaeontology Probabilistic site scoring, PAXIS credit financing, anti-fraud validation, WaterLoop IA ecological redistribution",
+        "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2026"
+      },
+      {
+        "paper_id": "openalex:W7164136697",
+        "title": "Few Tokens, Big Leverage: Preserving Safety Alignment by Constraining Safety Tokens during Fine-tuning",
+        "venue_year": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD) 2026"
+      },
+      {
+        "paper_id": "openalex:W7236661913",
+        "title": "CanopyKV: Remember beyond the Crop for Fast Active Visual Reasoning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7235005087",
+        "title": "Guided Group Featurizers (GGF): Improving Block-Sparse Featurizers with Object-Guided Learning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7161258801",
+        "title": "Resolving Action Bottleneck: Agentic Reinforcement Learning Informed by Token-Level Energy",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7223089993",
+        "title": "Learning the 4D World through Point Trajectory Forecasting",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7225814280",
+        "title": "ForeseeDrive: Future-Token Conditioning for Anticipatory Generative Driving",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7239362383",
+        "title": "GRAIN: Shared-Budget Complementary Re-observation for Object Detection",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.30689v1",
+        "title": "CANVAS: Consistency-Aware Navigation via Visual Adaptive Sampling for Long-Context Text-to-SVG Generation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.37022v1",
+        "title": "Crop Yield Prediction Using Regression Models: A Comparative Evaluation of Model Performance",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2611.26127v1",
+        "title": "Spatially Conditioned Trajectory Diffusion",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.28222v2",
+        "title": "Weighted Gaussian Approximations for Increments of the Uniform Empirical and Quantile Processes: Fixed-Endpoint Extensions to the Finite-Count Scale",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.11173v1",
+        "title": "The Role of Feedback Alignment in Self-Distillation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.05815v1",
+        "title": "Plan Canvas: Fixed Reasoning Regions for Continuous Language Flows",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.28696v1",
+        "title": "AdaptToken: Entropy-based Adaptive Token Selection for MLLM Long Video Understanding",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.23323v2",
+        "title": "Mycelial Search: A Graph-Structured Metaheuristic for Continuous Optimisation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7221148723",
+        "title": "2DGS-Planner: Rasterization-based Path Planning in 2D Gaussian Splatting Map",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7166436415",
+        "title": "Three-Dimensional Crop Phenotyping for Crop Protection: Reconstruction Routes, Decision Pathways, and Digital-Twin Maturity",
+        "venue_year": "Plants 2026"
+      },
+      {
+        "paper_id": "openalex:W7203779458",
+        "title": "Differentiable Voronoi Ray Tracing Beyond Rasterization Speeds",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7202229253",
+        "title": "Not All Visual Tokens Are Equally Safe to Remove:Consequence-Sensitive Visual Token Compression",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7237028193",
+        "title": "Wearable Logo, Silent Hijack: Stealthy Cross-Modal Semantic Attacks on Visible--Infrared Vision-Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7223105348",
+        "title": "Learning from Automatic 3D Gaussian Splatting Edits for Online Bayesian Scene Change Detection",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7159834667",
+        "title": "Nonlinear Changes in Rhizosphere Bacterial Communities Along a Continuous Maize Cropping Chronosequence",
+        "venue_year": "Agriculture 2026"
+      },
+      {
+        "paper_id": "openalex:W7223360576",
+        "title": "Recoverable temporal and spectral information in public human macrophage imaging",
+        "venue_year": "Research Square 2026"
+      },
+      {
+        "paper_id": "openalex:W7202248125",
+        "title": "DFL-YOLO: Density-Guided Frequency Decoupling and Large Selective Kernels improve dense multi-class tree crown detection",
+        "venue_year": "Frontiers in Forests and Global Change 2026"
+      },
+      {
+        "paper_id": "openalex:W7167213427",
+        "title": "One Token Across Twenty Orders of Magnitude: Where a Single-Token Class-Discriminant Codebook Works, Where It Does Not, and When to Add a Co-Channel",
+        "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2026"
+      },
+      {
+        "paper_id": "openalex:W7164339097",
+        "title": "TacCoRL: Integrating Tactile Feedback into VLA via Simulation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7211970764",
+        "title": "Discrete stochastic optimal control for multi-stakeholder governance of crop rotation and fallow insurance",
+        "venue_year": "An International Journal of Optimization and Control Theories & Applications (IJOCTA) 2026"
+      },
+      {
+        "paper_id": "openalex:W7214013719",
+        "title": "Structured World-State Reasoning for Agentic Robotic Search",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7171694481",
+        "title": "OmniDelta: Skill-Driven Budget Allocation for Token Compression in OmniLLMs",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7239360684",
+        "title": "Self-prediction residuals improve single-pass detection of wrong-object boxes in grounded vision-language models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7240028583",
+        "title": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7220983558",
+        "title": "Evaluating Trajectory Features for Routing Final-Layer Attention",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7239410217",
+        "title": "DriveTTO: Understanding Search and Selection in Test-Time Trajectory Optimization for End-to-End Driving",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7167905079",
+        "title": "Search-Based Risk Feature Discovery in Document Structure Spaces under a Constrained Budget",
+        "venue_year": "Genetic and Evolutionary Computation Conference (GECCO) 2026"
+      },
+      {
+        "paper_id": "openalex:W7223677795",
+        "title": "Watermarking Diffusion Language Models with Learned Foresight and Balanced Bands",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7225848493",
+        "title": "ScoutGS: Surrogate-Guided Optimization for 2D Gaussian Splatting Image Representation and Compression",
+        "venue_year": "ACM International Conference on Multimedia (ACM MM) 2026"
+      },
+      {
+        "paper_id": "openalex:W7171861938",
+        "title": "Visual Credit Audit for Multimodal Spatial Reasoning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7221576237",
+        "title": "Distributed Harmonic-Covariance Feedback for Hole Closure in Planar Robot Swarms",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.05991v1",
+        "title": "A Case-Driven Multi-Agent Framework for E-Commerce Search Relevance",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.16488v1",
+        "title": "Efficient Privacy-Preserving Range Filtered Approximate Nearest Neighbor Search",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2607.19839v2",
+        "title": "Finite-horizon quantile martingale posteriors: raw-urn laws and matrix-gain regression",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.21240v2",
+        "title": "Representation Redistribution in Sparse Autoencoders",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.19973v1",
+        "title": "An Event Preserving Velocity Invariant Representation for Event Cameras",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.07344v1",
+        "title": "Existence and consistency of weighted maximum likelihood estimator for extreme quantile regression",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.11733v1",
+        "title": "Position: LLM Inference Should Be Evaluated as Energy-to-Token Production",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.16827v1",
+        "title": "Biases-Informed Job Search Guidance: Characterization, Implications, and Targeting Support",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.23696v2",
+        "title": "Semantics for 2D Rasterization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.12229v1",
+        "title": "VibeEdit: Image Editing with Canvas Instructions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.00378v1",
+        "title": "Removable and Irreducible: A Token-Cost Ledger for the Multilingual Tokenization Tax",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.19155v2",
+        "title": "A weighted quantile filter based framework for interface optimal design problems",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2604.21749v2",
+        "title": "CuRast: Cuda-Based Software Rasterization for Billions of Triangles",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.07605v2",
+        "title": "Search-to-World: Evaluation of 3D World Delivery from User Request through Web Search",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.04408v3",
+        "title": "Not Every Divergence Should Be Suppressed: Counterfactual Recoverability in On-Policy Distillation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.04115v1",
+        "title": "NEBULA: A Language - Independent Specification for Opaque Rotating Refresh Tokens",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2611.07346v3",
+        "title": "GreedTok Is a 0.3287-Approximation, and Greedy Tokenizers Lose Order $1/\\log k$ on Fixed Alphabets",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.08854v2",
+        "title": "Certified Splitting: Decidability and Anchor Supply for Maximal-Munch Tokenization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.41291v2",
+        "title": "In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.02805v1",
+        "title": "ScribeTokens: Fixed-Vocabulary Tokenization of Digital Ink",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7163182069",
+        "title": "Vectorial Total Symmetric Variation and Applications to Color Image Decomposition",
+        "venue_year": "Journal of Mathematical Imaging and Vision 2026"
+      },
+      {
+        "paper_id": "openalex:W7197012590",
+        "title": "Not All Redundant Tokens Are Alike: Analyzing Visual Token Pruning through Token Roles",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7164898725",
+        "title": "Is Your Trajectory Displacement Safe in Long-tail?",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7167228373",
+        "title": "LeCropFollow: Latent Space Planning for Navigation in Unstructured Crop Fields",
+        "venue_year": "IEEE Robotics and Automation Letters 2026"
+      },
+      {
+        "paper_id": "openalex:W7134929628",
+        "title": "Nebula: Infinite-Scale 3D Gaussian Splatting in VR via Collaborative Rendering and Accelerated Stereo Rasterization",
+        "venue_year": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS) 2026"
+      },
+      {
+        "paper_id": "openalex:W7147147822",
+        "title": "TrajectoryMover: Generative Movement of Object Trajectories in Videos",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7220444407",
+        "title": "Real-time sonar simulation for UUVs using rasterization and omnidirectional screen space reflections",
+        "venue_year": "Applied Ocean Research 2026"
+      },
+      {
+        "paper_id": "openalex:W7124299873",
+        "title": "An Information-Theoretic Perspective on LLM Tokenizers",
+        "venue_year": "IEEE International Symposium on Information Theory (ISIT) 2026"
+      },
+      {
+        "paper_id": "openalex:W7221980143",
+        "title": "Physiology-Informed Sparse Identification of Dynamic Crop Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7236870333",
+        "title": "Heuristically tuned agent-based model for lost person location estimation to support search and rescue planning",
+        "venue_year": "NVA (Nasjonalt vitenarkiv) 2026"
+      },
+      {
+        "paper_id": "openalex:W7214096587",
+        "title": "FoMo: Forking Moment in Generative Trajectory as a Perceptual Distance",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7163198226",
+        "title": "HiGS: A Hierarchical Rendering Architecture for Real-Time 3D Gaussian Splatting",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7161976386",
+        "title": "GeoDiff-SAR II: 3D-Driven Foundation Diffusion Models for SAR Generation via Decoupled Control",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7138248701",
+        "title": "Topology-Preserving Polygon Augmentation for Segmentation in Structured Visual Domains",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7214585354",
+        "title": "MedTokenBudget: Lesion-Preserving Token Routing for Dermoscopic Image Classification",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7171552453",
+        "title": "Kimi K3: Open Frontier Intelligence",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7224795388",
+        "title": "OptiComics: A Mathematical Programming Framework for Geometry-Preserving Comic Lettering",
+        "venue_year": "Research Square 2026"
+      },
+      {
+        "paper_id": "openalex:W7237219237",
+        "title": "AesDistill: Distilling Generative Aesthetics for Image Color Enhancement",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7238753547",
+        "title": "Gendered Experiences of Crop Loss in Rice Farming, India",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7128604818",
+        "title": "Clarifying Shampoo: Adapting Spectral Descent to Stochasticity and the Parameter Trajectory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7220939977",
+        "title": "TileSkipper: Region-Adaptive Tile Pruning for 3D Gaussian Splatting",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7221047275",
+        "title": "On the complexity of the single-move labeled token routing problem",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7171674157",
+        "title": "CoRT: Counterfactual Replay for Token-Level Rubric-Guided Policy Optimization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7151486414",
+        "title": "Light signaling as a principal component of crop-weed competition",
+        "venue_year": "Weed Technology 2026"
+      },
+      {
+        "paper_id": "openalex:W7163199337",
+        "title": "CAPF: Guiding Search-Agent Rollouts with Credit-Attenuated Privileged Feedback",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7203467034",
+        "title": "vToken: Token-Level Virtualization for Reclaimable KV Caches",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7163882558",
+        "title": "Interspecies nonlinear feedbacks drive emergent function in multispecies agroforestry",
+        "venue_year": "Research Square 2026"
+      },
+      {
+        "paper_id": "openalex:W7221098862",
+        "title": "Parametric Trajectory Distillation for Few-Step Video Generation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7223127941",
+        "title": "Machine learning–driven structural optimization of zigzag silk fibroin ionic conductors for spatially resolved wearable motion detection",
+        "venue_year": "npj Flexible Electronics 2026"
+      },
+      {
+        "paper_id": "openalex:W7134850209",
+        "title": "Hierarchical Multi-Modal Planning for Fixed-Altitude Sparse Benthic Target Search and Sampling",
+        "venue_year": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026"
+      },
+      {
+        "paper_id": "openalex:W7157558629",
+        "title": "Neural Enhancement of Analytical Appearance Models",
+        "venue_year": "IEEE Transactions on Visualization and Computer Graphics 2026"
+      },
+      {
+        "paper_id": "openalex:W7152524661",
+        "title": "TC-AE: Unlocking Token Capacity for Deep Compression Autoencoders",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.24021v2",
+        "title": "Token-to-Token Alignment of Text Embeddings for Semantic Blending",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.03521v1",
+        "title": "Pivot-Centric Trajectory Prediction: Bridging Long Horizons via Dynamical Guidance",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.18704v1",
+        "title": "Unlocking Token Rewards via Training-Free Reward Attribution",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.38165v1",
+        "title": "Cropland PAtteRNS: Parallel Dimensional Attention Networks and Attention to Dataset Disparity for Crop Segmentation in Satellite Imagery Time Series Data",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.26122v1",
+        "title": "DocArena: Turning Raw Documents into Controllable Training Environments for Document Search Agents",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.08574v2",
+        "title": "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.20683v4",
+        "title": "Search Contests",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2611.02074v1",
+        "title": "SWE-Trail: History-Guided Trajectory Collection for Coding Agent Training",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2604.02870v1",
+        "title": "Token Warping Helps MLLMs Look from Nearby Viewpoints",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.15246v1",
+        "title": "Privacy Evaluation of Generative Models for Trajectory Generation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.23892v2",
+        "title": "Good Token Hunting: A Hitchhiker's Guide to Token Selection for Visual Geometry Transformers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2611.04838v1",
+        "title": "Found by Search, Broken by a Shortcut: Transfer and Tampering of Searched Intrinsic Rewards",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.17831v3",
+        "title": "The Token Games: Evaluating Language Model Reasoning with Puzzle Duels",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.30756v1",
+        "title": "Selective Amortization of Full-Budget Counterfactual Reasoning for Visual Token Communication",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.17942v2",
+        "title": "Efficient Training-Free Multi-Token Prediction via Embedding-Space Probing",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.13568v1",
+        "title": "Does a Language Server Save Tokens for Coding Agents? A Measurement Methodology and Preliminary Study",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2610.07760v2",
+        "title": "Token-Budgeted Escalation for Financial Document Question Answering: Cost Is Predictable, Benefit Is the Bottleneck",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2609.12960v1",
+        "title": "Fewer Words, Not Fewer Tokens: Measuring the Sanskrit Tokenization Penalty per Proposition",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7157887998",
+        "title": "Power Foam: Unifying Real-Time Differentiable Ray Tracing and Rasterization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7225712377",
+        "title": "Disentangled generative modeling of single-cell perturbation responses across dynamic cellular states",
+        "venue_year": "bioRxiv (Cold Spring Harbor Laboratory) 2026"
+      },
+      {
+        "paper_id": "openalex:W7160967615",
+        "title": "Provenance-Backed Securities: A Framework for Tokenizing Intangible Assets and Redistributing Ownership in the Age of Automation",
+        "venue_year": "Journal of Pioneering Artificial Intelligence Research 2026"
+      },
+      {
+        "paper_id": "openalex:W7138021652",
+        "title": "An Alternative Trajectory for Generative AI",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7166724036",
+        "title": "UniTriSplat: A Unified 3D Gaussian Splatting Framework with Uniform Spherical Rasterization for Universal Cameras",
+        "venue_year": "Lecture notes in computer science 2026"
+      },
+      {
+        "paper_id": "openalex:W7223172922",
+        "title": "Integrating multi-omics and artificial intelligence for dissecting complex agronomic traits in crop plants: A review",
+        "venue_year": "International Journal of Research in Agronomy 2026"
+      },
+      {
+        "paper_id": "openalex:W7213283801",
+        "title": "Redistributive Policies for the Times of Transformative AI",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7127579426",
+        "title": "Redistribution, growth, and inequality: Insights from experimental dynamic public good games",
+        "venue_year": "Journal of Economic Dynamics and Control 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.23491v1",
+        "title": "Foveated Diffusion: Efficient Spatially Adaptive Image and Video Generation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7164480366",
+        "title": "Learning Task-Aware Sampling with Shared Saliency through Density-Equalizing Mappings",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2607.09480v1",
+        "title": "Foveation-Guided Dynamic Token Selection for Robust and Efficient Vision Transformers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2507.15833v3",
+        "title": "Look, Focus, Act: Efficient and Robust Robot Learning via Human Gaze and Foveated Vision Transformers",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2610.07729v2",
+        "title": "Foveated Compression: Selective High-Resolution Preservation for Token-Efficient VLMs",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7208791020",
+        "title": "Efficient Semantic Understanding from Digital Foveation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W4360862199",
+        "title": "Analysis and Research on Experimental Process of Water Thermal Migration of Freeze–Thaw Cracked Rock Based on Particle Tracking Method and Thermal Imaging Technology",
+        "venue_year": "Sustainability 2023"
+      },
+      {
+        "paper_id": "openalex:W4400596127",
+        "title": "Neural foveated super‐resolution for real‐time VR rendering",
+        "venue_year": "Computer Animation and Virtual Worlds 2024"
+      },
+      {
+        "paper_id": "arxiv:2610.17743v1",
+        "title": "AttenIR: Aligning Dense Visual Attention with Mesh Warping for Unsupervised Image Retargeting",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2510.03964v1",
+        "title": "Enhancing Foveated Rendering with Weighted Reservoir Sampling",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2312.01450v1",
+        "title": "Foveation in the Era of Deep Learning",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2609.16385v1",
+        "title": "Dichoptic Foveation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2302.01368v2",
+        "title": "Towards Attention-aware Foveated Rendering",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "openalex:W7165156950",
+        "title": "A Comparative Analysis of Image Retargeting Techniques: Trends, Challenges, and Research Gaps",
+        "venue_year": "International Conference on Innovations in Computational Intelligence (ICICI) 2026"
+      },
+      {
+        "paper_id": "openalex:W4383108199",
+        "title": "Counter-Hypothetical Particle Filters for Single Object Pose Tracking",
+        "venue_year": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings 2023"
+      },
+      {
+        "paper_id": "openalex:W4312098286",
+        "title": "An image retargeting method based on saliency map optimization and seam carving",
+        "venue_year": "International Symposium on Artificial Intelligence and Robotics (ISAIR) 2022"
+      },
+      {
+        "paper_id": "openalex:W4381480927",
+        "title": "Foveated Spatial Compression for Remote Rendered Virtual Reality",
+        "venue_year": "2023"
+      },
+      {
+        "paper_id": "openalex:W4402306396",
+        "title": "GazeFusion: Saliency-Guided Image Generation",
+        "venue_year": "ACM Transactions on Applied Perception 2024"
+      },
+      {
+        "paper_id": "openalex:W4380785564",
+        "title": "Visual Saliency Guided Foveated Video Compression",
+        "venue_year": "IEEE Access 2023"
+      },
+      {
+        "paper_id": "openalex:W7223884656",
+        "title": "EEGaze: Multimodal Attention Prediction in Visual Search via EEG-Based Saliency Refinement",
+        "venue_year": "ACM International Conference on Multimedia (ACM MM) 2026"
+      },
+      {
+        "paper_id": "openalex:W4416210008",
+        "title": "ROI-based Deep Image Compression with Implicit Bit Allocation",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W7216369621",
+        "title": "Enhancing Ray Casting with a Modified Adaptive Sampling Technique Based on Feature Importance",
+        "venue_year": "Journal of Computing Research and Innovation 2026"
+      },
+      {
+        "paper_id": "openalex:W7221184013",
+        "title": "Masking Judder in Foveated Rendering with Phase-Shifted Noise",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.02565v1",
+        "title": "Policy-based Foveated Imaging and Perception",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2311.02646v1",
+        "title": "Flexible uniform-sampling foveated Fourier single-pixel imaging",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2507.04147v1",
+        "title": "A3FR: Agile 3D Gaussian Splatting with Incremental Gaze Tracked Foveated Rendering in Virtual Reality",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2412.10456v2",
+        "title": "FovealNet: Advancing AI-Driven Gaze Tracking Solutions for Optimized Foveated Rendering System Performance in Virtual Reality",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2509.01165v1",
+        "title": "Content-Aware Foveated Camera for Multi-Target Tracking",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2402.18074v2",
+        "title": "A Bijective Image Retargeting Algorithm Based on Conformal Energy",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2501.18635v2",
+        "title": "Towards Understanding Depth Perception in Foveated Rendering",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2604.21079v2",
+        "title": "Foveated Reasoning: Stateful, Action-based Visual Focusing for Vision-Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.03766v2",
+        "title": "FOVI: A biologically-inspired foveated interface for deep vision models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2402.15480v5",
+        "title": "Foveated Retinotopy Improves Classification and Localization in Convolutional Neural Networks",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2506.11131v1",
+        "title": "Segment This Thing: Foveated Tokenization for Efficient Point-Prompted Segmentation",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W4389276310",
+        "title": "A Particle Filter based Visual Object Tracking: A Systematic Review of Current Trends and Research Challenges",
+        "venue_year": "International Journal of Advanced Computer Science and Applications 2023"
+      },
+      {
+        "paper_id": "openalex:W4313451221",
+        "title": "Foveated rendering: A state-of-the-art survey",
+        "venue_year": "Computational Visual Media 2023"
+      },
+      {
+        "paper_id": "openalex:W4321336938",
+        "title": "Tracking of Under Water Objects using Particle Filter Algorithm",
+        "venue_year": "International Journal for Research in Applied Science and Engineering Technology 2023"
+      },
+      {
+        "paper_id": "openalex:W4392340233",
+        "title": "A Bijective Image Retargeting Algorithm Based on Conformal Energy",
+        "venue_year": "SIAM Journal on Imaging Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W7203764446",
+        "title": "MetaSapiens v2: Advancing Real-Time Foveated Neural Rendering via Foveation-Aware Pruning and Stereo Warping",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W4409277823",
+        "title": "GMM-based Imbalanced Fractional Whale Particle Filter for Multiple Object Tracking in Surveillance Videos",
+        "venue_year": "International Journal of Computer Network and Information Security 2025"
+      },
+      {
+        "paper_id": "openalex:W4385157481",
+        "title": "Foveated Walking: Translational Ego-Movement and Foveated Rendering",
+        "venue_year": "ACM Symposium on Applied Perception 2023"
+      },
+      {
+        "paper_id": "openalex:W4406059244",
+        "title": "Exploring End-to-end Differentiable Neural Charged Particle Tracking -- A Loss Landscape Perspective",
+        "venue_year": "Transactions on machine learning research 2025"
+      },
+      {
+        "paper_id": "openalex:W7168788509",
+        "title": "Dynamic Visual Dominance in Stereoscopic Foveation",
+        "venue_year": "ACM SIGGRAPH Conference (SIGGRAPH) 2026"
+      },
+      {
+        "paper_id": "openalex:W4387955325",
+        "title": "Retargeting Video With an End-to-End Framework",
+        "venue_year": "IEEE Transactions on Visualization and Computer Graphics 2023"
+      },
+      {
+        "paper_id": "openalex:W4385522560",
+        "title": "The influence of stereopsis on visual saliency in a proto-object based model of selective attention",
+        "venue_year": "Vision Research 2023"
+      },
+      {
+        "paper_id": "openalex:W4321021479",
+        "title": "A 2D Synthesized Image Improves the 3D Search for Foveated Visual Systems",
+        "venue_year": "IEEE Transactions on Medical Imaging 2023"
+      },
+      {
+        "paper_id": "openalex:W4413696296",
+        "title": "Spatial Guidance Overrides Dynamic Saliency in VR: An Eye-Tracking Study on Gestalt Grouping Mechanisms and Visual Attention Patterns",
+        "venue_year": "Journal of Eye Movement Research 2025"
+      },
+      {
+        "paper_id": "openalex:W7167512807",
+        "title": "AS-SLAM: multi-source saliency modeling and saliency-weighted optimization for robust visual SLAM",
+        "venue_year": "Engineering Research Express 2026"
+      },
+      {
+        "paper_id": "openalex:W4408324465",
+        "title": "FovealNet: Advancing AI-Driven Gaze Tracking Solutions for Efficient Foveated Rendering in Virtual Reality",
+        "venue_year": "IEEE Transactions on Visualization and Computer Graphics 2025"
+      },
+      {
+        "paper_id": "openalex:W4313531648",
+        "title": "Polygonal finite element-based content-aware image warping",
+        "venue_year": "Computational Visual Media 2023"
+      },
+      {
+        "paper_id": "openalex:W4417160816",
+        "title": "Constructive Distortion: Improving MLLMs with Attention-Guided Image Warping",
+        "venue_year": "International Conference on Learning Representations 2026"
+      },
+      {
+        "paper_id": "openalex:W4360994882",
+        "title": "Measurements of Aerosol Particle Size Distributions and INPs Over the Southern Ocean in the Late Austral Summer of 2017 on Board the R/V Mirai: Importance of the Marine Boundary Layer Structure",
+        "venue_year": "Earth and Space Science 2023"
+      },
+      {
+        "paper_id": "openalex:W7223272793",
+        "title": "Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2303.03575v1",
+        "title": "Adaptive Importance Sampling and Quasi-Monte Carlo Methods for 6G URLLC Systems",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2608.13087v2",
+        "title": "Sampling Luck Masquerades as Allocation Gain: Auditing Test-Time Budget Allocation for Neural Combinatorial Optimization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2503.01907v1",
+        "title": "Technical Report for ReID-SAM on SkiTB Visual Tracking Challenge 2025",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2309.04824v2",
+        "title": "Correcting sampling biases via importance reweighting for spatial modeling",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2406.07981v3",
+        "title": "Foveated Path Tracing with Configurable Sampling and Block-Based Rendering",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2603.25384v1",
+        "title": "Underdetermined Blind Source Separation via Weighted Simplex Shrinkage Regularization and Quantum Deep Image Prior",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.18746v1",
+        "title": "ROFT-VINS: Robust Feature Tracking-based Visual-Inertial State Estimation for Harsh Environment",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2607.01451v2",
+        "title": "Sampling for Region-Aggregated Spatial Scan Statistics",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2410.19288v1",
+        "title": "A Flow-based Truncated Denoising Diffusion Model for Super-resolution Magnetic Resonance Spectroscopic Imaging",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2405.00650v1",
+        "title": "Grains of Saliency: Optimizing Saliency-based Training of Biometric Attack Detection Models",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2609.27917v2",
+        "title": "When Does Reallocating a Sampling Budget Pay? Instance-wise Allocation for Neural Routing Solvers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2406.07702v1",
+        "title": "Graphical Perception of Saliency-based Model Explanations",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2502.10682v3",
+        "title": "CAE-Net: Generalized Deepfake Image Detection using Convolution and Attention Mechanisms with Spatial and Frequency Domain Features",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W4388118711",
+        "title": "Spatial Rate Allocation for Learning-based Video Coding",
+        "venue_year": "European Signal Processing Conference (EUSIPCO) 2023"
+      },
+      {
+        "paper_id": "openalex:W4390670637",
+        "title": "Allocation of Space-Based Attention is Guided by Efficient Comprehension of Spatial Direction",
+        "venue_year": "Journal of Cognition 2024"
+      },
+      {
+        "paper_id": "openalex:W7133231190",
+        "title": "Training on Foveated Images Improves Robustness to Adversarial Attacks",
+        "venue_year": "neural information processing systems 2023"
+      },
+      {
+        "paper_id": "openalex:W4400065342",
+        "title": "AnaConDaR: Anatomically-Constrained Data-Adaptive Facial Retargeting",
+        "venue_year": "Computers & Graphics 2024"
+      },
+      {
+        "paper_id": "openalex:W4400645300",
+        "title": "Particle Filter-Based Video Object Tracking Scheme With Target Remodeling and Reinitialization and Its Hardware Implementation Using Raspberry Pi",
+        "venue_year": "IEEE Access 2024"
+      },
+      {
+        "paper_id": "openalex:W4392634600",
+        "title": "An improved resampling particle filter algorithm based on digital twin",
+        "venue_year": "The Journal of Supercomputing 2024"
+      },
+      {
+        "paper_id": "openalex:W4403636020",
+        "title": "An Event-Based Implementation of Saliency-Based Visual Attention for Rapid Scene Analysis",
+        "venue_year": "IEEE Transactions on Cognitive and Developmental Systems 2024"
+      },
+      {
+        "paper_id": "openalex:W4386883058",
+        "title": "YOLO-Based Semantic Communication With Generative AI-Aided Resource Allocation for Digital Twins Construction",
+        "venue_year": "IEEE Internet of Things Journal 2023"
+      },
+      {
+        "paper_id": "openalex:W4400526406",
+        "title": "Exploring the Effects of Foveated Rendering on Virtual Reality Game Graphics",
+        "venue_year": "IEEE Gaming, Entertainment, and Media Conference (GEM) 2024"
+      },
+      {
+        "paper_id": "openalex:W4415976598",
+        "title": "HALO: Human-Aligned End-to-end Image Retargeting with Layered Transformations",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W7220749814",
+        "title": "Fundamental study of durability in thin hydrophobic films for dropwise condensation",
+        "venue_year": "Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign) 2024"
+      },
+      {
+        "paper_id": "openalex:W4321109484",
+        "title": "Learning GAN-Based Foveated Reconstruction to Recover Perceptually Important Image Features",
+        "venue_year": "ACM Transactions on Applied Perception 2023"
+      },
+      {
+        "paper_id": "openalex:W4393148671",
+        "title": "Occluded Person Re-identification via Saliency-Guided Patch Transfer",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2024"
+      },
+      {
+        "paper_id": "openalex:W7130704354",
+        "title": "Tracking the Brownian Motion of DNA‐Functionalized Magnetic Submicron‐Sized Particle Agglomerates for Conformation Analysis Beyond the Optical Resolution Limit",
+        "venue_year": "Small 2026"
+      },
+      {
+        "paper_id": "openalex:W4389471039",
+        "title": "Rethinking Object Saliency Ranking: A Novel Whole-Flow Processing Paradigm",
+        "venue_year": "IEEE Transactions on Image Processing 2023"
+      },
+      {
+        "paper_id": "openalex:W4400576978",
+        "title": "Aerosol Particle Hygroscopicity and Aerosol Water Content is Driven by Nitrate and Organics in the Particle Phase in Houston, TX.",
+        "venue_year": "ESS Open Archive 2024"
+      },
+      {
+        "paper_id": "openalex:W7220669237",
+        "title": "DexForge: High-Fidelity Physics-Informed Dexterous Retargeting",
+        "venue_year": "arXiv 2026"
+      }
+    ]
+  },
+  "contract_version": 2,
+  "plain_falsification_en": "<TODO[plain_falsification_en]: same experiment, metric, controls and failure conditions>",
+  "plain_core_claim_en": "<TODO[plain_core_claim_en]: main contribution explained without changing its strength>",
+  "plain_resource_summary_en": "<TODO[plain_resource_summary_en]: current cost, user ceiling, uncertainty and feasibility>",
+  "plain_open_questions_en": "<TODO[plain_open_questions_en]: implementation choices and unresolved proof obligations; explicit none if none>",
+  "plain_falsification_zh": "<TODO[plain_falsification_zh]: same experiment, metric, controls and failure conditions>",
+  "plain_core_claim_zh": "<TODO[plain_core_claim_zh]: main contribution explained without changing its strength>",
+  "plain_resource_summary_zh": "<TODO[plain_resource_summary_zh]: current cost, user ceiling, uncertainty and feasibility>",
+  "plain_open_questions_zh": "<TODO[plain_open_questions_zh]: implementation choices and unresolved proof obligations; explicit none if none>"
+}

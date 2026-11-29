@@ -1,0 +1,788 @@
+[
+  {
+    "title": "Occlusion-Resistant Visual Tracking for UAVs",
+    "title_norm": "occlusion resistant visual tracking for uavs",
+    "abstract": "Target occlusion remains prevalent challenge in unmanned aerial vehicle (UAV) visual tracking. In this work, we present SiamStarTF, an enhanced lightweight single object tracking algorithm for aerial tracking. To address occlusion, we introduce a novel local tracking with trajectory prediction strategy. This approach employs a Transformer-based trajectory prediction model with an adaptive occlusion detection mechanism to resolve short-term complete occlusion scenarios. Subsequently, we replace backbone with modified StarNet-S2, a lightweight feature extraction network. Experiments show that SiamStarTF achieves 86.2% precision on UAV123 and 83.1% on DTB70 datasets while running at 379.7 FPS on GPU.",
+    "year": 2025,
+    "venue": "IEEE International Conference on Unmanned Systems (ICUS)",
+    "authors": [
+      "Qiyuan Bai",
+      "Zhezhuang Xu",
+      "Yuanheng Wang",
+      "Yuhang Zhu"
+    ],
+    "citations": 0,
+    "source": "openalex",
+    "source_id": "W7116843550",
+    "doi": "10.1109/icus66297.2025.11294590",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7116843550",
+    "published_iso": "2025-09-18",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "openalex:W7116843550",
+    "year_month": "2025-09",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "A Distractor-Aware Memory for Visual Object Tracking with SAM2",
+    "title_norm": "a distractor aware memory for visual object tracking with sam2",
+    "abstract": "Memory-based trackers are video object segmentation methods that form the target model by concatenating recently tracked frames into a memory buffer and localize the target by attending the current image to the buffered frames. While already achieving top performance on many benchmarks, it was the recent release of SAM2 that placed memory-based trackers into focus of the visual object tracking community. Nevertheless, modern trackers still struggle in the presence of distractors. We argue that a more sophisticated memory model is required, and propose a new distractor-aware memory model for SAM2 and an introspection-based update strategy that jointly addresses the segmentation accuracy as well as tracking robustness. The resulting tracker is denoted as DAM4SAM. We also propose a new distractor-distilled DiDi dataset to study the distractor problem better. DAM4SAM outperforms SAM2.1 and related SAM memory extensions on seven benchmarks and sets a solid new state-of-the-art on six of them. The code and the new dataset are available on https://github.com/jovanavidenovic/DAM4SAM.",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "authors": [
+      "Jovana Videnović",
+      "Alan Lukežič",
+      "Matej Kristan"
+    ],
+    "citations": 130,
+    "source": "openalex",
+    "source_id": "W4413147546",
+    "doi": "10.1109/cvpr52734.2025.02259",
+    "arxiv_id": null,
+    "paper_url": "https://arxiv.org/pdf/2411.17576",
+    "published_iso": "2025-06-10",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking search region localization error",
+      "visual tracking distractor target ambiguity"
+    ],
+    "paper_id": "openalex:W4413147546",
+    "year_month": "2025-06",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "UniSOT: A Unified Framework for Multi-Modality Single Object Tracking",
+    "title_norm": "unisot a unified framework for multi modality single object tracking",
+    "abstract": "Single object tracking aims to localize target object with specific reference modalities (bounding box, natural language or both) in a sequence of specific video modalities (RGB, RGB+Depth, RGB+Thermal or RGB+Event.). Different reference modalities enable various human-machine interactions, and different video modalities are demanded in complex scenarios to enhance tracking robustness. Existing trackers are designed for single or several video modalities with single or several reference modalities, which leads to separate model designs and limits practical applications. Practically, a unified tracker is needed to handle various requirements. To the best of our knowledge, there is still no tracker that can perform tracking with these above reference modalities across these video modalities simultaneously. Thus, in this paper, we present a unified tracker, UniSOT, for different combinations of three reference modalities and four video modalities with uniform parameters. Extensive experimental results on 18 visual tracking, vision-language tracking and RGB+X tracking benchmarks demonstrate that UniSOT shows superior performance against modality-specific counterparts. Notably, UniSOT outperforms previous counterparts by over 3.0% AUC on TNL2K across all three reference modalities and outperforms Un-Track by over 2.0% main metric across all three RGB+X video modalities.",
+    "year": 2025,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": [
+      "Yinchao Ma",
+      "Yuyang Tang",
+      "Wenfei Yang",
+      "Tianzhu Zhang",
+      "Zhou Yuan Xu",
+      "Feng He Wu"
+    ],
+    "citations": 18,
+    "source": "openalex",
+    "source_id": "W4415124347",
+    "doi": "10.1109/tpami.2025.3615714",
+    "arxiv_id": null,
+    "paper_url": "https://arxiv.org/pdf/2511.01427",
+    "published_iso": "2025-10-13",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "single object tracking box refinement regression"
+    ],
+    "paper_id": "openalex:W4415124347",
+    "year_month": "2025-10",
+    "retrieved_via": "openalex",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "Object Tracking Algorithms for UAV",
+    "title_norm": "object tracking algorithms for uav",
+    "abstract": "Вiзуальне вiдстеження об’єктiв на вiдео з безпiлотних лiтальних апаратiв (БПЛА) є суттєво складнiшою задачею, нiж зi стацiонарної камери, оскiльки одночасно рухаються двi системи — камера i об’єкт спостереження. Обмеженi обчислювальнi ресурси на борту не дозволяють використовувати сучаснi важкi архiтектури на кшталт трансформерних, а компактнiшi моделi помiтно гiрше працюють у складних умовах аерозйомки. У роботi дослiджується, чи можна алгоритмiчно покращити такий трекер пiд умови БПЛА без перенавчання та змiни архiтектури мережi. За основу взято компактний сiамський трекер NanoTrack та поверх нього додано чотири модулi постобробки: калiбрування гiперпараметрiв, поступове оновлення шаблону цiлi, модель руху на основi фiльтра Калмана та адаптивне згладжування обмежувальної рамки фiльтром. Параметри цих модулiв пiдiбрано шляхом багатокритерiальної оптимiзацiї NSGA-II, що одночасно враховує якiсть трекiнгу на трьох наборах даних — UAV123, VisDrone-SOT та Anti-UAV-RGBT. Найбiльший виграш у показниках досягається на найскладнiшому з них; коректнiсть роботи додатково перевiрено на бортовому комп’ютерi реального БПЛА.",
+    "year": 2026,
+    "venue": "Electronic Kyiv-Mohyla Academy Institutional Repository (National University of Kyiv-Mohyla Academy)",
+    "authors": [
+      "Larysa Vasylenko"
+    ],
+    "citations": 0,
+    "source": "openalex",
+    "source_id": "W7204607830",
+    "doi": "",
+    "arxiv_id": null,
+    "paper_url": "https://ekmair.ukma.edu.ua/bitstreams/e03353f1-0134-46b0-9f16-24caa6b52baf/download",
+    "published_iso": "2026-01-01",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "openalex:W7204607830",
+    "year_month": "2026-01",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "SAMURAI: Motion-Aware Memory for Training-Free Visual Object Tracking With SAM 2",
+    "title_norm": "samurai motion aware memory for training free visual object tracking with sam 2",
+    "abstract": "The Segment Anything Model 2 (SAM 2) has demonstrated exceptional performance in object segmentation tasks but encounters challenges in visual object tracking, particularly in handling crowded scenes with fast-moving or self-occluding objects. Additionally, its fixed-window memory mechanism indiscriminately retains past frames, leading to error accumulation. This issue results in incorrect memory retention during occlusions, causing the model to condition future predictions on unreliable features and leading to identity switches or drift in crowded scenes. This paper introduces SAMURAI, an enhanced adaptation of SAM 2 that integrates temporal motion cues with a novel motion-aware memory selection strategy. SAMURAI effectively predicts object motion and refines mask selection, achieving robust and precise tracking without requiring retraining or fine-tuning. It demonstrates strong training-free performance across multiple VOT benchmark datasets, underscoring its generalization capability. SAMURAI achieves state-of-the-art performance on LaSOText, GOT-10k, and TrackingNet, while also delivering competitive results on LaSOT, VOT2020-ST, VOT2022-ST, and VOS benchmarks such as SA-V. These results highlight SAMURAI's robustness in complex tracking scenarios and its potential for real-world applications in dynamic environments with an optimized memory selection mechanism. Code and results are available at https://github.com/yangchris11/samurai.",
+    "year": 2026,
+    "venue": "IEEE Transactions on Image Processing",
+    "authors": [
+      "Cheng-Yeng Yang",
+      "Hsiang-Wei Huang",
+      "Wenhao Chai",
+      "Zhongyu Jiang",
+      "Jenq–Neng Hwang"
+    ],
+    "citations": 159,
+    "source": "openalex",
+    "source_id": "W7123905231",
+    "doi": "10.1109/tip.2026.3651835",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7123905231",
+    "published_iso": "2026-01-01",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking search region localization error"
+    ],
+    "paper_id": "openalex:W7123905231",
+    "year_month": "2026-01",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "Distractor-Aware Memory-Based Visual Object Tracking",
+    "title_norm": "distractor aware memory based visual object tracking",
+    "abstract": "Recent emergence of memory-based video segmentation methods such as SAM2 has led to models with excellent performance in segmentation tasks, achieving leading results on numerous benchmarks. However, these models are not fully adjusted for visual object tracking, where distractors (i.e., objects visually similar to the target) pose a key challenge. In this paper we propose a distractor-aware drop-in memory module and introspection-based management method for SAM2, leading to DAM4SAM. Our design effectively reduces the tracking drift toward distractors and improves redetection capability after object occlusion. To facilitate the analysis of tracking in the presence of distractors, we construct DiDi, a Distractor-Distilled dataset. DAM4SAM outperforms SAM2.1 on thirteen benchmarks and sets new state-of-the-art results on ten. Furthermore, integrating the proposed distractor-aware memory into a real-time tracker EfficientTAM leads to 11% improvement and matches tracking quality of the non-real-time SAM2.1-L on multiple tracking and segmentation benchmarks, while integration with edge-based tracker EdgeTAM delivers 4% performance boost, demonstrating a very good generalization across architectures.",
+    "year": 2026,
+    "venue": "International Journal of Computer Vision",
+    "authors": [
+      "Jovana Videnović",
+      "Matej Kristan",
+      "Alan Lukežič"
+    ],
+    "citations": 6,
+    "source": "openalex",
+    "source_id": "W7151416410",
+    "doi": "10.1007/s11263-026-02790-7",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7151416410",
+    "published_iso": "2026-04-07",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking distractor target ambiguity"
+    ],
+    "paper_id": "openalex:W7151416410",
+    "year_month": "2026-04",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "UAV detection and tracking in video using deep learning",
+    "title_norm": "uav detection and tracking in video using deep learning",
+    "abstract": "Unmanned aerial vehicles (UAVs) pose a growing threat to airspace security, critical infrastructure protection and privacy enforcement. Reliable identification, detection and tracking of small, fast-paced drones in various visual scenes remains an open problem, particularly under varying lighting conditions and sensing modalities. This paper investigates a multi-UAV detection and tracking pipeline from video in special conditions, using a combination of single-stage anchor-free detection with multi-object tracking based on Kalman prediction and hierarchical data association. The proposed pipeline is designed with real-time applicability in mind, balancing inference speed with detection and tracking quality. One of the tasks is to leverage both low-confidence and high-confidence detections during the association stage in order to maintain track continuity under low-contrast conditions and occlusion. The system is evaluated on established benchmarks for UAVs with provided thermal infrared sequences in dense multi-UAV scenarios where UAVs are relatively small in comparison to frame size. Performance assessment is done using standard multi-object tracking metrics, with comparative analysis between alternative tracking strategies. Furthermore, we explore potential improvements on the detection phase targeting small-target recall. The paper discusses the trade-offs between detection accuracy, tracking robustness and computational complexity. The paper is intended for Telecommunications and Information Systems topic.",
+    "year": 2026,
+    "venue": "",
+    "authors": [
+      "Lazar Velinov",
+      "Jovan D. Radivojevic"
+    ],
+    "citations": 0,
+    "source": "openalex",
+    "source_id": "W7223931554",
+    "doi": "10.5937/oteh26085v",
+    "arxiv_id": null,
+    "paper_url": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0095/2026/proc-00952606512V.pdf",
+    "published_iso": "2026-01-01",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "openalex:W7223931554",
+    "year_month": "2026-01",
+    "retrieved_via": "openalex",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "MambaEVT: Event Stream-Based Visual Object Tracking Using State Space Model",
+    "title_norm": "mambaevt event stream based visual object tracking using state space model",
+    "abstract": "Event camera-based visual tracking has drawn more and more attention in recent years due to the unique imaging principle and advantages of low energy consumption, high dynamic range, and dense temporal resolution. Current event-based tracking algorithms are gradually hitting their performance bottlenecks, due to the utilization of vision Transformer and the static template for target object localization. In this paper, we propose a novel Mamba-based visual tracking framework that adopts the state space model with linear complexity as a backbone network. The search regions and target template are fed into the vision Mamba network for simultaneous feature extraction and interaction. The output tokens of search regions will be fed into the tracking head for target localization. More importantly, we consider introducing a dynamic template update strategy into the tracking framework using the Memory Mamba network. By considering the diversity of samples in the target template library and making appropriate adjustments to the template memory module, a more effective dynamic template can be integrated. The effective combination of dynamic and static templates allows our Mamba-based tracking algorithm to achieve a good balance between accuracy and computational cost on multiple large-scale datasets, including EventVOT, VisEvent, and FE240hz. The source code and checkpoint have been released on https://github.com/Event-AHU/MambaEVT.",
+    "year": 2025,
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+    "authors": [
+      "Xiao Wang",
+      "Chao Wang",
+      "Shiao Wang",
+      "Xixi Wang",
+      "Zhicheng Zhao",
+      "Lin Zhu"
+    ],
+    "citations": 54,
+    "source": "openalex",
+    "source_id": "W4412444687",
+    "doi": "10.1109/tcsvt.2025.3588533",
+    "arxiv_id": null,
+    "paper_url": "https://arxiv.org/pdf/2408.10487",
+    "published_iso": "2025-07-15",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking search region localization error"
+    ],
+    "paper_id": "openalex:W4412444687",
+    "year_month": "2025-07",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "A history-aware framework with multi-scale hybrid attention for robust visual object tracking",
+    "title_norm": "a history aware framework with multi scale hybrid attention for robust visual ob",
+    "abstract": "",
+    "year": 2025,
+    "venue": "Expert Systems with Applications",
+    "authors": [
+      "Xiaomei Gong",
+      "Yanli Liu",
+      "Guanyu Xing"
+    ],
+    "citations": 1,
+    "source": "openalex",
+    "source_id": "W7116377112",
+    "doi": "10.1016/j.eswa.2025.130914",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7116377112",
+    "published_iso": "2025-12-20",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking distractor target ambiguity"
+    ],
+    "paper_id": "openalex:W7116377112",
+    "year_month": "2025-12",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "Lightweight Transformer Target Tracking Algorithm Integrating Feature Enhancement",
+    "title_norm": "lightweight transformer target tracking algorithm integrating feature enhancemen",
+    "abstract": "To address the issues in Siamese network-based single object tracking (SOT) algorithms, such as insufficient global information extraction, information loss during similarity map refinement, poor bounding box localization accuracy, and weak tracking robustness for small and weak objects in complex scenarios, this paper proposes a lightweight improved visual object tracking method based on the aerial tracking temporal context algorithm TCTrack. The proposed method introduces a Lightweight Global Context (LGC) module in the feature extraction stage to simultaneously capture local target features and global image information; embeds a Lightweight Redundant Convolution (LRC) module in the similarity map refinement stage to compensate for feature information lost during refinement without significantly increasing parameters and computational cost; and incorporates an Alpha-refine (AR) module at the end of the network to optimize target bounding box regression accuracy and enhance the retention of boundary and scale information. The model is built on the PyTorch framework with AlexNet as the backbone network, trained offline on datasets including ImageNet VID, GOT10K, and LaSOT, and tested on UAV200, OTB100, LaSOT, VOT2018-LT, and a self-built deep-space small and weak object dataset. Ablation experiments and comparative results show that the proposed algorithm outperforms the baseline and mainstream trackers in tracking precision and success rate on multiple public datasets with almost no increase in parameters and FLOPs. It exhibits stronger robustness and generalization in complex scenarios such as occlusion, deformation, and illumination variation, as well as in small and weak object tracking tasks. The method can be applied to practical engineering applications including intelligent surveillance, UAV vision, as well as commodity intelligent retrieval, real-time behavior analysis, and target tracking in unmanned retail within e-commerce scenarios.",
+    "year": 2026,
+    "venue": "IEEE International Conference on Control, Electronics and Computer Technology (ICCECT)",
+    "authors": [
+      "Wang Yuan",
+      "Zhao Yining"
+    ],
+    "citations": 0,
+    "source": "openalex",
+    "source_id": "W7165666838",
+    "doi": "10.1109/iccect68671.2026.11565332",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7165666838",
+    "published_iso": "2026-04-28",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "single object tracking box refinement regression"
+    ],
+    "paper_id": "openalex:W7165666838",
+    "year_month": "2026-04",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "MM-Tracker: Motion Mamba for UAV-platform Multiple Object Tracking",
+    "title_norm": "mm tracker motion mamba for uav platform multiple object tracking",
+    "abstract": "Multiple object tracking (MOT) from unmanned aerial vehicle (UAV) platforms requires efficient motion modeling. This is because UAV-MOT faces both local object motion and global camera motion. Motion blur also increases the difficulty of detecting large moving objects. Previous UAV motion modeling approaches either focus only on local motion or ignore motion blurring effects, thus limiting their tracking performance and speed. To address these issues, we propose the Motion Mamba Module, which explores both local and global motion features through cross-correlation and bi-directional Mamba Modules for better motion modeling. To address the detection difficulties caused by motion blur, we also design motion margin loss to effectively improve the detection accuracy of motion blurred objects. Based on the Motion Mamba module and motion margin loss, our proposed MM-Tracker surpasses the state-of-the-art in two widely open-source UAV-MOT datasets.",
+    "year": 2025,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "authors": [
+      "Mufeng Yao",
+      "Jinlong Peng",
+      "Qingdong He",
+      "Bo Peng",
+      "Hao Chen",
+      "Mingmin Chi"
+    ],
+    "citations": 29,
+    "source": "openalex",
+    "source_id": "W4409366074",
+    "doi": "10.1609/aaai.v39i9.33019",
+    "arxiv_id": null,
+    "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/33019/35174",
+    "published_iso": "2025-04-11",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "openalex:W4409366074",
+    "year_month": "2025-04",
+    "retrieved_via": "openalex",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "UncTrack: Reliable Visual Object Tracking With Uncertainty-Aware Prototype Memory Network",
+    "title_norm": "unctrack reliable visual object tracking with uncertainty aware prototype memory",
+    "abstract": "Transformer-based trackers have achieved promising success and become the dominant tracking paradigm because of their accuracy and efficiency. Despite the substantial progress, most of the existing approaches handle object tracking as a deterministic coordinate regression problem, while the target localization uncertainty has been largely overlooked, which hampers trackers' ability to maintain reliable target state prediction in challenging scenarios. To address this issue, we propose UncTrack, a novel uncertainty-aware transformer-based tracker that predicts the target localization uncertainty and incorporates this uncertainty information for accurate target state inference. Specifically, UncTrack uses a transformer encoder to perform feature interactions between the template and search images. The output features are passed into an uncertainty-aware localization decoder (ULD) to coarsely predict the corner-based localization and the corresponding localization uncertainty. Then, the localization uncertainty is sent into a prototype memory network (PMN) to excavate valuable historical information to identify whether the target state prediction is reliable. To enhance the template representation, the samples with high confidence are fed back into the prototype memory bank for memory updating, which makes the tracker more robust to challenging appearance variations. Extensive experiments demonstrate that our method outperforms the state-of-the-art methods. Our code is available at https://github.com/ManOfStory/UncTrack.",
+    "year": 2025,
+    "venue": "IEEE Transactions on Image Processing",
+    "authors": [
+      "Siyuan Yao",
+      "Yang Guo",
+      "Yanyang Yan",
+      "Wenqi Ren",
+      "Xiaochun Cao"
+    ],
+    "citations": 30,
+    "source": "openalex",
+    "source_id": "W4409494140",
+    "doi": "10.1109/tip.2025.3559796",
+    "arxiv_id": null,
+    "paper_url": "https://arxiv.org/pdf/2503.12888",
+    "published_iso": "2025-01-01",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking search region localization error"
+    ],
+    "paper_id": "openalex:W4409494140",
+    "year_month": "2025-01",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "Tracker-LLM: Enhancing Visual Object Tracking via Bi-directional Chain-of-Thought Reasoning and Spatio-Temporal Memory",
+    "title_norm": "tracker llm enhancing visual object tracking via bi directional chain of thought",
+    "abstract": "While Vision-Language (VL) tracking has shown promise in improving tracking versatility by integrating linguistic cues, existing methods often rely on static and potentially ambiguous textual descriptions. Furthermore, these frameworks fail to leverage the deep, multi-step reasoning capabilities inherent in modern Multimodal Large Language Models (MLLMs). To address these limitations, we propose Tracker-LLM, a novel tracking framework that treats the MLLM as an active logical reasoning hub rather than a passive text generator. We introduce a Bi-directional Chain-of-Thought (Bi-CoT) reasoning mechanism that empowers the model to autonomously derive and refine localization logic based on real-time tracking feedback. To bridge the gap between high-level abstract semantics and low-level granular visual features, we design an Asynchronous Spatio-Temporal Memory (ASTM) engine. This engine alleviates the problem of semantic obsolescence caused by target appearance evolution and environmental shifts in long-term tracking by maintaining and updating a lightweight memory pool. Furthermore, a Dynamic Background-Sensitive Awareness (DBSA) strategy is proposed to refine background descriptions iteratively through the mining of hard distractors. Extensive experiments on several mainstream benchmarks demonstrate that Tracker-LLM significantly enhances tracking robustness and precision, particularly in complex scenarios involving severe occlusions, illumination variations, and drastic appearance changes, while achieving an average end-to-end latency of 6.89 ms (145.1 FPS) and a peak speed of 215.1 FPS on GPU.",
+    "year": 2026,
+    "venue": "International Conference on Generative Artificial Intelligence and Information Security (GAIIS)",
+    "authors": [
+      "Zijing Luo"
+    ],
+    "citations": 1,
+    "source": "openalex",
+    "source_id": "W7161554297",
+    "doi": "10.1109/gaiis69281.2026.11519166",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7161554297",
+    "published_iso": "2026-03-27",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "visual tracking distractor target ambiguity"
+    ],
+    "paper_id": "openalex:W7161554297",
+    "year_month": "2026-03",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "Multiple Object Tracking as ID Prediction",
+    "title_norm": "multiple object tracking as id prediction",
+    "abstract": "Multi-Object Tracking (MOT) has been a long-standing challenge in video understanding. A natural and intuitive approach is to split this task into two parts: object detection and association. Most mainstream methods employ meticulously crafted heuristic techniques to maintain trajectory information and compute cost matrices for object matching. Although these methods can achieve notable tracking performance, they often require a series of elaborate handcrafted modifications while facing complicated scenarios. We believe that manually assumed priors limit the method’s adaptability and flexibility in learning optimal tracking capabilities from domain-specific data. Therefore, we introduce a new perspective that treats Multiple Object Tracking as an in-context ID Prediction task, transforming the aforementioned object association into an end-to-end trainable task. Based on this, we propose a simple yet effective method termed MOTIP. Given a set of trajectories carried with ID information, MOTIP directly decodes the ID labels for current detections to accomplish the association process. Without using tailored or sophisticated architectures, our method achieves state-of-the-art results across multiple benchmarks by solely leveraging object-level features as tracking cues. The simplicity and impressive results of MOTIP leave substantial room for future advancements, thereby making it a promising baseline for subsequent research. Our code and checkpoints are released at https://github.com/MCG-NJU/MOTIP.",
+    "year": 2025,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "authors": [
+      "Ruopeng Gao",
+      "Ji Qi",
+      "Limin Wang"
+    ],
+    "citations": 188,
+    "source": "openalex",
+    "source_id": "W4413156055",
+    "doi": "10.1109/cvpr52734.2025.02596",
+    "arxiv_id": null,
+    "paper_url": "https://arxiv.org/pdf/2403.16848",
+    "published_iso": "2025-06-10",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "single object tracking box refinement regression"
+    ],
+    "paper_id": "openalex:W4413156055",
+    "year_month": "2025-06",
+    "retrieved_via": "openalex",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "Towards a prompt-driven framework with state space models for UAV object tracking",
+    "title_norm": "towards a prompt driven framework with state space models for uav object trackin",
+    "abstract": "",
+    "year": 2026,
+    "venue": "Knowledge-Based Systems",
+    "authors": [
+      "Binbin Wang",
+      "Ziqing Yan",
+      "Lifeng Wang",
+      "Fasheng Wang",
+      "Fuming Sun",
+      "Haojie Li"
+    ],
+    "citations": 1,
+    "source": "openalex",
+    "source_id": "W7161149255",
+    "doi": "10.1016/j.knosys.2026.116203",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7161149255",
+    "published_iso": "2026-05-14",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "openalex:W7161149255",
+    "year_month": "2026-05",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "Distractors are the Real Enemy: Visual Distraction Adversarial Perturbations on SAM2-Based Video Tracking and Segmentation",
+    "title_norm": "distractors are the real enemy visual distraction adversarial perturbations on s",
+    "abstract": "Promptable video trackers such as SAM2 achieve accurate and robust performance through strong temporal consistency, making them important foundations for downstream video understanding and tracking applications. As their use continues to expand, understanding their robustness to adversarial perturbations becomes increasingly important. Existing attacks on SAM2 largely focus on local mask degradation and short-term temporal feature disruption, leaving its longer-term dynamics and competing object interferences (Distractors) insufficiently explored. We observe that SAM2 itself exposes useful distractor cues when tracking becomes uncertain. Based on these observations, we propose DistractAttack, a white-box attack that uses background distractors to disrupt target tracking persistently. Its core procedure, Counterfactual Distractor Search (CDS), propagates clean and attacked trajectories in parallel to discover plausible competing regions and identify those that become increasingly effective under perturbation. The discovered evidence is accumulated over time to weaken target support and promote recurrent alternatives or disappearance predictions. Extensive experiments under video-level and one-shot perturbations across Visual Object Tracking and Video Object Segmentation demonstrate strong attack effectiveness, raising DRE to $4.4\\times$ and NRE to $7.3\\times$ their nearest baselines under video perturbation, while transferring effectively across model scales and tracker variants in black-box settings. Project page: https://adonaydem.github.io/sam2-da-page/",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Adonay Demewez Gebremedhin",
+      "Mohamad Alansari",
+      "Wessam Shehieb",
+      "Muzammal Naseer"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2611.32011v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2611.32011v1",
+    "published_iso": "2026-11-24T05:57:07Z",
+    "from_query": [
+      "visual tracking distractor target ambiguity"
+    ],
+    "paper_id": "arxiv:2611.32011v1",
+    "year_month": "2026-11",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "Taking Apart and Putting Together: Tracking Objects Through Physical Transformations",
+    "title_norm": "taking apart and putting together tracking objects through physical transformati",
+    "abstract": "We introduce Transformation Tracking and Understanding (TTU), extending video object tracking to environments where objects undergo physical assemblies and disassemblies. TTU requires continuously tracking objects through transformations, identifying new entities, maintaining a state graph of their relationships, and assigning semantic labels to transformations. While foundation models (e.g., SAM 2/3) maintain tracklets through appearance changes, they cannot update semantic identities as objects physically evolve. Prior work addresses only disassemblies, relying on expensive searches triggered only when tracking fails. We propose Tracking Instances via Proposals and Overlaps (TIPO), a training-free framework that continuously infers transformations via a generate-evaluate-judge pipeline. TIPO generates split and merge proposals from disjoint mask components, scores them against mask-decoder priors using inner and external overlap, and queries an MLLM on the top proposal for visual verification and semantic labeling. To benchmark TTU, we curate Video Instances, States, and Transformation Annotations (VISTA), a dataset including state graphs with 124 assembly and 132 disassembly events across 50 sequences and over 26,000 frames. TIPO achieves state-of-the-art tracking and state-graph accuracy on VISTA, while operating $6\\times$ to $15\\times$ faster than prior methods. Project page: https://davidegardenal.github.io/tipo-tracking",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Davide Gardenal",
+      "Mingxuan Liu",
+      "Flavio Vella",
+      "Quentin Guimard",
+      "Elisa Ricci"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2611.27398v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2611.27398v1",
+    "published_iso": "2026-11-20T10:03:29Z",
+    "from_query": [
+      "single object tracking box refinement regression",
+      "UAV single object visual tracking",
+      "visual tracking distractor target ambiguity",
+      "visual tracking search region localization error"
+    ],
+    "paper_id": "arxiv:2611.27398v1",
+    "year_month": "2026-11",
+    "retrieved_via": "arxiv",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild",
+    "title_norm": "panouav track full spherical uav visual tracking in the wild",
+    "abstract": "Existing UAV tracking benchmarks predominantly rely on perspective cameras with limited fields of view. Omnidirectional cameras enable full-spherical observation, yet tracking from moving UAV platforms remains largely unexplored. Unlike ground-level panoramic tracking, UAV-mounted omnidirectional cameras observe targets across both azimuth and elevation, introducing geometric challenges under equirectangular projection (ERP). To investigate this setting, we capture approximately \\textbf{40 hours of real-world 8K panoramic UAV video} and construct \\textbf{PanoUAV-Track} through temporal clip extraction, target annotation, and the integration of simulated sequences. The resulting benchmark comprises 1,895 sequences, 507,961 frames, and 2,872 annotated objects, covering real-world daytime and nighttime scenes alongside simulation, and supporting both visual and language-based target specification. Through extensive evaluations, we reveal a clear \\textbf{perspective-to-spherical} generalization gap and identify tracking degradation associated with latitude-dependent distortion and ERP seam discontinuity. To address these challenges, we propose \\textbf{PanoUAV-Tracker (PUTrack)}, a geometry-aware tracking framework combining latitude-adaptive search and seam-aware periodic sampling. PUTrack improves zero-shot and in-domain tracking, particularly for seam-crossing targets. Code and benchmark resources will be available\\footnote{\\textcolor{tabpink}{https://libingyu01.github.io/PanoUAV-Track/}}.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Bingyu Li",
+      "Lichang Yang",
+      "Zhiyuan Zhao",
+      "Junyu Gao",
+      "Xuelong Li"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2611.27383v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2611.27383v1",
+    "published_iso": "2026-11-20T09:47:37Z",
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "arxiv:2611.27383v1",
+    "year_month": "2026-11",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "MoCA4D: Monocular 3D Bounding Box Lifting and Tracking with Camera and Object Motion",
+    "title_norm": "moca4d monocular 3d bounding box lifting and tracking with camera and object mot",
+    "abstract": "Monocular 3D bounding box tracking must account for both object motion and changes in camera viewpoint. Framewise box lifting with temporal filtering leaves these motion components implicit, while static-scene fusion assumes stationary objects. We introduce MoCA4D, a framework for 3D box lifting and tracking from monocular video, associated 2D box prompts, and camera intrinsics. An observation branch estimates per-frame geometry, while a dynamic branch predicts a camera transformation shared across objects and a separate rigid transformation for each object. We propose Star Optimization to refine current depth and orientation using the observation and historical boxes propagated through these transformations. The refined box then guides subsequent propagation. Across all evaluated objects in Argoverse 2 and ADT, Star Optimization reduces center motion error by 38.1% and 38.7%, respectively, relative to Kalman filtering of the same observations. On MOVi-F, the dynamic branch achieves the lowest corner and rotation errors and the highest IoU among the evaluated methods over eight-transition motion windows. Real-data camera-only controls further link predicted object motion to improved localization on dynamic-object tracks.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Changwoo Jeon",
+      "Jongyoo Kim"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2611.34370v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2611.34370v1",
+    "published_iso": "2026-11-25T13:34:03Z",
+    "from_query": [
+      "single object tracking box refinement regression"
+    ],
+    "paper_id": "arxiv:2611.34370v1",
+    "year_month": "2026-11",
+    "retrieved_via": "arxiv",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "RRTrack: Robust and Recoverable Object 6D Pose Tracking for Dynamic Scenes",
+    "title_norm": "rrtrack robust and recoverable object 6d pose tracking for dynamic scenes",
+    "abstract": "Robust object 6D pose tracking is critical for robotic systems operating in dynamic and occluded scenes. Per-frame estimators are accurate but computationally expensive, while current trackers struggle with fast motion and complete occlusion due to their reliance on continuous visibility. To address these challenges, we present RRTrack, an efficient, recoverable object 6D pose tracker that enables robust tracking through fast motion and target disappearance--reappearance. RRTrack introduces a 2D--6D closed-loop tracking strategy that integrates memory-based video object segmentation (VOS) with 6D pose refinement. The 2D branch maintains target localization, and the 6D branch verifies geometric consistency before memory updates. In addition, a DINOv2-based dual-bank template matching module is developed to recover lost targets by jointly exploiting offline synthetic templates and online observation anchors while maintaining real-time efficiency. We also introduce a synthetic RGB-D benchmark comprising three robotic scenarios with fast motion and full occlusion. Experimental results on the synthetic benchmark demonstrate that RRTrack improves equal-subset mean ADD-S AR by 66.3\\% and ADD-S AUC by 65.7\\% over FoundationPose while achieving 55.2 FPS. Real-world experiments further validate the robustness of RRTrack under noisy sensing conditions. Project page: https://github.com/7kevin24/RRTrack",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Junyue Li",
+      "Ye Zheng",
+      "Yifan Chen",
+      "Zhe Sun",
+      "Xuelong Li"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2607.23669v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2607.23669v1",
+    "published_iso": "2026-07-26T14:05:46Z",
+    "from_query": [
+      "single object tracking box refinement regression"
+    ],
+    "paper_id": "arxiv:2607.23669v1",
+    "year_month": "2026-07",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "JitTrack: Onboard Multi-Object Tracking Against Viewpoint Jitter for Agile UAVs",
+    "title_norm": "jittrack onboard multi object tracking against viewpoint jitter for agile uavs",
+    "abstract": "Multi-object tracking (MOT) onboard agile unmanned aerial vehicles (UAVs) remains challenging due to severe viewpoint jitter induced by camera ego-motion. Rapid attitude changes during flight often lead to significant target displacement across frames, causing inaccurate target association and degraded tracking performance. Existing UAV MOT methods are primarily evaluated on offline benchmarks and seldom address the practical requirements of real-world onboard deployment, including robustness to camera motion and active target following. To address these challenges, we propose JitTrack, an active onboard multi-object tracking framework that accommodates drone dynamics and camera ego-motion. Built upon a query-based transformer tracker, JitTrack introduces semantic refinement to improve the detection of emerging targets, motion-aware query rectification to compensate for target misalignment caused by viewpoint jitter, and a motion-inspired denoising training strategy that simulates camera motion patterns for robust supervision. Furthermore, we develop a perception-planning-control closed-loop tracking pipeline for real-world deployment, enabling collision-free and physically feasible target following on agile UAVs. Extensive experiments on public UAV MOT benchmarks demonstrate consistent improvements over the baseline method, while real-world flight experiments validate the effectiveness and practicality of JitTrack for robust onboard visual tracking under viewpoint jitter.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Yachun Shan",
+      "Feitian Zhang"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2608.10485v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2608.10485v1",
+    "published_iso": "2026-08-11T05:00:31Z",
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "arxiv:2608.10485v1",
+    "year_month": "2026-08",
+    "retrieved_via": "arxiv",
+    "relevance": "adjacent"
+  },
+  {
+    "title": "Semantic-Aware Temporal Adaptation for UAV Anti-UAV Tracking",
+    "title_norm": "semantic aware temporal adaptation for uav anti uav tracking",
+    "abstract": "UAV Anti-UAV tracking is an emerging low-altitude security task for localizing an adversarial UAV using the onboard camera of a moving observer UAV. It differs from conventional UAV tracking and ground-based Anti-UAV tracking because both the camera platform and the target move simultaneously. This dual-dynamic setting induces rapid viewpoint changes, motion blur, scale variation, and visually similar distractors, making reliable appearance matching difficult. Under such rapidly changing conditions, fixed visual representations are often insufficient because target appearance becomes unreliable and feature distributions may deviate from the training domain. The target language description remains stable across frames and can therefore serve as a semantic anchor for temporal state propagation, while online feature-distribution alignment can reduce video-specific test-time shifts. In this paper, we propose \\emph{SATATrack}, a Semantic-Aware Temporal Adaptation framework for UAV Anti-UAV tracking. SATATrack introduces Semantic-Aware Context Propagation (SACP), which uses the target description to guide temporal context propagation across backbone stages and preserve target identity under rapid appearance changes. An auxiliary contrastive regularizer is used during training to discourage responses to semantically similar background regions. During inference, Temporal-Aware Distribution Alignment (TADA) aligns feature distributions online without updating model parameters, combining recent-frame estimates with training-time statistics for stability. SATATrack achieves state-of-the-art performance on the UAV-Anti-UAV benchmark while remaining competitive in Anti-UAV and UAV object tracking tasks. The code will be available at https://github.com/XiaozhenQiao/SATATrack.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Xiaozhen Qiao",
+      "Da Zhang",
+      "Yubin Guo",
+      "Junyu Gao",
+      "Zhiyuan Zhao",
+      "Xuelong Li"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2607.26511v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2607.26511v1",
+    "published_iso": "2026-07-29T06:22:03Z",
+    "from_query": [
+      "UAV single object visual tracking"
+    ],
+    "paper_id": "arxiv:2607.26511v1",
+    "year_month": "2026-07",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "Drift-Resilient Temporal Priors for Visual Tracking",
+    "title_norm": "drift resilient temporal priors for visual tracking",
+    "abstract": "Temporal information is crucial for visual tracking, but existing multi-frame trackers are vulnerable to model drift caused by naively aggregating noisy historical predictions. In this paper, we introduce DTPTrack, a lightweight and generalizable module designed to be seamlessly integrated into existing trackers to suppress drift. Our framework consists of two core components: (1) a Temporal Reliability Calibrator (TRC) mechanism that learns to assign a per-frame reliability score to historical states, filtering out noise while anchoring on the ground-truth template; and (2) a Temporal Guidance Synthesizer (TGS) module that synthesizes this calibrated history into a compact set of dynamic temporal priors to provide predictive guidance. To demonstrate its versatility, we integrate DTPTrack into three diverse tracking architectures--OSTrack, ODTrack, and LoRAT-and show consistent, significant performance gains across all baselines. Our best-performing model, built upon an extended LoRATv2 backbone, sets a new state-of-the-art on several benchmarks, achieving a 77.5% Success rate on LaSOT and an 80.3% AO on GOT-10k.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Yuqing Huang",
+      "Liting Lin",
+      "Weijun Zhuang",
+      "Zhenyu He",
+      "Xin Li"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2604.02654v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2604.02654v1",
+    "published_iso": "2026-04-03T02:35:32Z",
+    "retrieved_via": "host_web",
+    "host_why": "User-required DTPTrack direct neighbor, absent from table. Its historical reliability calibration and synthesized temporal priors directly constrain novelty claims about suppressing accumulated prediction errors; must distinguish explicit correction from reliability-weighted memory. Recent 2026 title identified by search; runner must verify record and mechanism.",
+    "relevance": "core",
+    "paper_id": "arxiv:2604.02654v1"
+  },
+  {
+    "title": "Learning Adaptive Two-Stream One-Stage Vision Transformers for Real-Time UAV Tracking",
+    "title_norm": "learning adaptive two stream one stage vision transformers for real time uav tra",
+    "abstract": "By unifying feature extraction and search-template interaction to enable early target perception, one-stage trackers have become increasingly popular compared to two-stream trackers. However, most of these trackers adopt a complete vision transformer (ViT) architecture and overlook the inherent layer redundancy in ViTs, resulting in intensive feature computations that burden resource-constrained unmanned aerial vehicles (UAVs). To address this issue, we propose a real-time UAV tracker, namely SGLATrack, which adaptively optimizes redundant ViT layers according to tracking scenes via a similarity-guided layer adaptation (SGLA) approach. Despite achieving certain efficiency gains, SGLATrack is still constrained by repeated template feature extraction inherent to one-stage architectures. Reverting to a conventional two-stream architecture can avoid this issue and cache template features, but inevitably sacrifices the early target perception capability of one-stage trackers. To address this trade-off, we further propose SGLATrackV2 by introducing an adaptive two-stream one-stage framework that reorganizes the tracking pipeline into two complementary branches. Specifically, the first branch is only activated in the initial frame to cache template features, avoiding repeated feature extraction and retaining the efficiency advantage of two-stream architectures. The second branch jointly performs search feature extraction and search-template interaction in subsequent frames, preserving the early target perception capability of one-stage architectures. Moreover, the proposed SGLA approach is seamlessly integrated into the second branch to adaptively optimize redundant feature interactions. Consequently, the proposed framework unifies template caching, early target perception, and adaptive relation modeling within a single architecture. Beyond the frameworklevel improvements, a lightweight temporal learning mechanism is introduced to enhance tracking robustness in complex UAV scenarios. This mechanism is tailored for UAV tracking and can mine the changing patterns of targets in video streams with negligible computational overhead by selectively propagating finegrained object appearance tokens. Extensive experimental results on eight aerial datasets demonstrate that SGLATrackV2 achieves excellent performance in both tracking speed and precision.",
+    "year": 2026,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": [
+      "Chaocan Xue",
+      "Bineng Zhong",
+      "Yuanliang Xue",
+      "Qihua Liang",
+      "Haiying Xia",
+      "Shuxiang Song"
+    ],
+    "citations": 0,
+    "source": "openalex",
+    "source_id": "W7239419946",
+    "doi": "10.1109/tpami.2026.3757128",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W7239419946",
+    "published_iso": "2026-11-24",
+    "oa_field": "Computer Science",
+    "semantic_recall": false,
+    "retrieved_via": "host_web",
+    "host_why": "User-required SGLATrackV2 direct neighbor and literal extension of chosen backbone. Search identifies this November 2026 title; selective appearance-token propagation and reorganized adaptive architecture could already cover an inexpensive temporal module. Bibliographic and mechanism verification required, since the title was surfaced by a secondary index.",
+    "relevance": "core",
+    "paper_id": "openalex:W7239419946"
+  },
+  {
+    "title": "When Trackers Fail: VLM-Guided Verification and Recovery for Robust Video Object Segmentation",
+    "title_norm": "when trackers fail vlm guided verification and recovery for robust video object ",
+    "abstract": "Recent trackers built on foundation models such as the Segment Anything Model (SAM) achieve strong performance by propagating object masks through memory. However, this strength is also a key source of failure: under occlusion, reappearance, or distractors, an incorrect prediction can enter the tracking loop and be propagated over time, resulting in persistent identity drift. Existing approaches seek to prevent such failures through improved memory and temporal modeling, but once a failure occurs, the tracker has no explicit mechanism to recognize or correct it. We address this gap with Dual-Agent, a failure-aware tracking framework that complements propagation with explicit verification and recovery. We address this gap with Dual-Agent, a failure-aware tracking framework that complements propagation with explicit verification and recovery. A vision-language verification agent first reasons over spatio-temporal context to determine whether the tracker is still following the target. When a failure is detected, a correction agent uses temporal context to recover the target before tracking continues. The correction agent is trained on real SAM3 failures, augmented with targeted identity-switch and distractor perturbations that expose it to challenging ambiguities during recovery. On LVOS-v2 and SecVOS, Dual-Agent improves SAM3 by 1.2 and 2.7 $J\\&F$, respectively. Importantly, the proposed framework transfers without retraining to SAM2.1, SeC, and Cutie, as well as to long-term video object tracking benchmarks including LaSOT-ext, TNL2K, and VOT-LT2022. Our results show that explicitly reasoning about when tracking fails and how to recover provides a complementary path to robust tracking beyond improving propagation alone. Project page: valaybundele.github.io/Dual-Agent.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Valay Bundele",
+      "Susmit Agrawal",
+      "Mehran Hosseinzadeh",
+      "The Nam Nguyen",
+      "Hendrik P. A. Lensch"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2610.15929v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2610.15929v1",
+    "published_iso": "2026-10-11T21:24:17Z",
+    "retrieved_via": "host_web",
+    "host_why": "Recent adjacent segmentation work explicitly separates failure verification from correction and recovery before propagation resumes. It could defeat a broad novelty claim based only on detecting drift and repairing state, even though its VLM resources and output modality differ. Search nomination only; runner must verify.",
+    "relevance": "adjacent",
+    "paper_id": "arxiv:2610.15929v1"
+  },
+  {
+    "title": "P-SRM: Selective Recovery of Rejected Predictions in Visual Tracking",
+    "title_norm": "p srm selective recovery of rejected predictions in visual tracking",
+    "abstract": "Many visual tracking methods use rejection mechanisms to suppress unreliable predictions. However, these mechanisms can also reject correctly localized candidates, leaving useful information unused. We investigate how to identify and recover these candidates while preserving native accepted outputs and candidate coordinates. To this end, we propose P-SRM (Post-rejection Selective Recovery Method), which combines spatial responses, past accepted states, and native decision margins to reassess candidates and selectively restore reliable predictions. We evaluate P-SRM on six trackers and four datasets spanning category-specific, point, and generic object tracking. Across all nine configurations, P-SRM improves rejected-candidate ranking and overall tracking performance. These results show that post-rejection verification can identify and recover useful predictions discarded by native rejection, demonstrating the value of reusing rejected information. Project repository: https://github.com/PalestyHR/P-SRM.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Youbin He",
+      "Siwei Wang"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2609.39832v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2609.39832v1",
+    "published_iso": "2026-09-30T14:29:53Z",
+    "retrieved_via": "host_web",
+    "host_why": "Recent search hit explicitly targets verification and selective recovery of previously rejected predictions across trackers. This is load-bearing if the proposed mechanism reuses discarded alternatives or claims recovery beyond confidence gating. Search nomination only; runner must verify the title and actual task scope.",
+    "relevance": "core",
+    "paper_id": "arxiv:2609.39832v1"
+  },
+  {
+    "title": "STMTrack: Template-free Visual Tracking with Space-time Memory Networks",
+    "title_norm": "stmtrack template free visual tracking with space time memory networks",
+    "abstract": "Boosting performance of the offline trained siamese trackers is getting harder nowadays since the fixed information of the template cropped from the first frame has been almost thoroughly mined, but they are poorly capable of resisting target appearance changes. Existing trackers with template updating mechanisms rely on time-consuming numerical optimization and complex hand-designed strategies to achieve competitive performance, hindering them from real-time tracking and practical applications. In this paper, we propose a novel tracking framework built on top of a space-time memory network that is competent to make full use of historical information related to the target for better adapting to appearance variations during tracking. Specifically, a novel memory mechanism is introduced, which stores the historical information of the target to guide the tracker to focus on the most informative regions in the current frame. Furthermore, the pixel-level similarity computation of the memory network enables our tracker to generate much more accurate bounding boxes of the target. Extensive experiments and comparisons with many competitive trackers on challenging large-scale benchmarks, OTB-2015, TrackingNet, GOT-10k, LaSOT, UAV123, and VOT2018, show that, without bells and whistles, our tracker outperforms all previous state-of-the-art real-time methods while running at 37 FPS. The code is available at https://github.com/fzh0917/STMTrack.",
+    "year": 2021,
+    "venue": "arXiv",
+    "authors": [
+      "Zhihong Fu",
+      "Qingjie Liu",
+      "Zehua Fu",
+      "Yunhong Wang"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2104.00324v2",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2104.00324v2",
+    "published_iso": "2021-04-01T08:10:56Z",
+    "retrieved_via": "host_web",
+    "host_why": "Older exception required explicitly by user as a direct baseline: historical target information and pixel-level space-time memory already provide current-frame guidance. Needed to reject novelty based merely on storing history and attending to it.",
+    "relevance": "core",
+    "paper_id": "arxiv:2104.00324v2"
+  },
+  {
+    "title": "HIPTrack: Visual Tracking with Historical Prompts",
+    "title_norm": "hiptrack visual tracking with historical prompts",
+    "abstract": "Trackers that follow Siamese paradigm utilize similarity matching between template and search region features for tracking. Many methods have been explored to enhance tracking performance by incorporating tracking history to better handle scenarios involving target appearance variations such as deformation and occlusion. However, the utilization of historical information in existing methods is insufficient and incomprehensive, which typically requires repetitive training and introduces a large amount of computation. In this paper, we show that by providing a tracker that follows Siamese paradigm with precise and updated historical information, a significant performance improvement can be achieved with completely unchanged parameters. Based on this, we propose a historical prompt network that uses refined historical foreground masks and historical visual features of the target to provide comprehensive and precise prompts for the tracker. We build a novel tracker called HIPTrack based on the historical prompt network, which achieves considerable performance improvements without the need to retrain the entire model. We conduct experiments on seven datasets and experimental results demonstrate that our method surpasses the current state-of-the-art trackers on LaSOT, LaSOText, GOT-10k and NfS. Furthermore, the historical prompt network can seamlessly integrate as a plug-and-play module into existing trackers, providing performance enhancements. The source code is available at https://github.com/WenRuiCai/HIPTrack.",
+    "year": 2023,
+    "venue": "arXiv",
+    "authors": [
+      "Wenrui Cai",
+      "Qingjie Liu",
+      "Yunhong Wang"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2311.02072v2",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2311.02072v2",
+    "published_iso": "2023-11-03T17:54:59Z",
+    "retrieved_via": "host_web",
+    "host_why": "Older exception required explicitly by user as a direct baseline. Historical foreground masks and visual features supply plug-in prompts to an existing tracker; essential comparator for claims of historical correction without retraining the whole backbone.",
+    "relevance": "core",
+    "paper_id": "arxiv:2311.02072v2"
+  },
+  {
+    "title": "Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking",
+    "title_norm": "similarity guided layer adaptive vision transformer for uav tracking",
+    "abstract": "Vision transformers (ViTs) have emerged as a popular backbone for visual tracking. However, complete ViT architectures are too cumbersome to deploy for unmanned aerial vehicle (UAV) tracking which extremely emphasizes efficiency. In this study, we discover that many layers within lightweight ViT-based trackers tend to learn relatively redundant and repetitive target representations. Based on this observation, we propose a similarity-guided layer adaptation approach to optimize the structure of ViTs. Our approach dynamically disables a large number of representation-similar layers and selectively retains only a single optimal layer among them, aiming to achieve a better accuracy-speed trade-off. By incorporating this approach into existing ViTs, we tailor previously complete ViT architectures into an efficient similarity-guided layer-adaptive framework, namely SGLATrack, for real-time UAV tracking. Extensive experiments on six tracking benchmarks verify the effectiveness of the proposed approach, and show that our SGLATrack achieves a state-of-the-art real-time speed while maintaining competitive tracking precision. Codes and models are available at https://github.com/GXNU-ZhongLab/SGLATrack.",
+    "year": 2025,
+    "venue": "arXiv",
+    "authors": [
+      "Chaocan Xue",
+      "Bineng Zhong",
+      "Qihua Liang",
+      "Yaozong Zheng",
+      "Ning Li",
+      "Yuanliang Xue",
+      "Shuxiang Song"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2503.06625v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2503.06625v1",
+    "published_iso": "2025-03-09T14:02:30Z",
+    "retrieved_via": "host_web",
+    "host_why": "Older exception because it is the literal native SGLATrack V1 backbone selected by the user and is absent from the supplied table. Its layer-similarity selection and efficiency rationale define which changes are inherited baseline behavior rather than new contributions.",
+    "relevance": "core",
+    "paper_id": "arxiv:2503.06625v1"
+  }
+]

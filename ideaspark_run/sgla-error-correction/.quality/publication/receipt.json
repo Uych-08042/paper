@@ -1,0 +1,15 @@
+{
+  "contract_version": 2,
+  "request_id": "deterministic",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\phase4_expansion.json": "eef40f1acdf4f914a7a0dc74467c0e47f5cd076304f20ce1292e3b08e520c9f4"
+  },
+  "outputs_sha256": {
+    "phase4\\idea.detail.en.md": "ca70f93bc51e8e6b3994c3a5c4df80d0cc190b1efea77668696266b3c270fc54",
+    "phase4\\idea.std.en.md": "9abaec78d7aa861b325254f4b623cd70c9c5299e89e44a724d326d27cfb866eb",
+    "phase4\\idea.std.en.pdf": "dd8d08a6c90cfcc3b678d9345414e4bb1c966d187318f9dc36188fe06b640fc1",
+    "phase4\\idea.std.zh.md": "871e153085aa10dc5978bdaefab99893be34b5b3627a55eff0e57f965cc3356d",
+    "phase4\\idea.std.zh.pdf": "e644575f854277463c984a1941e363b6cd0521c63d9c57021d5e6f4dd95db8b1",
+    "phase4/work/render_status.json": "172da08e20ed2ec19020c6c7f72763842c8fe3a9d4d015f37699c9eff9f05a09"
+  }
+}

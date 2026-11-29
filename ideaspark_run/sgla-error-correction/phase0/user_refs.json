@@ -1,0 +1,27 @@
+[
+  {
+    "type": "arxiv_id",
+    "value": "2503.06625",
+    "raw_match": "2503.06625"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2104.00324",
+    "raw_match": "2104.00324"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2311.02072",
+    "raw_match": "2311.02072"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2604.02654",
+    "raw_match": "2604.02654"
+  },
+  {
+    "type": "title",
+    "value": "https://github.com/GXNU-ZhongLab/SGLATrack/tree/main/SGLATrackV2",
+    "raw_match": "unrecognized id format; stored as title"
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "removal_tests": [
+    {
+      "component": "Global normalization of surviving weighted rectangle components",
+      "field": "core_mechanism",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "Executed empty-component probe: raw surviving mass .936. Removing final normalization leaves a subprobability CDF with no inverse for upper quantiles above .936; the declared normalized-density and full-canvas construction no longer hold."
+    },
+    {
+      "component": "Generalized-inverse corner-endpoint bounding-box decoding",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "Written removal derivation plus executed jump trace: step 5 must return an image-space box through W; removing this operation leaves canvas coordinates, and assuming filled-image rectangle preservation contradicts the legal jump at cumulative mass .55. It is necessary to the coordinate-decoding claim, without asserting tracking accuracy."
+    },
+    {
+      "component": "FOVEA-style prediction-KDE/reflected-attraction comparison arm",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "Written removal map: this step-8 evaluation arm is expressly named by strengthened falsification. Removing it drops the direct prediction-guided comparator and prevents the stated test of method advance beyond FOVEA-style foveation. It is a load-bearing control, not an added online algorithm."
+    },
+    {
+      "component": "Same-density reflected-attraction comparison arm",
+      "field": "core_mechanism_steps",
+      "executed": true,
+      "claims_unchanged": false,
+      "evidence": "Written removal map: removing this named falsification arm prevents attribution of any residual to marginal quantiles versus the inherited/dense-response mixture; keeping candidate p fixed is its differentiating control. Numerical map nonidentity alone cannot replace its downstream AUC/native-recovery comparison."
+    }
+  ],
+  "verdict": "pass",
+  "reason": "Required checks are satisfied at idea depth with explicit empirical and prior-art conditions. The changed normalization/decoder are computable, all R/W targets are resolved, and falsification is strictly strengthened. Geometry establishes neither frozen-model efficacy nor novelty; those remain the specified falsification obligations. No stale field-level inconsistency requires repair.",
+  "checks": {
+    "dataflow": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Written derivation from current core_mechanism and steps 1-6: observed dense logits/decoded boxes and used support R_t -> deterministic C_star/E_t and weighted clipped rectangles -> drop empties/global normalization -> marginal CDFs/generalized inverses -> one next-frame RGB tensor -> unchanged native network -> corner-endpoint image-space bounding box -> next mixture. No annotations or future frames enter the online sampler. Step 8 annotations are an offline upper bound only. Normalization and jump-aware decoding now appear in mechanism, reasoning and steps. Native source/config/checkpoint pinning, learned-warp robustness and wall-time profiling remain prerequisites, not executed facts."
+    },
+    "dry_run": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Independently executed CPU Python using D:/Users/23920/Documents/Codex/research-tools/.venv/Scripts/python.exe with PYTHONUTF8=1/PYTHONIOENCODING=utf-8. My illustrative legal assignment: normalized frame R=E=[0,1]^2; C_star=C_low=[0,1/3]^2, C_high=[2/3,1]^2, alpha=.8,beta=.2,tau=1,kappa=5,N=12 midpoint sites per axis; logits=log(.6,.4), native argmax low. Expanding low crop by kappa and clipping yields E. Weighted components are .2,.16,.384,.256, total one. Marginal densities on thirds are 1.912,.16,.928 and cumulative breaks 0,.6373333333333334,.6906666666666668,1.0000000000000002. Quantiles are monotone; independently recomputed CDF round-trip max error 0.0. 144 sites yield 64 low-square and 16 high-square sites. Synthetic 65x65 coordinate-ramp bilinear rasterization max error 1.1102230246251565e-16; uniform inverse reference error 0.0. This executes sampler geometry and elementary rasterization, not V1, antialiasing efficacy, AUC, GPU latency or tracking."
+    },
+    "degenerate_probes": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Executed global-empty probe with beta=.2,alpha=.8,q=(.6,.3,.1), last nonwinning rectangle empty: surviving raw weights (.2,.16,.384,.192) total .936; normalized weights [0.21367521367521367, 0.17094017094017094, 0.41025641025641024, 0.20512820512820512] sum one, leaving original q unchanged before final normalization. Executed alpha=1,beta=.1,q=(.5,.5) disjoint thirds: inverse at (.55-1e-6,.55,.55+1e-6) is (.3333327272727273,.3333333333333333,.6666674074074074), hence a jump but well-defined corner bounding box. Legal finite-resolution probe uses beta=.001,alpha=1 and 144 equal-logit cells, deterministic native tie winner low, 143 others sharing high support: low marginal mass 0.0079375 is below first midpoint 1/24 and produces zero low sites. This is tag=parameter, not blocking: the main assignment samples both supports and the candidate disclaims retention/detail guarantees. Written joint-density probe: separable sampling induces p_x p_y, so positive marginal masses create cross-mode allocations; the explicit diagonal-mode limitation survives. At kappa=1 envelope equals C_star, giving no inherited support outside native; at alpha=0 response permutation has no effect. These are legal parameter regimes, not universal impossibility."
+    },
+    "claim_step_map": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Written claim-to-step derivation: changed future pixel evidence comes from steps 3-5; bounded inherited/native/response allocation comes from step 4 with R/E and weights; computable image-space reporting comes from steps 2 and 5; fixed template/head and one network forward per frame come from steps 1,5,6, not an equal-wall-time claim; closed-loop empirical preservation-versus-resolution and contribution beyond prior foveation are tested only by step 8. Step 7 requires measured resource admissibility under the unchanged single-L20 ceiling. No current-result or universal recovery claim follows from the executed geometry."
+    },
+    "falsification": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "Executed string comparison: final falsification starts with the complete original field verbatim, including all original arms, conditions, metrics and sealed-confirmation restrictions. Original ending: 'the retrospective support/readout strata do not establish first causal onset.' Immediately following new text starts 'Add a source-faithful FOVEA-style previous-prediction temporal KDE plus reflected Gaussian-attraction baseline' and includes 'a map-only arm feeding the candidate's own p_t into that reflected-attraction map while retaining its entire mixture'. Thus R2 is strengthen-only. Minimal experiment remains actual paired native continuations holding fork-frame report identical. Outcome is improving paired continuation AUC without compensating native-recovery losses. ONE named variable remains 'the spatial density p_t'. Negative control permutes logits-to-box associations while holding envelope, weights, inherited mass, shape and forward count fixed and predicts decreasing downstream AUC benefit. Independently permuting q in the illustrative assignment changes max coordinate by .38729398408000815; no outcome was simulated or inferred. Added arms retain existing outcome measures and specify source pinning, matched tuning opportunities and preprocessing latency. h,sigma,H are declared variables, not missing experimental constants; no unsupported numeric outcome bar was added."
+    },
+    "novelty": {
+      "status": "conditional",
+      "executed": true,
+      "evidence": "Written mechanism comparison against supplied collision evidence and mandatory hashed FOVEA note, even though term lists are unchanged: DECNN occupies density-driven nonuniform allocation; FOVEA sections 3.2-3.3 occupy previous-prediction guidance, small fixed canvas, separability, backward boxes, reflected anti-cropping, saliency floor and mixed priors. The revised residual is the bounded inherited-support/dense-CENTER rectangle mixture plus marginal quantiles under frozen V1, not those occupied operations or the UAV task label. The source-faithful FOVEA arm and candidate-density attraction arm directly test this residual. My independent same-density CPU quadrature (20,000 bins, illustrative sigma=.15, reflected z,-z,2-z) gives max quantile/attraction coordinate difference .35427570807142816 on the main legal assignment: numerical nonidentity only, neither novelty proof nor efficacy. Supplied AttWarp, policy-based foveated acquisition and content-aware foveated camera abstracts are further overlap risks; abstracts do not establish exact full-method equivalence or absence. No exact subsumption of the entire specified sampler is established by supplied evidence. Prior-art entries correctly distinguish DECNN pool provenance from separately supplied FOVEA outside the 48-month window. Coverage is bounded by disabled rate-limited SS, no OpenReview credentials, 14/20 retrieved full texts and unavailable methods remaining unknown; no exhaustive novelty finding or invented paper. Both existing query lists remain mechanism-appropriate."
+    },
+    "target_resolution": {
+      "status": "pass",
+      "executed": true,
+      "evidence": "R1 applied: DECNN/FOVEA entries added with correct provenance; almost_prior_paper_id is arxiv:2108.12102v1; residual/gap/reasoning/steps/composition now attribute occupied operations and frame superiority as untested. R2 applied exactly as strengthen-only: complete old falsification retained and both requested comparison arms appended, while compute_budget is byte-identical. W1 outcome skipped_already_satisfied is justified by current core_mechanism clause 'a zero-density marginal interval can make that inverse jump' and corner-first bounding-box decoding, synchronized in reasoning and steps. W2 outcome skipped_already_satisfied is justified by 'drop empty rectangle components and renormalize all surviving weighted components together to total mass one, keeping q's original cell softmax values before this final normalization', synchronized in reasoning and step 4. No executed coherence blockers existed; diagonal regime and parameter notes were not promoted to revision demands. Physical resolution is also explicit: in my illustrative target [.72,.82]^2, native low crop has zero support intersection; candidate envelope has full geometric coverage but only one sample site, equal to matched-envelope uniform sampling here. This illustrates computability and the coverage/detail distinction without asserting a gain. Source pinning/model distortion/latency remain unexecuted proposal obligations."
+    }
+  },
+  "confirmed_terms": {
+    "signature_terms": [
+      "support preserving search rasterization",
+      "response weighted quantile canvas",
+      "fixed token observation redistribution",
+      "crop feedback trajectory recoverability"
+    ],
+    "alias_terms": [
+      "Condensation particle-filter visual tracking importance sampling",
+      "foveated/foveation tracking non-uniform image sampling",
+      "adaptive image warping and retargeting",
+      "saliency-based sampling spatial importance allocation"
+    ]
+  },
+  "consistency_patch": []
+}

@@ -1,0 +1,115 @@
+{
+  "findings": [],
+  "suggested_repairs": [
+    {
+      "kind": "wording",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "Here rectangle decoding means mapping the two canvas-space corner endpoints on each axis through the generalized inverse CDF and reporting their axis-aligned image-space bounding box; when a marginal has a zero-density interval, that generalized inverse may jump, so the filled point-set image of a canvas rectangle need not be a filled image rectangle.",
+      "delta_summary": "Clarifies both defensible readings of rectangle preservation without changing corner-first CENTER decoding or imposing a new algorithm.",
+      "id": "W1"
+    },
+    {
+      "kind": "definition",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "After dropping empty rectangles, renormalize all remaining weighted rectangle components together to total mass one; q retains its original cell softmax values before this final mixture normalization.",
+      "delta_summary": "Selects the global-density interpretation used by this trace; within-group normalization is also coherent but changes beta when components are dropped, so the author should select the intended reading.",
+      "id": "W2"
+    }
+  ],
+  "regime": [
+    {
+      "finding": "Separable marginal allocation loses joint multimodal dependence, already expressly acknowledged.",
+      "severity": "note",
+      "tag": "regime",
+      "source": "T2",
+      "derivation": "Actual induced density is px(x)py(y), not p(x,y). For disjoint diagonal rectangles with marginal masses a,b, cross mass is 2ab. Here high-mode mass in p is .3745 while its product-marginal mass is .15563025; cross-mode mass .4540695. These magnitudes depend on the illustrative assignment; this does not make the stated empirical tradeoff impossible.",
+      "executed_evidence": {
+        "main_counts": {
+          "low": 49,
+          "high": 25,
+          "other": 70
+        },
+        "p_high_mass": 0.3745,
+        "product_high_mass": 0.15563024999999997,
+        "cross_mass": 0.45406950000000007
+      },
+      "verbatim_step_quote": "their product density can waste samples between diagonally separated modes, which is an explicit limitation rather than a claimed optimal transport solution.",
+      "reading_dependence": "reading_robust",
+      "why_not_repaired": "Existing limitation, no redesign authorized.",
+      "structural_requirement": null
+    }
+  ],
+  "parameter_notes": [
+    {
+      "finding": "Quantile inverses can jump on legal alpha=1 disjoint-candidate supports; exact filled-rectangle preservation depends on map direction.",
+      "severity": "note",
+      "tag": "parameter",
+      "source": "T3",
+      "derivation": "At alpha=1, beta=.1 and equal q, marginal mass .55 on [0,4] and .45 on [8,12] yields F^-1(.55)=4 but F^-1(.550001)=8.0000088889. W maps a canvas interval crossing .55 to two disjoint intervals, whose bounding box is still well defined. Image-to-canvas CDF images/preimages can retain rectangularity, so the wording has two defensible meanings. At main alpha=.9 with inherited full rectangle, marginals are positive throughout and W is continuous. Thus this is not impossibility for every admissible variable assignment.",
+      "executed_evidence": {
+        "u": [
+          0.549999,
+          0.55,
+          0.5500010000000001
+        ],
+        "x": [
+          3.999992727272727,
+          4.0,
+          8.000008888888889
+        ]
+      },
+      "verbatim_step_quote": "Separable monotone maps intentionally make image rectangles remain rectangles under inverse mapping, allowing the native head's predicted corner coordinates to be mapped back through W before native image-space clipping and reporting; their product density can waste samples between diagonally separated modes, which is an explicit limitation rather than a claimed optimal transport solution.",
+      "reading_dependence": "reading_dependent: filled image of a canvas rectangle under W; no contradiction under bounding-box or image-to-canvas reading",
+      "why_not_repaired": "Report wording suggestion only; corner decoder remains computable.",
+      "structural_requirement": null
+    },
+    {
+      "finding": "Empty-component renormalization has two defensible readings.",
+      "severity": "note",
+      "tag": "parameter",
+      "source": "T1",
+      "derivation": "Global normalization after dropping an empty q component changes beta .1 to .1278514961; normalizing surviving q within its group leaves beta .1. Both rules compute; main trace has no empty component so both yield identical results.",
+      "executed_evidence": {
+        "global_density_renorm": {
+          "beta_weight": 0.12785149609895885,
+          "q_surviving_weight": 0.7570821574119782
+        },
+        "renorm_q_within_group": {
+          "beta_weight": 0.1,
+          "q_surviving_weight": 0.81
+        },
+        "both_normalized": true,
+        "reading": "global total matches primary trace mixture(); within-group variant is alternative reading only"
+      },
+      "verbatim_step_quote": "Write U(A) for a normalized uniform pixel-area density on any nonempty clipped rectangle A, omit empty rectangles and renormalize",
+      "reading_dependence": "reading_dependent: global mixture versus within-group renormalization; T2/T5 main outcomes identical under both, empty probe differs",
+      "why_not_repaired": "Author must choose intended wording, not a structural failure.",
+      "structural_requirement": null
+    },
+    {
+      "finding": "Positive continuous native-centered density need not place a finite lattice site on that region.",
+      "severity": "note",
+      "tag": "parameter",
+      "source": "T3",
+      "derivation": "With beta=.001, alpha=1 and q_low=1e-6, native low marginal mass .001000999 lies below first midpoint .0416667, yielding zero low sites on a 12x12 grid. Main assignment beta=.1,alpha=.9 yields 49 low sites. Candidate already denies guaranteed target retention.",
+      "executed_evidence": {
+        "N": 12,
+        "beta": 0.001,
+        "alpha": 1,
+        "q_low": 1e-06,
+        "low_marginal_mass": 0.001000999,
+        "first_midpoint": 0.041666666666666664,
+        "low_grid_sites": 0,
+        "classification": "parameter; increasing beta, or resolving lattice more finely, permits samples; no retention guarantee claimed"
+      },
+      "verbatim_step_quote": "beta protects a share of native-centered sampling mass",
+      "reading_dependence": "reading_robust if density is distinguished from finite sites; would contradict only an unasserted finite-resolution guarantee",
+      "why_not_repaired": "Parameter selection and empirically stated resolution tradeoff, not structural.",
+      "structural_requirement": null
+    }
+  ],
+  "t5_notes": [],
+  "demoted_to_notes": []
+}

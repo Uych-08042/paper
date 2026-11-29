@@ -1,0 +1,13 @@
+{
+  "contract_version": 2,
+  "request_id": "deterministic",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json": "2be7234b10e08337fe16ab9241d97e65132bb4e40a689d9844458d272e61b619",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\derive_map.json": "54a6e5de60682b940035da55e3b761fb480d4ed3f228da37a821bf19eea4c4fc",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\cost_assessment.json": "ebfcd2a8208b16b592ed1cddb15e7941f539d67a405d712c4cbb290545b4dce7",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\phase4_implementability.json": "cd63c1606eff3cdfd889bef3b401099be1a09dacd7a564f7d1d3f81d9458ad36"
+  },
+  "outputs_sha256": {
+    "phase4/work/phase4_expansion.json": "eef40f1acdf4f914a7a0dc74467c0e47f5cd076304f20ce1292e3b08e520c9f4"
+  }
+}

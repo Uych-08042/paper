@@ -1,0 +1,177 @@
+{
+  "method_name": "Support-Preserving Quantile Canvas (SPQC)",
+  "abstract_draft": "Closed-loop local-search tracking uses a predicted box both to report location and to select the next observation. A correction can therefore improve present localization while removing pixels needed for later recovery. SGLATrack V1 (arxiv:2503.06625v1) supplies efficient layer-adaptive localization, while HIPTrack (arxiv:2311.02072v2) exposes sensitivity to parent-crop accuracy; neither cited result establishes that a present correction preserves future recoverability. We propose testing a bounded inherited-support/dense-response rectangle mixture with marginal inverse-CDF sampling as the next fixed-size RGB canvas for frozen V1. The mixture retains native-centered density and some previously observed support, but guarantees neither finite-site target detail nor recovery outside its envelope. Prediction-guided foveation, separable warping, backward box decoding and support protection have FOVEA antecedents (arxiv:2108.12102v1); standard quantiles are not claimed as new. At identical fork-frame reported boxes, the prediction is improved paired continuation success AUC without compensating losses of native recoveries, relative to native sampling and matched controls. Permuting response-to-box associations should reduce the benefit; FOVEA-style temporal-KDE/reflected-attraction and same-density attraction arms must also fail to retain it before a method advance is claimed. The expected outcome is a falsifiable assessment of this particular preservation-versus-resolution tradeoff under frozen V1, with efficacy and total resource feasibility still unmeasured.",
+  "motivation.problem_framing": "In closed-loop local-search tracking, a location estimate also determines the pixels and spatial resolution available to subsequent inference. An erroneous committed state can remove the evidence needed to correct itself; conversely, a better box on a fixed observation need not improve later recoverability. Phase 1 identifies this conditional bottleneck for lightweight crop-feedback trackers, with native SGLATrack V1 as the primary instance. Its similarity-guided layer selection and CENTER readout address efficient current localization (arxiv:2503.06625v1), while the code-level crop/update procedure must still be pinned before replay.\n\nThe nearest temporal methods improve evidence already available to their representations. HIPTrack retrieves historical prompts and demonstrates sensitivity to parent-crop accuracy (arxiv:2311.02072v2); STMTrack retrieves pixel-level memory (arxiv:2104.00324v2); DTPTrack reliability-weights predicted-box summaries and synthesizes temporal priors (arxiv:2604.02654v1). These operations do not by themselves establish the downstream observation value of a changed committed state. Repeatedly consumed development evidence mixes absent support, missing good candidates and incorrect readout, so its retrospective strata cannot identify the first causal onset or justify universal recovery claims.\n\nThe candidate changes the next RGB sampling lattice and asks whether useful inherited and competing-response support can survive within a bounded envelope at the native tensor shape. This observation intervention has direct foveation antecedents: separately supplied FOVEA evidence already covers prediction guidance, separability, backward decoding and anti-cropping support protection (arxiv:2108.12102v1). Only the specified mixture/map combination and its paired-continuation effect remain the empirical contribution under consideration.",
+  "motivation.why_now": "Recent Phase 0 neighbors sharpen the testable boundary: DTPTrack's reliability-calibrated priors (arxiv:2604.02654v1), DAM's distractor-aware memory (openalex:W7151416410, 2026-04) and P-SRM's selective readmission of rejected outputs (arxiv:2609.39832v1) provide concrete temporal, re-detection and fixed-coordinate alternatives, while the November V2 abstract adds appearance-token propagation (openalex:W7239419946) without enough fulltext evidence to establish its observation-control scope. The available development trajectories and proposed dense-head/crop hooks make a CPU sampler plus frozen-V1 continuation test actionable without training a new adapter, subject to native source and data access. No newly proved recovery result is assumed: those recent works motivate distinguishing future observation utility from current localization or historical reliability.",
+  "motivation.what_changes_when_gap_closes": "If the hypothesis survives the committed controls, frozen V1 would gain a tested way to alter future pixel evidence while keeping its current fork-frame report and native network interface fixed. This would make subsequent evidence preservation an assessable property alongside the present-location and history-quality improvements pursued by SGLATrack V1 and DTPTrack (arxiv:2503.06625v1; arxiv:2604.02654v1), without claiming to subsume those methods or establish recovery outside the bounded envelope.",
+  "core_claim": "The specified bounded inherited-support/dense-response mixture with marginal quantile sampling may improve paired continuation success AUC under frozen SGLATrack V1 at an identical fork-frame reported box and unchanged search-forward count, while preserving native recoveries; a method advance requires surviving matched prediction-guided FOVEA-style and same-density attraction controls.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "At the native tensor shape, the sampler changes the actual next-frame RGB evidence consumed by V1 while retaining its fixed template, selector and CENTER head.",
+      "supports_which_aspect": "Acts on the feedback channel through which a committed estimate changes future observations."
+    },
+    {
+      "id": "c2",
+      "statement": "The mixture assigns density to native-centered, inherited and dense-response rectangles inside a finite envelope, without guaranteeing target sampling or adequate detail on the finite lattice.",
+      "supports_which_aspect": "Makes the proposed preservation-versus-resolution allocation explicit and bounded."
+    },
+    {
+      "id": "c3",
+      "statement": "Whether that particular mixture/map improves downstream recovery beyond existing prediction-guided foveation remains an empirical question tested by paired continuations and the committed comparator arms.",
+      "supports_which_aspect": "Separates present-box quality and geometric computability from the required future-recoverability outcome."
+    }
+  ],
+  "method_flow.high_level_pipeline": "Pin native V1 and initialize with its ordinary observation, then extract all CENTER logits, decoded image boxes and used support. Clip the inherited and response-supported rectangles to a finite native-centered envelope, remove empty weighted components and globally normalize the surviving mixture. Its marginal generalized inverses determine the next raw-frame RGB lattice at the native tensor shape; V1 consumes that tensor, and corner endpoints map its predictions back to image-space bounding boxes. Repeat this observation feedback with the fixed template and selector, recording spacing and wall time. Grouped development continuations and matched foveation controls determine whether the proposed allocation preserves recoveries and whether its mixture/map adds anything beyond prior prediction-guided foveation.",
+  "method_flow.design_reasoning_echo": "The design addresses the selected observation-feedback gap because changing losses or historical representations cannot restore pixels excluded by the next crop. Uniform enlargement is the necessary naive comparator: it can preserve coverage while losing detail at a fixed tensor shape. The inspectable rectangle mixture separates inherited support, native-centered mass and current dense responses without training, but q remains a heuristic over censored observed cells rather than a full-frame belief. Two empirical premises are load-bearing: nonwinning responses or inherited support sometimes contain useful evidence, and frozen V1 tolerates the resulting RGB distortion despite positional and shape priors. Neither is established by retrospective failure categories or CPU geometry checks. Global normalization after dropping empties, jump-aware corner bounding boxes and finite-site limits are explicit; separable marginals also waste samples between diagonal modes. DECNN already occupies density-based allocation and the separately supplied FOVEA evidence occupies prediction-guided fixed-canvas foveation, separability, backward decoding and support protection. Standard quantiles, a density floor and the UAV label do not establish novelty; matched FOVEA-style and same-density attraction comparisons must support the residual empirical claim, and unavailable methods remain unknown.",
+  "feasibility_validation.data.verdict": "tight",
+  "feasibility_validation.data.rationale": "The intended population is the existing repeatedly consumed development source groups with annotated continuations, but many underlying server arrays are unavailable locally, so executable access remains a prerequisite and no verified substitute is supplied by this record; independent confirmation sources stay sealed.",
+  "feasibility_validation.theoretical.verdict": "n/a",
+  "feasibility_validation.theoretical.rationale": "The proposed contribution is empirical, with standard mixture/CDF operations and jump-aware bounding-box decoding rather than a new theorem or recovery guarantee.",
+  "feasibility_validation.engineering.verdict": "tight",
+  "feasibility_validation.engineering.rationale": "A CPU sampler/decoder is specified, but native source/config/checkpoint hooks, antialiasing from lattice footprints and total preprocessing-plus-inference latency/memory remain binding integration and profiling prerequisites under the unchanged single-L20 ceiling.",
+  "feasibility_validation.falsification.verdict": "tight",
+  "feasibility_validation.falsification.rationale": "The paired continuation metrics, permutation intervention and all comparison arms are specified, but actual native replay, accessible annotated continuations and source-pinned FOVEA adaptation are still required before this development-only test can run.",
+  "feasibility_validation.overall": "tight",
+  "reviewer_concerns_and_responses[0].response": "The Phase 3.2 `verdict_rationale` treats the occupied operations as substantial antecedents without establishing exact whole-mechanism overlap, and its geometry checks establish computability only. The revised `differentiation_from_lit`, `what_step_was_missed` and `core_mechanism_reasoning` explicitly attribute density allocation to pool DECNN and prediction-guided separable, support-protected foveation to the separately supplied FOVEA source, narrowing the claim to the particular mixture/map. The revised `falsification_prediction` and step 8 add matched temporal-KDE/reflected-attraction and same-density attraction arms while retaining every earlier control; if these retain the effect, no method advance over prediction-guided foveation is claimed.",
+  "domain_landscape.position_note": "The candidate's `generative_process_redesign` pattern changes the observation substrate, within an on-topic landscape where that pattern has mid-frequency use and heterogeneous decomposition is the most frequent recorded pattern; this distribution establishes neither novelty nor efficacy.",
+  "motivation.why_prior_stopped[0].what_they_did": "SGLATrack V1 selects a later Transformer layer after a shared prefix and uses a CENTER head for current-box localization.",
+  "motivation.why_prior_stopped[0].what_they_did_not_do": "Its extracted method does not supply a criterion connecting an accepted spatial correction to later crop-dependent recoverability.",
+  "motivation.why_prior_stopped[0].structural_reason_they_stopped": "Its specified selection rules concern layer and current-cell choice, while faithful online crop/update behavior still requires native source pinning.",
+  "motivation.why_prior_stopped[1].what_they_did": "HIPTrack conditions a frozen backbone on historical masks and visual key-value prompts and includes a ground-truth-parent crop intervention.",
+  "motivation.why_prior_stopped[1].what_they_did_not_do": "Its deployed historical prompts remain dependent on predicted spatial support without separately validating a current correction's future recoverability.",
+  "motivation.why_prior_stopped[1].structural_reason_they_stopped": "Historical prompting improves representations of available evidence but does not itself supply the proposed next-RGB observation intervention or its paired-continuation measurement.",
+  "motivation.why_prior_stopped[2].what_they_did": "STMTrack retrieves pixel-level evidence from historical memory with foreground/background guidance for current localization.",
+  "motivation.why_prior_stopped[2].what_they_did_not_do": "The extracted procedure does not define the outcome of preserving subsequent target evidence after a propagated-state change.",
+  "motivation.why_prior_stopped[2].structural_reason_they_stopped": "Memory retrieval addresses appearance evidence, leaving the downstream observation value of a changed spatial state unmeasured in the supplied mechanism.",
+  "motivation.why_prior_stopped[3].what_they_did": "DTPTrack reliability-weights masked predicted-box history and synthesizes temporal prior tokens.",
+  "motivation.why_prior_stopped[3].what_they_did_not_do": "Its extracted mechanism neither changes content already excluded by a historical crop nor separately establishes a correction's effect on future observation support.",
+  "motivation.why_prior_stopped[3].structural_reason_they_stopped": "Reliability calibration acts on already cropped history, so its signal alone does not determine which future spatial allocation preserves recoverability.",
+  "motivation.why_prior_stopped[4].what_they_did": "The verified V2 abstract describes cached-template and joint-search branches with selected appearance-token propagation, supplemented by author-provided official-code facts.",
+  "motivation.why_prior_stopped[4].what_they_did_not_do": "Whether V2 already supplies a related observation-control mechanism is unverified because its bibliographic method fulltext was not retrieved.",
+  "motivation.why_prior_stopped[4].structural_reason_they_stopped": "The available abstract and limited code facts cannot resolve that scope, so this is an evidence limitation rather than an established omission.",
+  "motivation.why_prior_stopped[5].what_they_did": "UncTrack combines corner uncertainty, prototype verification and an online fallback with template resampling, search enlargement and Kalman motion.",
+  "motivation.why_prior_stopped[5].what_they_did_not_do": "Its extracted procedure does not separately establish the fixed-shape nonuniform allocation tradeoff proposed here at V1's operating point.",
+  "motivation.why_prior_stopped[5].structural_reason_they_stopped": "Rectangular expansion and motion/prototype reliability do not isolate the effect of response-guided sampling density from ordinary added coverage.",
+  "motivation.why_prior_stopped[6].what_they_did": "DAM separates recent appearance and distractor-resolving memory and manages updates to improve re-detection in a SAM2 system.",
+  "motivation.why_prior_stopped[6].what_they_did_not_do": "Its recovery mechanism does not instantiate the native-V1 crop-feedback intervention evaluated by this candidate.",
+  "motivation.why_prior_stopped[6].structural_reason_they_stopped": "Transfer from its segmentation-memory system to the frozen V1 observation interface remains an empirical requirement, not evidence that general recovery is missing.",
+  "motivation.why_prior_stopped[7].what_they_did": "P-SRM reassesses rejected predictions using spatial quality, accepted-history geometry and native margins while retaining candidate coordinates.",
+  "motivation.why_prior_stopped[7].what_they_did_not_do": "Its coordinate and accepted-output preservation constraints leave wrong committed coordinates and absent good candidates outside its recovery class.",
+  "motivation.why_prior_stopped[7].structural_reason_they_stopped": "Reassessment operates on existing outputs rather than changing the future pixels from which candidates are generated.",
+  "motivation.why_prior_stopped[8].what_they_did": "The retrieved Dual-Agent abstract separates VLM failure verification and temporal-context correction for tracking and segmentation.",
+  "motivation.why_prior_stopped[8].what_they_did_not_do": "Whether its full method contains related feedback-aware observation control cannot be established from the supplied abstract.",
+  "motivation.why_prior_stopped[8].structural_reason_they_stopped": "Missing fulltext prevents a specific mechanism-absence claim; the method remains a prior-art threat to generic verification-and-correction proposals.",
+  "key_equations": [
+    {
+      "id": "eq1",
+      "linked_step_id": "S4",
+      "latex": "q_{tj}=\\frac{\\exp(s_{tj}/\\tau)}{\\sum_k\\exp(s_{tk}/\\tau)},\\qquad \\tau>0",
+      "description": "Cell logits s produce allocation weights q over the observed native grid; τ is chosen only on grouped development trajectories. These weights are not full-frame posterior probabilities.",
+      "description_zh": "将当前已观测网格的 logits 转为分配权重 q；τ 为正，仅在分组开发轨迹上选择。q 不是全图目标位置的后验概率。"
+    },
+    {
+      "id": "eq2",
+      "linked_step_id": "S4",
+      "latex": "\\widetilde p_t=\\beta U(C_\\star)+(1-\\beta)\\left[(1-\\alpha)U(R_t\\cap E_t)+\\alpha\\sum_j q_{tj}U(C(b_{tj})\\cap E_t)\\right],\\qquad p_t=\\frac{\\widetilde p_t}{\\int\\widetilde p_t(x,y)\\,dx\\,dy}",
+      "description": "C maps an image box to the pinned native next-search rectangle; C_star uses the native winner, and E expands it by finite κ ≥ 1 and clips to the image. U is uniform pixel-area density on a nonempty clipped rectangle. Empty weighted components are dropped before the displayed global normalization, with q unchanged beforehand. Development selects α ∈ [0,1] and β ∈ (0,1); native mass and inherited support do not guarantee finite-site target detail.",
+      "description_zh": "C 按已固定的原生规则从图像框生成下一搜索矩形；C_star 来自原生胜出位置，E 由有限的 κ ≥ 1 扩张后裁至图像边界。U 表示非空裁剪矩形内的均匀面积密度。先丢弃空的带权分量，再整体归一化，之前不改动 q。α ∈ [0,1]、β ∈ (0,1) 仅由开发轨迹选择；保留密度质量并不保证有限网格能采到目标或保有足够细节。"
+    },
+    {
+      "id": "eq3",
+      "linked_step_id": "S4",
+      "latex": "W_{t+1}(u,v)=\\bigl(F_{tx}^{-1}(u),F_{ty}^{-1}(v)\\bigr)",
+      "description": "F_tx and F_ty are the marginal CDFs of p_t, and their generalized inverses place the native-size raster in image coordinates. The resulting separable allocation follows the product of marginals, losing joint mode dependence and potentially wasting sites between diagonal modes; zero-density intervals permit inverse jumps.",
+      "description_zh": "F_tx 与 F_ty 为 p_t 的边缘累积分布，广义逆决定原生尺寸栅格在图像中的采样位置。实际可分离分配由边缘密度乘积决定，可能在对角多峰之间浪费采样点；零密度区间会使广义逆跳跃。"
+    },
+    {
+      "id": "eq4",
+      "linked_step_id": "S5",
+      "latex": "\\widehat b_t^{\\,\\mathrm{img}}=\\left[W_{t,x}(u_-),W_{t,y}(v_-),W_{t,x}(u_+),W_{t,y}(v_+)\\right]",
+      "description": "For ordered canvas corner endpoints (u_−,v_−) and (u_+,v_+), W_t,x and W_t,y denote the two separable coordinate functions of the map actually used for that tensor. Map each endpoint and report the axis-aligned image bounding box before native clipping; this does not assert filled-rectangle preservation across generalized-inverse jumps.",
+      "description_zh": "对画布上有序的两个角点，使用生成该输入张量时的 W 分别映射端点，再报告图像坐标中的轴对齐包围框并执行原生裁剪。这里应使用当前输入对应的映射，而非尚未使用的下一帧映射；逆映射跳跃时不保证矩形内部点集仍填满图像矩形。"
+    }
+  ],
+  "method_flow.steps": [
+    {
+      "step_id": "S1",
+      "title": "Pin native replay semantics",
+      "what_changes": "Audit the actual SGLATrack V1 source, config and checkpoint for crop geometry C, padding, selector and cell tie rules, CENTER offsets/sizes and image-space update/clipping. Retain the fixed first-frame template, six shared prefix blocks and one independent candidate block with the native selector and CENTER head; initialize using the native observation, without replacing V1 by V2 or a guessed simulator.",
+      "why_this_step": "The reported architecture alone does not fix online geometry, so faithful coordinate and continuation comparisons require this external prerequisite.",
+      "input": "Native V1 source/config/checkpoint and existing initialization.",
+      "output": "A version-bound replay and coordinate specification; unresolved native choices remain named variables for S7.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    },
+    {
+      "step_id": "S2",
+      "title": "Verify the reference sampler and decoder",
+      "what_changes": "Implement a CPU reference path from weighted rectangles to marginal CDF tables, generalized-inverse lookup tables, native-shape RGB tensors and corner-endpoint decoding checks. Check identity/uniform rectangles and zero-density intervals before model comparisons; a canvas rectangle crossing an inverse jump is decoded to an image bounding box, without claiming its filled point-set image is a filled rectangle.",
+      "why_this_step": "Coordinate errors must not be mistaken for tracking effects; the revised source fixes both global normalization and jump-aware decoding.",
+      "input": "Rectangle mixtures, native tensor dimensions and the coordinate conventions pinned in S1.",
+      "output": "A reference mixture-to-raster and corner-to-image decoder with explicit degenerate-geometry checks.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    },
+    {
+      "step_id": "S3",
+      "title": "Extract the observed response and support",
+      "what_changes": "At the native-initialized frame, capture every native search-grid cell's scalar classification logit s_tj and box, map its decoded canvas corner endpoints through the current W_t, and retain the used support R_t spanned by that map. Apply the pinned native winner and deterministic tie rule to obtain jstar; no annotation enters this online path.",
+      "why_this_step": "The density must be built from evidence actually observed by V1, including nonwinning responses, rather than a full-frame belief or an oracle target location.",
+      "input": "The current native-shape observation, W_t, frozen V1 dense CENTER outputs and pinned decoding/selection.",
+      "output": "Image-coordinate boxes b_tj, logits s_tj, winner jstar and used support R_t for S4.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S4",
+      "title": "Construct the bounded mixture and quantile lattice",
+      "what_changes": "Use C_star=C(b_tjstar); expand it about its center by finite κ ≥ 1 and clip to the image to obtain E_t. Clip inherited R_t and each native response rectangle C(b_tj) to E_t. With τ>0 form q_tj from the cell softmax, then combine β native-centered uniform density, (1−β)(1−α) inherited density and (1−β)αq_tj response densities, where α ∈ [0,1] and β ∈ (0,1). Drop empty weighted components and globally normalize all survivors while retaining the original q before this last normalization. Compute marginal CDFs and their generalized inverses to obtain W_{t+1} at the native lattice dimensions; all parameter choices come from S7's grouped development procedure.",
+      "why_this_step": "The particular mixture is the proposed preservation-versus-resolution intervention: inherited support can survive immediate recentering while current responses allocate other sites. Positive native-centered density does not guarantee any finite lattice site or adequate target detail. Separable allocation loses joint dependence and can waste sites between diagonal modes; κ=1 leaves no inherited support outside C_star, and α=0 removes response dependence.",
+      "input": "S3's decoded boxes, logits and used support, native C, and grouped-development-selected α, β, τ and κ.",
+      "output": "Globally normalized p_t, finite envelope E_t, marginal CDF tables and next-frame map W_{t+1}.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S5",
+      "title": "Consume the warped RGB and decode image boxes",
+      "what_changes": "Rasterize the next raw RGB frame through W_{t+1} at the unchanged native search tensor dimensions, using bilinear interpolation and antialiasing footprints determined by neighboring lattice coordinates. Run the unchanged six-prefix-plus-one-candidate V1 once on this tensor, then map predicted corner endpoints through the map used for that input and report their image-space axis-aligned bounding boxes before native clipping/reporting. A generalized inverse may jump across zero-density intervals; use its endpoint bounding box rather than an assumed filled-rectangle image.",
+      "why_this_step": "The altered pixels must affect the actual task prediction. Unchanged tensor shape and patchification preserve search-token count, while frozen-backbone robustness to the nonuniform RGB geometry remains an empirical premise.",
+      "input": "The next raw frame, W_{t+1}, pinned fixed template and frozen V1 interface.",
+      "output": "One native-shape tensor, V1 dense outputs and image-space decoded boxes; preprocessing adds work despite unchanged network-forward count.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher"
+    },
+    {
+      "step_id": "S6",
+      "title": "Close the observation feedback loop",
+      "what_changes": "Feed decoded image boxes, dense logits and the support actually used for the new tensor back into S4 on each subsequent frame, keeping the first-frame template and native selector. Recompute the lattice without appearance memory, retained particle identities, extra search forwards or future-frame access; record effective pixel spacing and wall time with the outputs.",
+      "why_this_step": "Only continued consumption of the changed observations can test the downstream recoverability claim; an auxiliary density or fixed-state score cannot establish it.",
+      "input": "S5's boxes/logits and used support, followed by subsequent raw frames as they arrive.",
+      "output": "A closed-loop warped-observation trajectory with image predictions, spacing and wall-time records.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    },
+    {
+      "step_id": "S7",
+      "title": "Restrict choices to development and measured resources",
+      "what_changes": "Choose admissible α ∈ [0,1], β ∈ (0,1), τ>0 and finite κ ≥ 1 only on grouped development trajectories, requiring finite envelopes and acceptable measured latency/memory relative to native V1. Name each unpinned native setting as a variable with a bounded admissible set; dependent claims must survive that set until source pinning resolves it. The user-run resource profile, rather than unchanged forward count, determines admissibility under the retained single-L20 ceiling; campaign scale and GPU-days remain unmeasured.",
+      "why_this_step": "This prevents favorable guessed native settings or unavailable compute from certifying a method whose preprocessing, antialiasing and model robustness still need measurement.",
+      "input": "Grouped development trajectories, native replay settings and native-versus-warped latency/memory profiles.",
+      "output": "A development-selected admissible variable set and resource evidence or explicit unresolved prerequisites, with independent confirmation sources sealed.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification"
+    },
+    {
+      "step_id": "S8",
+      "title": "Test paired continuations against every committed control",
+      "what_changes": "On repeatedly consumed development source groups, fork actual native trajectories at development-defined ambiguous states with identical fork-frame reported boxes, video frames, initialization, template and checkpoint. Specify membership and continuation horizon H from source-disjoint development folds before running; bound H by available annotated continuation and check admissible horizons. Evaluate paired continuation success AUC—the mean across IoU thresholds of the fraction of annotated frames exceeding each threshold—and losses of native-successful continuations. Retain native/identity sampling, matched-envelope uniform enlargement, center-only foveation and an offline annotation-centered density upper bound. Permute the logit-to-box associations within each fork while holding envelope, mixture weights, inherited mass, input shape and inference count fixed; the prediction is reduced downstream AUC benefit. Also compare source-faithful FOVEA-style previous-prediction temporal KDE with reflected Gaussian attraction and a map-only arm using the candidate's entire p_t mixture in that attraction map. Pin that adaptation/source implementation before comparison, match E_t, native canvas, inference count and development tuning opportunities, choose positive KDE bandwidth h and attraction scale σ on the same grouped development trajectories, and report preprocessing latency rather than assume equal cost. The desired result improves paired continuation AUC over native and uniform enlargement without compensating loss of native recoveries; reject the mechanism claim if permutation or generic foveation retains the effect, uniform enlargement explains it, or warped sampling consistently damages native recoveries. If FOVEA-style or same-density attraction retains the effect, claim no method advance over prediction-guided foveation.",
+      "why_this_step": "These arms distinguish response placement, generic coverage, generic foveation, mixture construction and coordinate mapping using the already committed outcomes. Report support-absent and detail-insufficient regimes separately, distinguish full/partial coverage from effective detail, and expose diagonal-mode waste and finite-lattice failures; retrospective support/readout strata do not identify first causal onset. The annotation-centered arm is offline only and never deployable evidence; all arms are evaluations, not new online components.",
+      "input": "S1-S7's replay/sampler, development-native fork states and annotated continuations; source-pinned comparator implementations and grouped development choices.",
+      "output": "Paired AUC and native-recovery comparisons, regime-specific failures and total latency evidence; actual V1 tracking efficacy remains untested until these runs occur, with independent confirmation sources sealed.",
+      "linked_component": "engineering",
+      "linked_falsification": "both"
+    }
+  ]
+}

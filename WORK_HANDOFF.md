@@ -2,6 +2,10 @@
 
 更新日期：2026-11-29（Asia/Hong_Kong）
 
+**Stage-224已按用户新授权实现裁剪稳定性×截断交集锚点验证，真实GPU待运行。** 四组核心＋边界夹取朴素控制，同容量复制CENTER＋共同零角点残差，冻结原骨干/路由；同四视图数据/初值/256×4，20模型5120更新，418完整OOF。区别训练敏感性约束与部分截断锚点监督，真实fit池前后与22组串/独立spawn对照、14表TXT/总体进度。该具体操作化版本取代未实现的224 Hann排序建议，不改旧冻结实验；不把两个模块预认定为两个创新点。[协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md)
+
+**Stage-223真实结果已复核，见0.241：质量梯度有效，但新增定位收益未建立，按预案停止本MSE原型。** held原定位/分离质量/联合质量IoU .665567/.665243/.665266；主要joint−detached仅+.00002289、名义CI跨零，8正1负29平；joint对原任务−.00030058、双seed负。联合/分离全部留出格点选择相同，质量头每组改选28/3648、7好8差13平，并丢失0237同帧双seed已有适配好框。八表/456组/6汇总/54配对重算差0，四控制权重与152读出精确208。建议224只检验Hann决策一致的同帧排序，含普通排序/MSE/原任务控制，尚未实现，不进入反馈。 [结果与下一步](docs/experiments/06_sgla_uav_tracking/STAGE223_RESULTS_REVIEW.md)
+
 **Stage-223空间质量梯度路径对照已实现，真实GPU缓存训练待运行，见0.240。** 同初值/own_pair fit支持/256×4预算，比较原定位控制、质量特征分离、质量联合回传。分组clip避免分离质量任务间接干扰适配器；localization/detached最终adapter须精确一致，joint质量梯度必须有效。固定194/207原生父框F6缓存，38源双seed、12模型3072更新，0新图像/完整轨迹/确认源。真实CPU CENTER合成完整流程3项测试通过，含forward hooks调用审计、续用与篡改拒绝；总体24961进度、后台与八表TXT。 [协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md)
 
 **Stage-222真实结果已复核，见0.239：覆盖缺口最多，网格供给与漏读并存。** 主7296点中raw严重偏离969条、19源；源等权适配已好/未完整覆盖/覆盖无好网格/覆盖漏读=.58%/58.42%/20.79%/20.21%，记录2/757/126/84，另外19源固定点无条件支持。不是总体失败因果占比，更不是最早触因。七表/304组/15汇总/4主描述重算差0，代码69精确8仅EOL。建议223最小空间观测原型，检验同质量监督回传空间适配器对detached控制的增量，先固定原生搜索状态，不再增加父框预测器容量；尚未实现。 [结果与下一步](docs/experiments/06_sgla_uav_tracking/STAGE222_RESULTS_REVIEW.md)
@@ -3761,6 +3765,34 @@ raw IoU<.2下四类互斥，顺序固定：adapted标准输出>=.5（覆盖不�
 3项本地CPU测试通过，最终134.559s（首轮144.440s）：已审222/208与同型号换UUID、异型号/续跑换UUID拒绝；零残差身份与quality→adapter梯度方向；真实小CENTER（8维/4×4）四源、两fold双seed三组12模型/3072更新/96读出记录完整流程，禁止CUDA，hooks核真实调用，控制adapter精确一致、joint梯度有效、native冻结、checkpoint续用、held训练和输出篡改拒绝。不是38源真实成绩。Python3.10 AST、CLI/Bash -n通过（Git Bash只读语法需沙箱外，已自动批准）。见results/stage223_local_validation_20261129.json；协议采样来源补充后仅文档变化、计算不变已注明。真实服务器未运行，未提交推送。
 
 收到结果先核梯度路径/控制adapter、来源/调用/正常帧损伤，再看主要和原任务控制的跨源/seed定位增量；不能只看quality MSE。若无增量停止原型；若有可信收益，再单独开放状态反馈并作完整轨迹/恢复保护。质量估计/联合训练概念不预称创新成立，确认集封存。
+
+### 0.241 Stage-223结果：质量回传已发生，MSE原型无可靠增量
+
+用户回传stage223_results_20261128T171446Z_524144.txt；原字节归档SHA256 8bca754ce70570e5af5f7d7019ff32e553579249035fafde1aff86cc9f5c934f，decision 74403c41eb21439c9923cd123c3c0e0da78220fcf20a874981507a416448571c，manifest a74f55b2af2fbe9f87b0637726d8c37154ff6b97b1ed10b31762bb11ad2f402d。八表scope12/train3072/control4/cells21888/group456/policy6/paired54/execution1齐全，八哈希/两JSON指纹/来源和帧/划分/协议通过，代码40精确8仅EOL。导出全部cell重算456/6/54统计最大误差0，唯一主比较精确；四原任务控制adapter摘要与208精确，152行标准读出精确208。实际937内部PT/NPZ/receipt不在本机，未本地重训/GPU重演，摘要与hooks为服务器报告。
+
+同GPU型号L20，UUID48862e47→75aa7472为唯一差异。三组初值/draw/256×4机会匹配；localization/detached四对adapter最终摘要和逐步localization loss/adapter norm精确相同，joint四摘要均变化，三次quality→adapter探测最大元素3.47e−5～5.59e−5，其他为0，质量头梯度非零、native冻结。三组适配clip各467/1024步、质量clip0；不能拿最大梯度元素除L2范数宣称贡献比例，也不能解释为漏接梯度。
+
+held输出原任务/分离/联合=.6655669022/.6652434326/.6652663249。唯一主要joint−detached+.0000228923，CI[−.0000085501,+.0000570305]，8正1负29平、中位0；seed+.0000148647/+.0000309199。joint对原任务−.0003005773、CI跨零，双seed−.0004243674/−.0001767872。标准读出+2.46e−5、dense+2.78e−5均无可靠增量，好格点比例相同。fit源原生父框评价同样未胜原任务，但它不是实际own_pair训练池，不能推断真实训练池是否充分拟合；没有全池前后MSE/排序，batch首末loss不作收敛证据。
+
+joint/detached在fit/held全部格点选择都相同，标准格点也相同；标准IoU仅fit11条/held19条变化，不等同于只改了这些网络特征或框坐标。每质量组held28/3648改选，7改善8下降13相等；fit26，7/8/11。held相对适配标准输出无新增好框、丢2条：0237第293帧两seed从.761719→0，而原生参考为0，因此native_good_to_severe=0不能代表适配已有能力保护通过。这是同一源/时刻重复seed记录，不是两个独立或永久失跟事件，未执行反馈。CPU/GPU缓存阶段188.744秒、3072更新，评价43776候选block/CENTER例，prefix/crop/image/fulltrajectory/confirmation均0；不能当线上FPS或AUC。
+
+按223预案停止当前全网格MSE质量回传原型，不追加权重/学习率/训练长度/门槛扫描，也不接PPO/反馈。既有适配控制保留，不否定所有空间观测学习。建议224是一个独立有界监督对照：固定网络、原生路由、数据/预算及Hann解码，比较原定位控制、MSE联合、普通同帧排序、基于最终Hann决策分数的同帧排序；后者对普通排序为机制主比较，对MSE/原任务为必要支持。当前训练score拟合IoU却执行argmax(Hann×score)，精确IoU也不保证加窗后最优；新排序可作用log(score)+log(Hann)，同帧实际解码IoU关系监督、标签几何detach，不手工提高少数失败源权重或强迫全坏框提供排序。该不一致是理论风险，尚未证明为223失败原因。
+
+Stage144已经做过冻结候选池/9维特征排序且难例加权损伤，不能说排序未尝试或概念本身新。224区别应是空间可训练适配器和真实解码对齐，并同时给出真正own_pair fit优化池的全池前后指标。若仍无对控制的跨源增量，停止此小头空间读出方向，不再追加排序变体。224尚未实现运行，独立确认集封存；未提交推送。
+
+[结果复核](docs/experiments/06_sgla_uav_tracking/STAGE223_RESULTS_REVIEW.md) · [机器核验](docs/experiments/06_sgla_uav_tracking/results/stage223_review_audit_20261129.json)
+
+### 0.242 Stage-224裁剪稳定性×截断参照：已实现，本地验证通过，真实GPU待运行
+
+用户在比较思路1/3后明确授权“进行实验验证”。新增stage224_crop_model/common/experiment、test_stage224_crop_factorial、run_stage224_crop_factorial.sh和固定协议。原224 Hann排序只是旧建议、尚未实现，现被本次授权替代；1～223冻结代码/协议不改。
+
+四组核心baseline/stability/truncation/joint，另同容量edge_anchor朴素控制，所有五组均训练同一个复制CENTER＋D→4零角点残差，骨干/原生路由冻结、BN eval。思路1对完整可见的full/shifted_full配对施加Hann预测框有限差分约束；思路3把有交集但截断的热图参照改为交集中心，Gaussian半径仍由完整GT决定、回归完整GT，不引入可见mask或遮挡标签。edge_anchor只夹取完整中心到边界，排除仅避免全零热图的解释。GT裁剪交集不是语义可见性，CENTER原offset不受sigmoid限制。
+
+全38源/原两fold双seed，每时刻native/full/shifted/cut四真实裁剪（后三者GT生成，仅离线训练/压力评价）；重新采集F7，不能只复用223缓存。20模型各256×4，5120更新/20480视图；原生38＋五组双seed共418完整自身OOF。完整fit池前后、152例零残差头重放、22组串行/独立spawn短轨迹、14表/TXT与总体进度。唯一主要joint−baseline完整AUC；报告两因素简单效应、交互、truncation−edge、原生恢复与尾部风险，不预认定两个创新点。
+
+本地真实CPU CENTER小通道/4×4网格、合成图像流程4项测试全部通过（最终109.235秒）；20模型5120更新/44条合成短轨迹，fit/held隔离、梯度、相同容量/初始化/draws、完整模型续用及篡改拒绝通过。CPU测试用独立fresh运行时模拟分区调度；真实进程spawn/实际V1/服务器数据验证仍待服务器执行，不能冒充已本地验证GPU并行或真实AUC。Python3.10 AST/CLI/Bash语法通过。未代commit/push，未登录服务器。
+
+入口：`bash tools/run_stage224_crop_factorial.sh`；原STAGE194_ROOT与七来源/检查点，默认L20 GPU0、workers2、新output/stage224/crop_stability_visible_anchor_v1。协议见[Stage-224](docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md)。
 
 ## 1. 接手后首先要知道的结论
 

@@ -1,0 +1,13 @@
+{
+  "request_id": "597afa78-5344-4be9-aa36-1d12e59ba6da",
+  "attempts": 1,
+  "result_sha256": "5f6d7fdd97f00b36f4955ecdc9daafb3edf5e24daf4d5190460a25e92935c94c",
+  "findings": [
+    {
+      "validator": "chinese_word_order",
+      "severity": "warn",
+      "message": "2 Chinese field(s) put more than 18 characters in front of 的 with no break — plain_motivation_zh: 「却不能单独证明位置改变后仍能保留未来所需…的」; plain_method_steps_zh[3].why_this_makes_sense: 「这样显式权衡先前覆盖区域与当前响应附近…的」. That is an English relative clause left in pre-nominal position; the reader cannot tell what is being described until the end. Split it: noun first, description as its own clause (see CHINESE WORD ORDER in derive_plain.txt)."
+    }
+  ],
+  "accepted": false
+}

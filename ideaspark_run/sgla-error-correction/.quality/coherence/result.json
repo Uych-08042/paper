@@ -1,0 +1,1135 @@
+{
+  "request_id": "7f454d25-499c-4d14-9411-b794ce4f4011",
+  "artifacts": {
+    "phase2_coherence/phase2_coherence_output.json": {
+      "contract_version": 2,
+      "base_candidate_sha256": "2c4e7e46fb90a3851cf7e33d869a3f9516b2a2dbc730ec2626fe6a5d2d424fea",
+      "verdict": "findings",
+      "trace_report": {
+        "likely_fatal_step_first": {
+          "step": "S5, CENTER decoding under a nonuniform W",
+          "reason_selected_before_execution": "Native CENTER encodes center/offset and size in canvas units; carrying over native affine image-size scaling would silently return the wrong image box. Test corner-first mapping before accepting any geometric allocation claim.",
+          "executed_result": {
+            "synthetic_center_plus_offset": [
+              0.5,
+              0.5
+            ],
+            "synthetic_size": [
+              0.2,
+              0.2
+            ],
+            "canvas_corners": [
+              0.4,
+              0.6,
+              0.4,
+              0.6
+            ],
+            "correct_image_corners": [
+              2.780191138140747,
+              7.266666666666662,
+              2.780191138140747,
+              7.266666666666662
+            ],
+            "correct_image_width": 4.486475528525915,
+            "incorrect_affine_width": 2.4000000000000004,
+            "incorrect_center_mapped_then_affine_size_box": [
+              2.2752389226759338,
+              4.675238922675934,
+              2.2752389226759338,
+              4.675238922675934
+            ],
+            "note": "The written corner-first rule uses correct_image_corners. Learned head outputs are inputs, never predictions."
+          },
+          "verdict": "Written corner-first rule survives; affine alternative is not the candidate rule."
+        },
+        "formalized_procedure": [
+          {
+            "step": "S1",
+            "verbatim_step_quote": "1. Pin the native SGLATrack V1 source, config and checkpoint, including crop geometry, padding, winner selection, CENTER decoding and image-space update; input is the actual implementation and output is an audited replay specification, without substituting V2 or a guessed simulator.",
+            "consumes": [
+              "native source/config/checkpoint"
+            ],
+            "produces": [
+              "audited crop C, selector/tie rule, canvas CENTER units and native image update"
+            ],
+            "status": "stopped",
+            "stopped_reason": "Empirical/native artifacts are explicitly required and outside the synthetic rule trace; not an undefined method object.",
+            "note": "Source pinning is an explicitly stated prerequisite; not completed by a synthetic trace."
+          },
+          {
+            "step": "S2",
+            "verbatim_step_quote": "2. Add a CPU reference sampler that takes rectangle mixtures and returns marginal CDF tables, inverse-coordinate lookup tables, RGB tensors and coordinate round-trip checks; verify identity/uniform rectangles first so decoding errors cannot masquerade as tracking effects.",
+            "consumes": [
+              "rectangle mixture: K weights and K image-coordinate rectangles"
+            ],
+            "produces": [
+              "piecewise marginal CDFs, inverses, HxWx3 raster, coordinate round-trip errors"
+            ],
+            "status": "instantiated",
+            "stopped_reason": null,
+            "note": "Instantiate with two observed cells, N=12 raster axes. These are illustrative tensor sites, not a claim that V1 has 144 Transformer tokens. Actual token count follows unchanged native input shape/patchification."
+          },
+          {
+            "step": "S3",
+            "verbatim_step_quote": "3. At a native-initialized frame, capture every CENTER cell's logit and box and the actual image-coordinate support R_t; these existing outputs become the inputs to p_t, with no ground truth entering the online pathway.",
+            "consumes": [
+              "current synthetic dense logits s in R^J; canvas CENTER boxes Jx4; current W"
+            ],
+            "produces": [
+              "q in simplex(J), image-coordinate b in R^(Jx4), R bbox(W)"
+            ],
+            "status": "instantiated",
+            "stopped_reason": null,
+            "note": "CENTER cell indices/offsets/sizes first form normalized canvas corners; W is applied to each corner, not to the center followed by native affine size scaling. Synthetic inputs are not model outputs measured on data."
+          },
+          {
+            "step": "S4",
+            "verbatim_step_quote": "4. Build the bounded mixture p_t and its separable inverse-CDF lattice using development-selected variables; input is the observed dense response and inherited support, output is W_{t+1}, which replaces the next frame's standard affine RGB crop.",
+            "consumes": [
+              "q,b,R,C,kappa,alpha,beta,tau"
+            ],
+            "produces": [
+              "E rectangle; normalized mixture p; Fx,Fy and next W:[0,1]^2 -> image"
+            ],
+            "status": "instantiated",
+            "stopped_reason": null,
+            "note": "Clipped rectangles and empty omission instantiated; global renormalization primary reading, within-q renormalization alternative reading also computed. No unresolved parameter number at IDEA depth."
+          },
+          {
+            "step": "S5",
+            "verbatim_step_quote": "5. Rasterize the next raw frame through W_{t+1} at the native search shape, run the unchanged six-prefix-plus-one-candidate V1, and map its predicted corners to image coordinates before native clipping/reporting; the resampled pixels therefore change the actual next task prediction, rather than only an auxiliary quality score.",
+            "consumes": [
+              "next raw synthetic RGB frame, W, pinned frozen network interface"
+            ],
+            "produces": [
+              "one fixed-shape RGB tensor; externally supplied next canvas boxes; mapped/clipped image box"
+            ],
+            "status": "instantiated",
+            "stopped_reason": null,
+            "note": "Sampler/decoder executed on an analytic linear RGB image; the actual network call is intentionally not executed or simulated. Bilinear interpolation and interior footprint averaging reproduce this linear image exactly."
+          },
+          {
+            "step": "S6",
+            "verbatim_step_quote": "6. Feed the decoded image boxes and the used support back into the same mixture construction for subsequent frames; keep the fixed first-frame template and native selector, and record effective pixel spacing and wall time alongside outputs.",
+            "consumes": [
+              "decoded synthetic boxes, current W span, next synthetic scores"
+            ],
+            "produces": [
+              "second mixture, second coordinate lattice"
+            ],
+            "status": "instantiated",
+            "stopped_reason": null,
+            "note": "Second iteration explicitly computed; changed site counts reflect invented scores, not trajectory performance."
+          },
+          {
+            "step": "S7",
+            "verbatim_step_quote": "7. Define the admissible variable set on grouped development trajectories only, requiring finite support envelopes and acceptable measured latency/memory relative to native V1; any unpinned native setting remains a named variable with a bounded admissible set, and a dependent claim must survive that set until source pinning resolves it.",
+            "consumes": [
+              "grouped development trajectories, measured native latency/memory"
+            ],
+            "produces": [
+              "admissible variable set"
+            ],
+            "status": "stopped",
+            "stopped_reason": "Empirical/native artifacts are explicitly required and outside the synthetic rule trace; not an undefined method object.",
+            "note": "External empirical prerequisite, not performed; alpha in [0,1], beta in (0,1), tau>0, finite kappa>=1 are already declared. Unpinned source choices are named variables per candidate."
+          },
+          {
+            "step": "S8",
+            "verbatim_step_quote": "8. Compare paired closed-loop continuations against identity/native sampling, matched-envelope uniform enlargement and center-only foveation, with the same head, checkpoint and search-token count; these runs test whether redistributed spatial allocation rather than ordinary expansion explains trajectory AUC and recovery losses.",
+            "consumes": [
+              "same frozen network, forks, frames, template, matched shapes"
+            ],
+            "produces": [
+              "paired image-IoU success AUC and latency comparisons"
+            ],
+            "status": "stopped",
+            "stopped_reason": "Empirical/native artifacts are explicitly required and outside the synthetic rule trace; not an undefined method object.",
+            "note": "Geometric baseline arms executed; AUC and recovery require real video/model and remain untested."
+          }
+        ],
+        "parameter_bindings": {
+          "illustrative_assignments": {
+            "N": 12,
+            "alpha": 0.9,
+            "beta": 0.1,
+            "tau": 1.0,
+            "kappa": 10.0,
+            "native_C_side": 4.0,
+            "image": [
+              0.0,
+              12.0,
+              0.0,
+              12.0
+            ],
+            "scores": [
+              0.20067069546215124,
+              0
+            ]
+          },
+          "selection_rules": "All method variables are named and development-selected with admissible ranges or native pinning prerequisite; no missing number is a finding. Tensor endpoint conventions, crop C and footprint rule are illustrative reference assignments, not invented V1 facts.",
+          "unbound_parameters": []
+        },
+        "dual_readings": [
+          {
+            "term": "rectangles remain rectangles under inverse mapping",
+            "readings": [
+              "image-to-canvas CDF or canvas-box to image bounding-box: valid",
+              "filled canvas rectangle under generalized-inverse W: discontinuous supports can split it"
+            ],
+            "T2_T3_T5": "Main alpha=.9 positive inherited support: both readings valid and same naive verdict. Legal alpha=1 gap probe distinguishes readings; no blocked decode."
+          },
+          {
+            "term": "omit empty rectangles and renormalize",
+            "readings": [
+              "global mixture normalization",
+              "q-group renormalization before mixing"
+            ],
+            "T2_T3_T5": "Main has no empty rectangles, so both produce same lattice and same naive result; empty clipped probe calculated under both in raw results."
+          }
+        ],
+        "estimand_match": {
+          "declared": "Trajectory success AUC over chosen development-source trajectory population; paired identical-state continuations.",
+          "constructed": "p is explicitly spatial allocation, not AUC estimator. S8 requires real image-space boxes and annotated frames.",
+          "status": "No mismatch; estimator/population implementation remains empirical source-pinning work."
+        },
+        "negative_control": {
+          "executed": true,
+          "moved_outcome": null,
+          "rule_layer_moved": true,
+          "outcome_quantity": "paired trajectory AUC",
+          "outcome_executed": false,
+          "before": null,
+          "after": null,
+          "evidence": "Main logits log(11/9),0 give q=.55,.45; association permutation holds E, inherited density, alpha,beta, tensor dimensions and C_star fixed. Sites low/high move 49/25 -> 36/36. AUC is unavailable, not zero or unchanged. Tied-logit probe is exactly invariant; see raw tied_control. No learned outputs are simulated."
+        },
+        "dry_run": {
+          "instance": "Two synthetic observed CENTER cells centered in [0,12]^2; crop C side 4, C_star=[0,4]^2, inherited R=[0,12]^2, competing crop [8,12]^2, kappa=10, tau=1, alpha=.9,beta=.1; N=12 midpoint samples per axis. All values are tracer choices. Analytic RGB=(x/12,y/12,(x+y)/24). Second-step head boxes/scores are externally drawn synthetic inputs.",
+          "execution": {
+            "mode": "executed",
+            "python": "D:/Users/23920/Documents/Codex/research-tools/.venv/Scripts/python.exe",
+            "environment": {
+              "PYTHONUTF8": "1"
+            },
+            "script": "import json, math\nfrom pathlib import Path\nROOT=Path(r'E:/Program Files/paper/paper/ideaspark_run/sgla-error-correction/.quality/coherence')\n# All numbers below are tracer-chosen illustrative variable assignments.\nN=12; alpha=.9; beta=.1; tau=1.; kappa=10.; L=4.; frame=(0.,12.,0.,12.)\nlow=(0.,4.,0.,4.); high=(8.,12.,8.,12.)\ndef clip(a,e=frame):\n    r=(max(a[0],e[0]),min(a[1],e[1]),max(a[2],e[2]),min(a[3],e[3]))\n    return r if r[1]>r[0] and r[3]>r[2] else None\ndef mixture(boxes,scores,inherited,alpha=alpha,beta=beta):\n    z=[math.exp(s/tau-max(scores)/tau) for s in scores]; q=[x/sum(z) for x in z]\n    entries=[(beta,low),((1-beta)*(1-alpha),clip(inherited))]+[((1-beta)*alpha*w,clip(b)) for w,b in zip(q,boxes)]\n    entries=[(w,r) for w,r in entries if r is not None and w>0]; total=sum(w for w,r in entries)\n    return [(w/total,r) for w,r in entries],q\ndef segments(m,axis):\n    ends=sorted({r[2*axis+i] for w,r in m for i in [0,1]}); result=[]; acc=0\n    for a,b in zip(ends,ends[1:]):\n        d=sum(w/(r[2*axis+1]-r[2*axis]) for w,r in m if r[2*axis]<=a and r[2*axis+1]>=b)\n        result.append((a,b,d,acc)); acc+=(b-a)*d\n    return result\ndef inv(m,u,axis=0):\n    ss=segments(m,axis)\n    if u<=0:return ss[0][0]\n    if u>=1:return ss[-1][1]\n    for a,b,d,c in ss:\n        if d>0 and u<=c+(b-a)*d+1e-14:return a+(u-c)/d\n    raise ValueError('no mass')\ndef cdf(m,x,axis=0):return sum(w*max(0.,min(1.,(x-r[2*axis])/(r[2*axis+1]-r[2*axis]))) for w,r in m)\ndef lattice(m):return [inv(m,(i+.5)/N) for i in range(N)]\ndef summary(m):\n    xs=lattice(m); ys=[inv(m,(i+.5)/N,1) for i in range(N)]\n    counts={}\n    for name,r in [('low',low),('high',high)]:\n        counts[name]=sum(r[0]<=x<=r[1] and r[2]<=y<=r[3] for x in xs for y in ys)\n    counts['other']=N*N-sum(counts.values())\n    return dict(weights=m,x=xs,y=ys,counts=counts,tokens=N*N,roundtrip=max(abs(cdf(m,x)-(i+.5)/N) for i,x in enumerate(xs)))\ndef warpbox(m,b):return [inv(m,b[0]),inv(m,b[1]),inv(m,b[2],1),inv(m,b[3],1)]\nm,q=mixture([low,high],[math.log(11/9),0],frame)\nfull=summary(m)\n# Attack likely-fatal coordinate decode BEFORE all other probes: synthetic CENTER\n# center+offset=(.5,.5), width=height=.2 gives corner interval [.4,.6].\ncanvas=[.4,.6,.4,.6]; corners=warpbox(m,canvas)\nattack={'synthetic_center_plus_offset':[.5,.5],'synthetic_size':[.2,.2], 'canvas_corners':canvas,'correct_image_corners':corners,'correct_image_width':corners[1]-corners[0],'incorrect_affine_width':.2*12,'incorrect_center_mapped_then_affine_size_box':[inv(m,.5)-1.2,inv(m,.5)+1.2]*2,'note':'The written corner-first rule uses correct_image_corners. Learned head outputs are inputs, never predictions.'}\n# Next iteration consumes chosen synthetic CENTER outputs only.\ndecoded=[warpbox(m,[.1,.3,.1,.3]),warpbox(m,[.7,.9,.7,.9])]\ndef C(b):\n    x=(b[0]+b[1])/2;y=(b[2]+b[3])/2\n    return clip((x-L/2,x+L/2,y-L/2,y+L/2))\n# pin C_star in mixture helper to first low rectangle for main/control; feedback\n# construct native C_star from synthetic winning box explicitly.\nnext_scores=[math.log(3),0]; next_C=[C(b) for b in decoded]\nnext_entries=[(beta,next_C[0]),((1-beta)*(1-alpha),frame),((1-beta)*alpha*.75,next_C[0]),((1-beta)*alpha*.25,next_C[1])]\nnext_summary=summary(next_entries)\n# Bilinear resampling a synthetic analytic RGB image, no learned component.\n# Box antialias average of a linear image equals center value on interior footprints.\nxs=full['x']; footprints=[(xs[min(N-1,i+1)]-xs[max(0,i-1)])/ (2 if 0<i<N-1 else 1) for i in range(N)]\nrgb=[[[x/12,y/12,(x+y)/24] for x in xs] for y in xs]\npermuted,_=mixture([low,high],[0,math.log(11/9)],frame)\nuniform=summary([(1.,frame)]); native=summary([(1.,low)])\nprobes={\n'empty_observed_cells':{'legal':False,'reason':'native grid has fixed positive cell count; softmax empty undefined'},\n'zero_alpha':summary(mixture([low,high],[math.log(3),0],frame,alpha=0)[0]),\n'all_ties':summary(mixture([low,high],[0,0],frame)[0]),\n'single_cell':summary(mixture([low],[0],frame)[0]),\n'identical_rectangles':summary(mixture([low,low],[1,1],low)[0]),\n'empty_clipped_component':summary(mixture([low,(20,21,20,21)],[1,0],frame)[0]),\n'alpha_one':summary(mixture([low,high],[math.log(3),0],frame,alpha=1)[0]),\n'gap_boundary_quantiles':{'u': [.55-1e-6,.55,.55+1e-6],'x':[inv(mixture([low,high],[0,0],frame,alpha=1)[0],u) for u in [.55-1e-6,.55,.55+1e-6]]},\n'no_finite_global_maximum':{'kappa':'finite per assignment but not universally bounded by a number in proposal; clipping bounds coordinates to image','test_kappa':1000000,'envelope':frame},\n'endpoint_beta':{'beta_0_or_1_legal':False},\n'all_components_empty':{'legal_under_native_nonempty_initialization':False,'rule':'omit and renormalize cannot define a density when no mass remains'}\n}\nout={'assignments':{'N':N,'alpha':alpha,'beta':beta,'tau':tau,'kappa':kappa,'native_C_side':L,'image':frame,'scores':[math.log(11/9),0]},'attack_first':attack,'main':full,'q':q,'marginals':segments(m,0),'raster':{'shape':[N,N,3],'first':rgb[0][0],'last':rgb[-1][-1],'antialias_spacing':footprints},'feedback':{'synthetic_decoded_boxes':decoded,'next_native_C':next_C,'next':next_summary},'control':summary(permuted),'declared_naive_uniform_enlargement':uniform,'tracer_naive_native_crop':native,'product_joint_mode_mass':(.81*q[1]+.09/3)**2,'p_joint_mode_mass':.81*q[1]+.09/9,'product_cross_mass':2*(.1+.81*q[0]+.09/3)*(.81*q[1]+.09/3),'probes':probes}\n(ROOT/'raw_trace.json').write_text(json.dumps(out,indent=2),encoding='utf-8')\nprint(json.dumps(out,indent=2))\n\n\n\n# EXTRA PROBES (run separately after trace.py)\n# Additional probes, preserving the primary raw results.\nimport json,math,runpy,contextlib,io\nfrom pathlib import Path\np=Path(r'E:/Program Files/paper/paper/ideaspark_run/sgla-error-correction/.quality/coherence/raw_trace.json')\nwith contextlib.redirect_stdout(io.StringIO()):\n    ns=runpy.run_path(str(p.parent/'trace.py'))\nr=json.loads(p.read_text(encoding='utf-8'))\n# Empty candidate rectangle: original softmax weights remain .7311/.2689.\nq0=math.exp(1)/(math.exp(1)+1)\nglobal_total=.1+.09+.81*q0\nr['empty_renormalization_dual_reading']={'global_density_renorm':{'beta_weight':.1/global_total,'q_surviving_weight':.81*q0/global_total},'renorm_q_within_group':{'beta_weight':.1,'q_surviving_weight':.81},'both_normalized':True,'reading':'global total matches primary trace mixture(); within-group variant is alternative reading only'}\nr['tied_control']={'scores':[0,0],'permutation_changes_q':False,'derivation':'softmax of tied scores remains (1/2,1/2); swapping association changes no density','auc_no_op_if_all_other_inputs_fixed':True}\nthin,_=ns['mixture']([ns['low'],ns['high']],[math.log(.000001/.999999),0],ns['frame'],alpha=1,beta=.001)\nr['finite_resolution_probe']={'N':12,'beta':.001,'alpha':1,'q_low':.000001,'low_marginal_mass':.001+.999*.000001,'first_midpoint':.5/12,'low_grid_sites':ns['summary'](thin)['counts']['low'],'classification':'parameter; increasing beta, or resolving lattice more finely, permits samples; no retention guarantee claimed'}\nr['uniform_identity_probe']={'uniform_rect':[0,12,0,12],'F_inv_midpoint_first':ns['inv']([(1.,ns['frame'])],.5/12),'F_inv_midpoint_last':ns['inv']([(1.,ns['frame'])],11.5/12),'F_inv_F_roundtrip':ns['summary']([(1.,ns['frame'])])['roundtrip'],'classification':'forced algebraic check, no tracking evidence'}\np.write_text(json.dumps(r,indent=2),encoding='utf-8')\nprint(json.dumps({k:r[k] for k in ['empty_renormalization_dual_reading','tied_control','finite_resolution_probe','uniform_identity_probe']},indent=2))\n\n",
+            "output": "{\n  \"assignments\": {\n    \"N\": 12,\n    \"alpha\": 0.9,\n    \"beta\": 0.1,\n    \"tau\": 1.0,\n    \"kappa\": 10.0,\n    \"native_C_side\": 4.0,\n    \"image\": [\n      0.0,\n      12.0,\n      0.0,\n      12.0\n    ],\n    \"scores\": [\n      0.20067069546215124,\n      0\n    ]\n  },\n  \"attack_first\": {\n    \"synthetic_center_plus_offset\": [\n      0.5,\n      0.5\n    ],\n    \"synthetic_size\": [\n      0.2,\n      0.2\n    ],\n    \"canvas_corners\": [\n      0.4,\n      0.6,\n      0.4,\n      0.6\n    ],\n    \"correct_image_corners\": [\n      2.780191138140747,\n      7.266666666666662,\n      2.780191138140747,\n      7.266666666666662\n    ],\n    \"correct_image_width\": 4.486475528525915,\n    \"incorrect_affine_width\": 2.4000000000000004,\n    \"incorrect_center_mapped_then_affine_size_box\": [\n      2.2752389226759338,\n      4.675238922675934,\n      2.2752389226759338,\n      4.675238922675934\n    ],\n    \"note\": \"The written corner-first rule uses correct_image_corners. Learned head outputs are inputs, never predictions.\"\n  },\n  \"main\": {\n    \"weights\": [\n      [\n        0.1,\n        [\n          0.0,\n          4.0,\n          0.0,\n          4.0\n        ]\n      ],\n      [\n        0.08999999999999998,\n        [\n          0.0,\n          12.0,\n          0.0,\n          12.0\n        ]\n      ],\n      [\n        0.44550000000000006,\n        [\n          0.0,\n          4.0,\n          0.0,\n          4.0\n        ]\n      ],\n      [\n        0.3645,\n        [\n          8.0,\n          12.0,\n          8.0,\n          12.0\n        ]\n      ]\n    ],\n    \"x\": [\n      0.2896032435563278,\n      0.8688097306689835,\n      1.4480162177816391,\n      2.027222704894295,\n      2.6064291920069502,\n      3.185635679119606,\n      3.7648421662322615,\n      8.197718631178708,\n      9.042670046472328,\n      9.887621461765947,\n      10.73257287705957,\n      11.57752429235319\n    ],\n    \"y\": [\n      0.2896032435563278,\n      0.8688097306689835,\n      1.4480162177816391,\n      2.027222704894295,\n      2.6064291920069502,\n      3.185635679119606,\n      3.7648421662322615,\n      8.197718631178708,\n      9.042670046472328,\n      9.887621461765947,\n      10.73257287705957,\n      11.57752429235319\n    ],\n    \"counts\": {\n      \"low\": 49,\n      \"high\": 25,\n      \"other\": 70\n    },\n    \"tokens\": 144,\n    \"roundtrip\": 1.1102230246251565e-16\n  },\n  \"q\": [\n    0.55,\n    0.44999999999999996\n  ],\n  \"marginals\": [\n    [\n      0.0,\n      4.0,\n      0.143875,\n      0\n    ],\n    [\n      4.0,\n      8.0,\n      0.007499999999999999,\n      0.5755\n    ],\n    [\n      8.0,\n      12.0,\n      0.09862499999999999,\n      0.6055\n    ]\n  ],\n  \"raster\": {\n    \"shape\": [\n      12,\n      12,\n      3\n    ],\n    \"first\": [\n      0.024133603629693984,\n      0.024133603629693984,\n      0.024133603629693984\n    ],\n    \"last\": [\n      0.9647936910294325,\n      0.9647936910294325,\n      0.9647936910294325\n    ],\n    \"antialias_spacing\": [\n      0.5792064871126557,\n      0.5792064871126557,\n      0.5792064871126558,\n      0.5792064871126555,\n      0.5792064871126554,\n      0.5792064871126557,\n      2.5060414760295506,\n      2.638913940120033,\n      0.84495141529362,\n      0.8449514152936208,\n      0.8449514152936208,\n      0.84495141529362\n    ]\n  },\n  \"feedback\": {\n    \"synthetic_decoded_boxes\": [\n      [\n        0.6950477845351868,\n        2.0851433536055604,\n        0.6950477845351868,\n        2.0851433536055604\n      ],\n      [\n        8.958174904942965,\n        10.986058301647656,\n        8.958174904942965,\n        10.986058301647656\n      ]\n    ],\n    \"next_native_C\": [\n      [\n        0.0,\n        3.3900955690703736,\n        0.0,\n        3.3900955690703736\n      ],\n      [\n        7.97211660329531,\n        11.97211660329531,\n        7.97211660329531,\n        11.97211660329531\n      ]\n    ],\n    \"next\": {\n      \"weights\": [\n        [\n          0.1,\n          [\n            0.0,\n            3.3900955690703736,\n            0.0,\n            3.3900955690703736\n          ]\n        ],\n        [\n          0.08999999999999998,\n          [\n            0.0,\n            12.0,\n            0.0,\n            12.0\n          ]\n        ],\n        [\n          0.6075,\n          [\n            0.0,\n            3.3900955690703736,\n            0.0,\n            3.3900955690703736\n          ]\n        ],\n        [\n          0.2025,\n          [\n            7.97211660329531,\n            11.97211660329531,\n            7.97211660329531,\n            11.97211660329531\n          ]\n        ]\n      ],\n      \"x\": [\n        0.19272619149930306,\n        0.5781785744979092,\n        0.9636309574965155,\n        1.3490833404951217,\n        1.7345357234937278,\n        2.119988106492334,\n        2.50544048949094,\n        2.8908928724895464,\n        3.2763452554881525,\n        8.391485070253621,\n        9.825176826526024,\n        11.258868582798426\n      ],\n      \"y\": [\n        0.19272619149930306,\n        0.5781785744979092,\n        0.9636309574965155,\n        1.3490833404951217,\n        1.7345357234937278,\n        2.119988106492334,\n        2.50544048949094,\n        2.8908928724895464,\n        3.2763452554881525,\n        8.391485070253621,\n        9.825176826526024,\n        11.258868582798426\n      ],\n      \"counts\": {\n        \"low\": 81,\n        \"high\": 9,\n        \"other\": 54\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    }\n  },\n  \"control\": {\n    \"weights\": [\n      [\n        0.1,\n        [\n          0.0,\n          4.0,\n          0.0,\n          4.0\n        ]\n      ],\n      [\n        0.08999999999999998,\n        [\n          0.0,\n          12.0,\n          0.0,\n          12.0\n        ]\n      ],\n      [\n        0.3645,\n        [\n          0.0,\n          4.0,\n          0.0,\n          4.0\n        ]\n      ],\n      [\n        0.44550000000000006,\n        [\n          8.0,\n          12.0,\n          8.0,\n          12.0\n        ]\n      ]\n    ],\n    \"x\": [\n      0.33704078193461406,\n      1.0111223458038423,\n      1.6852039096730704,\n      2.359285473542299,\n      3.033367037411527,\n      3.707448601280755,\n      8.14440939362075,\n      8.845425867507887,\n      9.546442341395023,\n      10.247458815282158,\n      10.948475289169295,\n      11.649491763056432\n    ],\n    \"y\": [\n      0.33704078193461406,\n      1.0111223458038423,\n      1.6852039096730704,\n      2.359285473542299,\n      3.033367037411527,\n      3.707448601280755,\n      8.14440939362075,\n      8.845425867507887,\n      9.546442341395023,\n      10.247458815282158,\n      10.948475289169295,\n      11.649491763056432\n    ],\n    \"counts\": {\n      \"low\": 36,\n      \"high\": 36,\n      \"other\": 72\n    },\n    \"tokens\": 144,\n    \"roundtrip\": 1.1102230246251565e-16\n  },\n  \"declared_naive_uniform_enlargement\": {\n    \"weights\": [\n      [\n        1.0,\n        [\n          0.0,\n          12.0,\n          0.0,\n          12.0\n        ]\n      ]\n    ],\n    \"x\": [\n      0.5,\n      1.5,\n      2.5000000000000004,\n      3.5000000000000004,\n      4.5,\n      5.5,\n      6.5,\n      7.5,\n      8.500000000000002,\n      9.5,\n      10.5,\n      11.500000000000002\n    ],\n    \"y\": [\n      0.5,\n      1.5,\n      2.5000000000000004,\n      3.5000000000000004,\n      4.5,\n      5.5,\n      6.5,\n      7.5,\n      8.500000000000002,\n      9.5,\n      10.5,\n      11.500000000000002\n    ],\n    \"counts\": {\n      \"low\": 16,\n      \"high\": 16,\n      \"other\": 112\n    },\n    \"tokens\": 144,\n    \"roundtrip\": 1.1102230246251565e-16\n  },\n  \"tracer_naive_native_crop\": {\n    \"weights\": [\n      [\n        1.0,\n        [\n          0.0,\n          4.0,\n          0.0,\n          4.0\n        ]\n      ]\n    ],\n    \"x\": [\n      0.16666666666666666,\n      0.5,\n      0.8333333333333334,\n      1.1666666666666667,\n      1.5,\n      1.8333333333333333,\n      2.1666666666666665,\n      2.5,\n      2.8333333333333335,\n      3.1666666666666665,\n      3.5,\n      3.8333333333333335\n    ],\n    \"y\": [\n      0.16666666666666666,\n      0.5,\n      0.8333333333333334,\n      1.1666666666666667,\n      1.5,\n      1.8333333333333333,\n      2.1666666666666665,\n      2.5,\n      2.8333333333333335,\n      3.1666666666666665,\n      3.5,\n      3.8333333333333335\n    ],\n    \"counts\": {\n      \"low\": 144,\n      \"high\": 0,\n      \"other\": 0\n    },\n    \"tokens\": 144,\n    \"roundtrip\": 0.0\n  },\n  \"product_joint_mode_mass\": 0.15563024999999997,\n  \"p_joint_mode_mass\": 0.3745,\n  \"product_cross_mass\": 0.45406950000000007,\n  \"probes\": {\n    \"empty_observed_cells\": {\n      \"legal\": false,\n      \"reason\": \"native grid has fixed positive cell count; softmax empty undefined\"\n    },\n    \"zero_alpha\": {\n      \"weights\": [\n        [\n          0.1,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.9,\n          [\n            0.0,\n            12.0,\n            0.0,\n            12.0\n          ]\n        ]\n      ],\n      \"x\": [\n        0.41666666666666663,\n        1.25,\n        2.0833333333333335,\n        2.9166666666666665,\n        3.75,\n        4.777777777777777,\n        5.888888888888888,\n        7.0,\n        8.11111111111111,\n        9.222222222222221,\n        10.333333333333332,\n        11.444444444444445\n      ],\n      \"y\": [\n        0.41666666666666663,\n        1.25,\n        2.0833333333333335,\n        2.9166666666666665,\n        3.75,\n        4.777777777777777,\n        5.888888888888888,\n        7.0,\n        8.11111111111111,\n        9.222222222222221,\n        10.333333333333332,\n        11.444444444444445\n      ],\n      \"counts\": {\n        \"low\": 25,\n        \"high\": 16,\n        \"other\": 103\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    },\n    \"all_ties\": {\n      \"weights\": [\n        [\n          0.1,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.08999999999999998,\n          [\n            0.0,\n            12.0,\n            0.0,\n            12.0\n          ]\n        ],\n        [\n          0.405,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.405,\n          [\n            8.0,\n            12.0,\n            8.0,\n            12.0\n          ]\n        ]\n      ],\n      \"x\": [\n        0.3115264797507788,\n        0.9345794392523364,\n        1.557632398753894,\n        2.1806853582554515,\n        2.803738317757009,\n        3.4267912772585665,\n        4.88888888888888,\n        8.551724137931034,\n        9.31800766283525,\n        10.084291187739463,\n        10.850574712643677,\n        11.616858237547893\n      ],\n      \"y\": [\n        0.3115264797507788,\n        0.9345794392523364,\n        1.557632398753894,\n        2.1806853582554515,\n        2.803738317757009,\n        3.4267912772585665,\n        4.88888888888888,\n        8.551724137931034,\n        9.31800766283525,\n        10.084291187739463,\n        10.850574712643677,\n        11.616858237547893\n      ],\n      \"counts\": {\n        \"low\": 36,\n        \"high\": 25,\n        \"other\": 83\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    },\n    \"single_cell\": {\n      \"weights\": [\n        [\n          0.1,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.08999999999999998,\n          [\n            0.0,\n            12.0,\n            0.0,\n            12.0\n          ]\n        ],\n        [\n          0.81,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ]\n      ],\n      \"x\": [\n        0.17730496453900707,\n        0.5319148936170213,\n        0.8865248226950354,\n        1.2411347517730495,\n        1.5957446808510638,\n        1.9503546099290778,\n        2.304964539007092,\n        2.6595744680851063,\n        3.0141843971631204,\n        3.3687943262411344,\n        3.723404255319149,\n        6.444444444444442\n      ],\n      \"y\": [\n        0.17730496453900707,\n        0.5319148936170213,\n        0.8865248226950354,\n        1.2411347517730495,\n        1.5957446808510638,\n        1.9503546099290778,\n        2.304964539007092,\n        2.6595744680851063,\n        3.0141843971631204,\n        3.3687943262411344,\n        3.723404255319149,\n        6.444444444444442\n      ],\n      \"counts\": {\n        \"low\": 121,\n        \"high\": 0,\n        \"other\": 23\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    },\n    \"identical_rectangles\": {\n      \"weights\": [\n        [\n          0.1,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.08999999999999998,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.405,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.405,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ]\n      ],\n      \"x\": [\n        0.16666666666666666,\n        0.5,\n        0.8333333333333334,\n        1.1666666666666667,\n        1.5,\n        1.8333333333333333,\n        2.1666666666666665,\n        2.5,\n        2.8333333333333335,\n        3.1666666666666665,\n        3.5,\n        3.8333333333333335\n      ],\n      \"y\": [\n        0.16666666666666666,\n        0.5,\n        0.8333333333333334,\n        1.1666666666666667,\n        1.5,\n        1.8333333333333333,\n        2.1666666666666665,\n        2.5,\n        2.8333333333333335,\n        3.1666666666666665,\n        3.5,\n        3.8333333333333335\n      ],\n      \"counts\": {\n        \"low\": 144,\n        \"high\": 0,\n        \"other\": 0\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    },\n    \"empty_clipped_component\": {\n      \"weights\": [\n        [\n          0.12785149609895885,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.11506634648906294,\n          [\n            0.0,\n            12.0,\n            0.0,\n            12.0\n          ]\n        ],\n        [\n          0.7570821574119783,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ]\n      ],\n      \"x\": [\n        0.1805140624362954,\n        0.5415421873088861,\n        0.902570312181477,\n        1.2635984370540678,\n        1.6246265619266584,\n        1.9856546867992493,\n        2.34668281167184,\n        2.707710936544431,\n        3.068739061417022,\n        3.429767186289612,\n        3.7907953111622033,\n        7.654680840609418\n      ],\n      \"y\": [\n        0.1805140624362954,\n        0.5415421873088861,\n        0.902570312181477,\n        1.2635984370540678,\n        1.6246265619266584,\n        1.9856546867992493,\n        2.34668281167184,\n        2.707710936544431,\n        3.068739061417022,\n        3.429767186289612,\n        3.7907953111622033,\n        7.654680840609418\n      ],\n      \"counts\": {\n        \"low\": 121,\n        \"high\": 0,\n        \"other\": 23\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    },\n    \"alpha_one\": {\n      \"weights\": [\n        [\n          0.1,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.675,\n          [\n            0.0,\n            4.0,\n            0.0,\n            4.0\n          ]\n        ],\n        [\n          0.225,\n          [\n            8.0,\n            12.0,\n            8.0,\n            12.0\n          ]\n        ]\n      ],\n      \"x\": [\n        0.2150537634408602,\n        0.6451612903225806,\n        1.075268817204301,\n        1.5053763440860215,\n        1.9354838709677418,\n        2.365591397849462,\n        2.7956989247311825,\n        3.225806451612903,\n        3.655913978494624,\n        8.296296296296296,\n        9.777777777777777,\n        11.25925925925926\n      ],\n      \"y\": [\n        0.2150537634408602,\n        0.6451612903225806,\n        1.075268817204301,\n        1.5053763440860215,\n        1.9354838709677418,\n        2.365591397849462,\n        2.7956989247311825,\n        3.225806451612903,\n        3.655913978494624,\n        8.296296296296296,\n        9.777777777777777,\n        11.25925925925926\n      ],\n      \"counts\": {\n        \"low\": 81,\n        \"high\": 9,\n        \"other\": 54\n      },\n      \"tokens\": 144,\n      \"roundtrip\": 1.1102230246251565e-16\n    },\n    \"gap_boundary_quantiles\": {\n      \"u\": [\n        0.549999,\n        0.55,\n        0.5500010000000001\n      ],\n      \"x\": [\n        3.999992727272727,\n        4.0,\n        8.000008888888889\n      ]\n    },\n    \"no_finite_global_maximum\": {\n      \"kappa\": \"finite per assignment but not universally bounded by a number in proposal; clipping bounds coordinates to image\",\n      \"test_kappa\": 1000000,\n      \"envelope\": [\n        0.0,\n        12.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"endpoint_beta\": {\n      \"beta_0_or_1_legal\": false\n    },\n    \"all_components_empty\": {\n      \"legal_under_native_nonempty_initialization\": false,\n      \"rule\": \"omit and renormalize cannot define a density when no mass remains\"\n    }\n  },\n  \"empty_renormalization_dual_reading\": {\n    \"global_density_renorm\": {\n      \"beta_weight\": 0.12785149609895885,\n      \"q_surviving_weight\": 0.7570821574119782\n    },\n    \"renorm_q_within_group\": {\n      \"beta_weight\": 0.1,\n      \"q_surviving_weight\": 0.81\n    },\n    \"both_normalized\": true,\n    \"reading\": \"global total matches primary trace mixture(); within-group variant is alternative reading only\"\n  },\n  \"tied_control\": {\n    \"scores\": [\n      0,\n      0\n    ],\n    \"permutation_changes_q\": false,\n    \"derivation\": \"softmax of tied scores remains (1/2,1/2); swapping association changes no density\",\n    \"auc_no_op_if_all_other_inputs_fixed\": true\n  },\n  \"finite_resolution_probe\": {\n    \"N\": 12,\n    \"beta\": 0.001,\n    \"alpha\": 1,\n    \"q_low\": 1e-06,\n    \"low_marginal_mass\": 0.001000999,\n    \"first_midpoint\": 0.041666666666666664,\n    \"low_grid_sites\": 0,\n    \"classification\": \"parameter; increasing beta, or resolving lattice more finely, permits samples; no retention guarantee claimed\"\n  },\n  \"uniform_identity_probe\": {\n    \"uniform_rect\": [\n      0,\n      12,\n      0,\n      12\n    ],\n    \"F_inv_midpoint_first\": 0.5,\n    \"F_inv_midpoint_last\": 11.500000000000002,\n    \"F_inv_F_roundtrip\": 1.1102230246251565e-16,\n    \"classification\": \"forced algebraic check, no tracking evidence\"\n  }\n}",
+            "raw_results_path": "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\.quality\\coherence\\raw_trace.json"
+          },
+          "computed_quantities": [
+            {
+              "quantity": "q",
+              "value": [
+                0.55,
+                0.44999999999999996
+              ],
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "marginals",
+              "value": [
+                [
+                  0.0,
+                  4.0,
+                  0.143875,
+                  0
+                ],
+                [
+                  4.0,
+                  8.0,
+                  0.007499999999999999,
+                  0.5755
+                ],
+                [
+                  8.0,
+                  12.0,
+                  0.09862499999999999,
+                  0.6055
+                ]
+              ],
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "attack_first",
+              "value": {
+                "synthetic_center_plus_offset": [
+                  0.5,
+                  0.5
+                ],
+                "synthetic_size": [
+                  0.2,
+                  0.2
+                ],
+                "canvas_corners": [
+                  0.4,
+                  0.6,
+                  0.4,
+                  0.6
+                ],
+                "correct_image_corners": [
+                  2.780191138140747,
+                  7.266666666666662,
+                  2.780191138140747,
+                  7.266666666666662
+                ],
+                "correct_image_width": 4.486475528525915,
+                "incorrect_affine_width": 2.4000000000000004,
+                "incorrect_center_mapped_then_affine_size_box": [
+                  2.2752389226759338,
+                  4.675238922675934,
+                  2.2752389226759338,
+                  4.675238922675934
+                ],
+                "note": "The written corner-first rule uses correct_image_corners. Learned head outputs are inputs, never predictions."
+              },
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "main",
+              "value": {
+                "weights": [
+                  [
+                    0.1,
+                    [
+                      0.0,
+                      4.0,
+                      0.0,
+                      4.0
+                    ]
+                  ],
+                  [
+                    0.08999999999999998,
+                    [
+                      0.0,
+                      12.0,
+                      0.0,
+                      12.0
+                    ]
+                  ],
+                  [
+                    0.44550000000000006,
+                    [
+                      0.0,
+                      4.0,
+                      0.0,
+                      4.0
+                    ]
+                  ],
+                  [
+                    0.3645,
+                    [
+                      8.0,
+                      12.0,
+                      8.0,
+                      12.0
+                    ]
+                  ]
+                ],
+                "x": [
+                  0.2896032435563278,
+                  0.8688097306689835,
+                  1.4480162177816391,
+                  2.027222704894295,
+                  2.6064291920069502,
+                  3.185635679119606,
+                  3.7648421662322615,
+                  8.197718631178708,
+                  9.042670046472328,
+                  9.887621461765947,
+                  10.73257287705957,
+                  11.57752429235319
+                ],
+                "y": [
+                  0.2896032435563278,
+                  0.8688097306689835,
+                  1.4480162177816391,
+                  2.027222704894295,
+                  2.6064291920069502,
+                  3.185635679119606,
+                  3.7648421662322615,
+                  8.197718631178708,
+                  9.042670046472328,
+                  9.887621461765947,
+                  10.73257287705957,
+                  11.57752429235319
+                ],
+                "counts": {
+                  "low": 49,
+                  "high": 25,
+                  "other": 70
+                },
+                "tokens": 144,
+                "roundtrip": 1.1102230246251565e-16
+              },
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "raster",
+              "value": {
+                "shape": [
+                  12,
+                  12,
+                  3
+                ],
+                "first": [
+                  0.024133603629693984,
+                  0.024133603629693984,
+                  0.024133603629693984
+                ],
+                "last": [
+                  0.9647936910294325,
+                  0.9647936910294325,
+                  0.9647936910294325
+                ],
+                "antialias_spacing": [
+                  0.5792064871126557,
+                  0.5792064871126557,
+                  0.5792064871126558,
+                  0.5792064871126555,
+                  0.5792064871126554,
+                  0.5792064871126557,
+                  2.5060414760295506,
+                  2.638913940120033,
+                  0.84495141529362,
+                  0.8449514152936208,
+                  0.8449514152936208,
+                  0.84495141529362
+                ]
+              },
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "feedback",
+              "value": {
+                "synthetic_decoded_boxes": [
+                  [
+                    0.6950477845351868,
+                    2.0851433536055604,
+                    0.6950477845351868,
+                    2.0851433536055604
+                  ],
+                  [
+                    8.958174904942965,
+                    10.986058301647656,
+                    8.958174904942965,
+                    10.986058301647656
+                  ]
+                ],
+                "next_native_C": [
+                  [
+                    0.0,
+                    3.3900955690703736,
+                    0.0,
+                    3.3900955690703736
+                  ],
+                  [
+                    7.97211660329531,
+                    11.97211660329531,
+                    7.97211660329531,
+                    11.97211660329531
+                  ]
+                ],
+                "next": {
+                  "weights": [
+                    [
+                      0.1,
+                      [
+                        0.0,
+                        3.3900955690703736,
+                        0.0,
+                        3.3900955690703736
+                      ]
+                    ],
+                    [
+                      0.08999999999999998,
+                      [
+                        0.0,
+                        12.0,
+                        0.0,
+                        12.0
+                      ]
+                    ],
+                    [
+                      0.6075,
+                      [
+                        0.0,
+                        3.3900955690703736,
+                        0.0,
+                        3.3900955690703736
+                      ]
+                    ],
+                    [
+                      0.2025,
+                      [
+                        7.97211660329531,
+                        11.97211660329531,
+                        7.97211660329531,
+                        11.97211660329531
+                      ]
+                    ]
+                  ],
+                  "x": [
+                    0.19272619149930306,
+                    0.5781785744979092,
+                    0.9636309574965155,
+                    1.3490833404951217,
+                    1.7345357234937278,
+                    2.119988106492334,
+                    2.50544048949094,
+                    2.8908928724895464,
+                    3.2763452554881525,
+                    8.391485070253621,
+                    9.825176826526024,
+                    11.258868582798426
+                  ],
+                  "y": [
+                    0.19272619149930306,
+                    0.5781785744979092,
+                    0.9636309574965155,
+                    1.3490833404951217,
+                    1.7345357234937278,
+                    2.119988106492334,
+                    2.50544048949094,
+                    2.8908928724895464,
+                    3.2763452554881525,
+                    8.391485070253621,
+                    9.825176826526024,
+                    11.258868582798426
+                  ],
+                  "counts": {
+                    "low": 81,
+                    "high": 9,
+                    "other": 54
+                  },
+                  "tokens": 144,
+                  "roundtrip": 1.1102230246251565e-16
+                }
+              },
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "control",
+              "value": {
+                "weights": [
+                  [
+                    0.1,
+                    [
+                      0.0,
+                      4.0,
+                      0.0,
+                      4.0
+                    ]
+                  ],
+                  [
+                    0.08999999999999998,
+                    [
+                      0.0,
+                      12.0,
+                      0.0,
+                      12.0
+                    ]
+                  ],
+                  [
+                    0.3645,
+                    [
+                      0.0,
+                      4.0,
+                      0.0,
+                      4.0
+                    ]
+                  ],
+                  [
+                    0.44550000000000006,
+                    [
+                      8.0,
+                      12.0,
+                      8.0,
+                      12.0
+                    ]
+                  ]
+                ],
+                "x": [
+                  0.33704078193461406,
+                  1.0111223458038423,
+                  1.6852039096730704,
+                  2.359285473542299,
+                  3.033367037411527,
+                  3.707448601280755,
+                  8.14440939362075,
+                  8.845425867507887,
+                  9.546442341395023,
+                  10.247458815282158,
+                  10.948475289169295,
+                  11.649491763056432
+                ],
+                "y": [
+                  0.33704078193461406,
+                  1.0111223458038423,
+                  1.6852039096730704,
+                  2.359285473542299,
+                  3.033367037411527,
+                  3.707448601280755,
+                  8.14440939362075,
+                  8.845425867507887,
+                  9.546442341395023,
+                  10.247458815282158,
+                  10.948475289169295,
+                  11.649491763056432
+                ],
+                "counts": {
+                  "low": 36,
+                  "high": 36,
+                  "other": 72
+                },
+                "tokens": 144,
+                "roundtrip": 1.1102230246251565e-16
+              },
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "declared_naive_uniform_enlargement",
+              "value": {
+                "weights": [
+                  [
+                    1.0,
+                    [
+                      0.0,
+                      12.0,
+                      0.0,
+                      12.0
+                    ]
+                  ]
+                ],
+                "x": [
+                  0.5,
+                  1.5,
+                  2.5000000000000004,
+                  3.5000000000000004,
+                  4.5,
+                  5.5,
+                  6.5,
+                  7.5,
+                  8.500000000000002,
+                  9.5,
+                  10.5,
+                  11.500000000000002
+                ],
+                "y": [
+                  0.5,
+                  1.5,
+                  2.5000000000000004,
+                  3.5000000000000004,
+                  4.5,
+                  5.5,
+                  6.5,
+                  7.5,
+                  8.500000000000002,
+                  9.5,
+                  10.5,
+                  11.500000000000002
+                ],
+                "counts": {
+                  "low": 16,
+                  "high": 16,
+                  "other": 112
+                },
+                "tokens": 144,
+                "roundtrip": 1.1102230246251565e-16
+              },
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "product_joint_mode_mass",
+              "value": 0.15563024999999997,
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "p_joint_mode_mass",
+              "value": 0.3745,
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            },
+            {
+              "quantity": "product_cross_mass",
+              "value": 0.45406950000000007,
+              "arithmetic": "Executed in embedded stdlib code; no model inference."
+            }
+          ],
+          "anomalies": [
+            {
+              "anomaly": "Product marginal high-region mass .15563025 differs from mixture high-region mass .3745; acknowledged loss of joint dependence.",
+              "kind": "structural",
+              "why": "Product construction discards dependence, but the displayed size is instance-contingent and is not an impossibility of the empirical claim.",
+              "contradicts_claim": null
+            },
+            {
+              "anomaly": "Discontinuous generalized inverse at alpha=1; corner bounds compute but filled-point-set preservation fails under that reading.",
+              "kind": "instance_contingent",
+              "why": "Depends on admissible alpha/support regime; main alpha=.9 has continuous map.",
+              "contradicts_claim": "Separable monotone maps intentionally make image rectangles remain rectangles under inverse mapping"
+            }
+          ],
+          "forced_results_notice": "Round-trip identity and fixed shape are construction checks, not evidence of tracking quality. Asymmetric versus tied control shows density changes can genuinely vary. No synthetic AUC or training results exist.",
+          "untested_premises": [
+            "Actual native source interfaces and CENTER pinning",
+            "Frozen V1 usefulness on warped pixels",
+            "Response scores predict useful spatial allocation",
+            "Target-recovery and trajectory AUC benefit",
+            "Total latency/memory within user ceiling"
+          ]
+        },
+        "degenerate_probes": [
+          {
+            "probe": "empty_observed_cells",
+            "behavior": "{\"legal\": false, \"reason\": \"native grid has fixed positive cell count; softmax empty undefined\"}",
+            "finding": null
+          },
+          {
+            "probe": "zero_alpha",
+            "behavior": "{\"weights\": [[0.1, [0.0, 4.0, 0.0, 4.0]], [0.9, [0.0, 12.0, 0.0, 12.0]]], \"x\": [0.41666666666666663, 1.25, 2.0833333333333335, 2.9166666666666665, 3.75, 4.777777777777777, 5.888888888888888, 7.0, 8.11111111111111, 9.222222222222221, 10.333333333333332, 11.444444444444445], \"y\": [0.41666666666666663, 1.25, 2.0833333333333335, 2.9166666666666665, 3.75, 4.777777777777777, 5.888888888888888, 7.0, 8.11111111111111, 9.222222222222221, 10.333333333333332, 11.444444444444445], \"counts\": {\"low\": 25, \"high\": 16, \"other\": 103}, \"tokens\": 144, \"roundtrip\": 1.1102230246251565e-16}",
+            "finding": null
+          },
+          {
+            "probe": "all_ties",
+            "behavior": "{\"weights\": [[0.1, [0.0, 4.0, 0.0, 4.0]], [0.08999999999999998, [0.0, 12.0, 0.0, 12.0]], [0.405, [0.0, 4.0, 0.0, 4.0]], [0.405, [8.0, 12.0, 8.0, 12.0]]], \"x\": [0.3115264797507788, 0.9345794392523364, 1.557632398753894, 2.1806853582554515, 2.803738317757009, 3.4267912772585665, 4.88888888888888, 8.551724137931034, 9.31800766283525, 10.084291187739463, 10.850574712643677, 11.616858237547893], \"y\": [0.3115264797507788, 0.9345794392523364, 1.557632398753894, 2.1806853582554515, 2.803738317757009, 3.4267912772585665, 4.88888888888888, 8.551724137931034, 9.31800766283525, 10.084291187739463, 10.850574712643677, 11.616858237547893], \"counts\": {\"low\": 36, \"high\": 25, \"other\": 83}, \"tokens\": 144, \"roundtrip\": 1.1102230246251565e-16}",
+            "finding": null
+          },
+          {
+            "probe": "single_cell",
+            "behavior": "{\"weights\": [[0.1, [0.0, 4.0, 0.0, 4.0]], [0.08999999999999998, [0.0, 12.0, 0.0, 12.0]], [0.81, [0.0, 4.0, 0.0, 4.0]]], \"x\": [0.17730496453900707, 0.5319148936170213, 0.8865248226950354, 1.2411347517730495, 1.5957446808510638, 1.9503546099290778, 2.304964539007092, 2.6595744680851063, 3.0141843971631204, 3.3687943262411344, 3.723404255319149, 6.444444444444442], \"y\": [0.17730496453900707, 0.5319148936170213, 0.8865248226950354, 1.2411347517730495, 1.5957446808510638, 1.9503546099290778, 2.304964539007092, 2.6595744680851063, 3.0141843971631204, 3.3687943262411344, 3.723404255319149, 6.444444444444442], \"counts\": {\"low\": 121, \"high\": 0, \"other\": 23}, \"tokens\": 144, \"roundtrip\": 1.1102230246251565e-16}",
+            "finding": null
+          },
+          {
+            "probe": "identical_rectangles",
+            "behavior": "{\"weights\": [[0.1, [0.0, 4.0, 0.0, 4.0]], [0.08999999999999998, [0.0, 4.0, 0.0, 4.0]], [0.405, [0.0, 4.0, 0.0, 4.0]], [0.405, [0.0, 4.0, 0.0, 4.0]]], \"x\": [0.16666666666666666, 0.5, 0.8333333333333334, 1.1666666666666667, 1.5, 1.8333333333333333, 2.1666666666666665, 2.5, 2.8333333333333335, 3.1666666666666665, 3.5, 3.8333333333333335], \"y\": [0.16666666666666666, 0.5, 0.8333333333333334, 1.1666666666666667, 1.5, 1.8333333333333333, 2.1666666666666665, 2.5, 2.8333333333333335, 3.1666666666666665, 3.5, 3.8333333333333335], \"counts\": {\"low\": 144, \"high\": 0, \"other\": 0}, \"tokens\": 144, \"roundtrip\": 1.1102230246251565e-16}",
+            "finding": null
+          },
+          {
+            "probe": "empty_clipped_component",
+            "behavior": "{\"weights\": [[0.12785149609895885, [0.0, 4.0, 0.0, 4.0]], [0.11506634648906294, [0.0, 12.0, 0.0, 12.0]], [0.7570821574119783, [0.0, 4.0, 0.0, 4.0]]], \"x\": [0.1805140624362954, 0.5415421873088861, 0.902570312181477, 1.2635984370540678, 1.6246265619266584, 1.9856546867992493, 2.34668281167184, 2.707710936544431, 3.068739061417022, 3.429767186289612, 3.7907953111622033, 7.654680840609418], \"y\": [0.1805140624362954, 0.5415421873088861, 0.902570312181477, 1.2635984370540678, 1.6246265619266584, 1.9856546867992493, 2.34668281167184, 2.707710936544431, 3.068739061417022, 3.429767186289612, 3.7907953111622033, 7.654680840609418], \"counts\": {\"low\": 121, \"high\": 0, \"other\": 23}, \"tokens\": 144, \"roundtrip\": 1.1102230246251565e-16}",
+            "finding": null
+          },
+          {
+            "probe": "alpha_one",
+            "behavior": "{\"weights\": [[0.1, [0.0, 4.0, 0.0, 4.0]], [0.675, [0.0, 4.0, 0.0, 4.0]], [0.225, [8.0, 12.0, 8.0, 12.0]]], \"x\": [0.2150537634408602, 0.6451612903225806, 1.075268817204301, 1.5053763440860215, 1.9354838709677418, 2.365591397849462, 2.7956989247311825, 3.225806451612903, 3.655913978494624, 8.296296296296296, 9.777777777777777, 11.25925925925926], \"y\": [0.2150537634408602, 0.6451612903225806, 1.075268817204301, 1.5053763440860215, 1.9354838709677418, 2.365591397849462, 2.7956989247311825, 3.225806451612903, 3.655913978494624, 8.296296296296296, 9.777777777777777, 11.25925925925926], \"counts\": {\"low\": 81, \"high\": 9, \"other\": 54}, \"tokens\": 144, \"roundtrip\": 1.1102230246251565e-16}",
+            "finding": null
+          },
+          {
+            "probe": "gap_boundary_quantiles",
+            "behavior": "{\"u\": [0.549999, 0.55, 0.5500010000000001], \"x\": [3.999992727272727, 4.0, 8.000008888888889]}",
+            "finding": "Conditional rectangle wording; parameter note, no blocking."
+          },
+          {
+            "probe": "no_finite_global_maximum",
+            "behavior": "{\"kappa\": \"finite per assignment but not universally bounded by a number in proposal; clipping bounds coordinates to image\", \"test_kappa\": 1000000, \"envelope\": [0.0, 12.0, 0.0, 12.0]}",
+            "finding": null
+          },
+          {
+            "probe": "endpoint_beta",
+            "behavior": "{\"beta_0_or_1_legal\": false}",
+            "finding": null
+          },
+          {
+            "probe": "all_components_empty",
+            "behavior": "{\"legal_under_native_nonempty_initialization\": false, \"rule\": \"omit and renormalize cannot define a density when no mass remains\"}",
+            "finding": null
+          },
+          {
+            "probe": "empty_renormalization_dual_reading",
+            "behavior": "{\"global_density_renorm\": {\"beta_weight\": 0.12785149609895885, \"q_surviving_weight\": 0.7570821574119782}, \"renorm_q_within_group\": {\"beta_weight\": 0.1, \"q_surviving_weight\": 0.81}, \"both_normalized\": true, \"reading\": \"global total matches primary trace mixture(); within-group variant is alternative reading only\"}",
+            "finding": null
+          },
+          {
+            "probe": "finite_resolution_probe",
+            "behavior": "{\"N\": 12, \"beta\": 0.001, \"alpha\": 1, \"q_low\": 1e-06, \"low_marginal_mass\": 0.001000999, \"first_midpoint\": 0.041666666666666664, \"low_grid_sites\": 0, \"classification\": \"parameter; increasing beta, or resolving lattice more finely, permits samples; no retention guarantee claimed\"}",
+            "finding": "parameter note only"
+          },
+          {
+            "probe": "uniform_identity_probe",
+            "behavior": "{\"uniform_rect\": [0, 12, 0, 12], \"F_inv_midpoint_first\": 0.5, \"F_inv_midpoint_last\": 11.500000000000002, \"F_inv_F_roundtrip\": 1.1102230246251565e-16, \"classification\": \"forced algebraic check, no tracking evidence\"}",
+            "finding": null
+          },
+          {
+            "probe": "tied_control",
+            "behavior": "{\"scores\": [0, 0], \"permutation_changes_q\": false, \"derivation\": \"softmax of tied scores remains (1/2,1/2); swapping association changes no density\", \"auc_no_op_if_all_other_inputs_fixed\": true}",
+            "finding": null
+          }
+        ],
+        "claim_step_map": [
+          {
+            "claim": "Keep native architecture, template, selector and one candidate forward",
+            "established_by": "S1,S5,S6",
+            "strength_grade": "conditional",
+            "assumptions_missing": [
+              "Native interfaces and pinned implementation available; unchanged input shape/patchification"
+            ],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "q is a heuristic over observed cells, not a calibrated full-frame posterior",
+            "established_by": "S3,S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Finite bounded support envelope and no future-frame input",
+            "established_by": "S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "beta protects native-centered sampling mass",
+            "established_by": "S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Inherited term retains evidence removed by immediate recentering",
+            "established_by": "S4,S5",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Search-token count does not change",
+            "established_by": "S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Separable monotone maps make image rectangles remain rectangles under inverse mapping",
+            "established_by": "S4,S5",
+            "strength_grade": "conditional",
+            "assumptions_missing": [
+              "Specify inverse direction and whether rectangle means bounding box or filled point-set; generalized inverse can jump when alpha=1 and marginal support is disconnected"
+            ],
+            "arbitration": "proof-obligations",
+            "measured": null
+          },
+          {
+            "claim": "Map native head predicted corners through W before image clipping",
+            "established_by": "S3,S5",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Product density can waste samples between diagonal modes",
+            "established_by": "S4",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Frozen V1 remains useful on bounded warped RGB",
+            "established_by": "S5,S8",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Preservation versus resolution may improve future recoverability in bounded envelope",
+            "established_by": "S8",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "No extra search forwards or appearance memory or particle identities",
+            "established_by": "S4,S5,S6",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Gap closure changes subsequent evidence through next RGB lattice",
+            "established_by": "S4,S5,S6",
+            "strength_grade": "established",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Ordinary enlargement may destroy detail at same token count",
+            "established_by": "S8",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          },
+          {
+            "claim": "Total latency/memory acceptable under one L20",
+            "established_by": "S7,S8",
+            "strength_grade": "empirical",
+            "assumptions_missing": [],
+            "arbitration": "argument",
+            "measured": null
+          }
+        ],
+        "naive_comparison": {
+          "declared_branch": "(i) false-premise",
+          "naive_version": "From anchor inputs current R and native winning C, take their axis-aligned union bounding rectangle and resize it uniformly; no dense-logit allocation or inverse-CDF machinery.",
+          "naive_fairness": "Same one raster and one frozen forward, identical tensor shape, checkpoint/template/frame availability and bounded image envelope; simpler because it removes softmax mixture and CDF allocation. No extra observations or passes. Derived independently from the union of spatial regions whose loss motivates the gap; it happens to coincide with the declared baseline.",
+          "declared_naive": {
+            "version": "Uniform rectangular enlargement containing previous and new native crop.",
+            "instance_behavior": {
+              "weights": [
+                [
+                  1.0,
+                  [
+                    0.0,
+                    12.0,
+                    0.0,
+                    12.0
+                  ]
+                ]
+              ],
+              "x": [
+                0.5,
+                1.5,
+                2.5000000000000004,
+                3.5000000000000004,
+                4.5,
+                5.5,
+                6.5,
+                7.5,
+                8.500000000000002,
+                9.5,
+                10.5,
+                11.500000000000002
+              ],
+              "y": [
+                0.5,
+                1.5,
+                2.5000000000000004,
+                3.5000000000000004,
+                4.5,
+                5.5,
+                6.5,
+                7.5,
+                8.500000000000002,
+                9.5,
+                10.5,
+                11.500000000000002
+              ],
+              "counts": {
+                "low": 16,
+                "high": 16,
+                "other": 112
+              },
+              "tokens": 144,
+              "roundtrip": 1.1102230246251565e-16
+            },
+            "agrees_with_constructed": "yes: both rectangles equal [0,12]^2 on this instance; native recentering included additionally, not used to replace the stronger enlargement comparator."
+          },
+          "instance_behavior": {
+            "naive": {
+              "uniform_counts": {
+                "low": 16,
+                "high": 16,
+                "other": 112
+              },
+              "supplemental_native_counts": {
+                "low": 144,
+                "high": 0,
+                "other": 0
+              }
+            },
+            "mechanism": {
+              "low": 49,
+              "high": 25,
+              "other": 70
+            },
+            "divergence": "At fixed 144 raster sites, low/high allocation is 49/25 versus uniform 16/16; high-mode count gains 9 sites, low-mode gains 33, while other sites fall 112 -> 70. This is sampling arithmetic only. Native recentering has 0 high sites.",
+            "kind": "instance_contingent"
+          },
+          "naive_kind": "alternative_design",
+          "identity": "differs",
+          "verdict": "confronts_obstacle",
+          "reasoning": "Extra mixture/CDF machinery changes the same-budget coverage/detail allocation on the two-mode instance. It demonstrates that obstacle is addressed geometrically, not that 25 versus 16 samples preserves recognizable targets or improves AUC; learned resolution/distortion premise remains untested.",
+          "depth_limitation": "No claim that uniform baseline actually loses recognition or that method wins tracking is supported by this synthetic trace."
+        },
+        "guarantee_attacks": [
+          {
+            "claim": "fixed token count",
+            "attack": "Compare raster sizes for all arms; all N*N=144 sites; actual native patchifier must stay fixed.",
+            "result": "Construction invariant, not equal latency."
+          },
+          {
+            "claim": "finite envelope / no future access",
+            "attack": "kappa=1e6 clipping; every sampled coordinate remains in frame, no future data argument present.",
+            "result": "Algebraically coordinate bounded; ordinary next raw frame is observation, not oracle."
+          },
+          {
+            "claim": "coordinate rectangles/corners",
+            "attack": "Nonlinear CENTER size plus alpha=1 gap probe.",
+            "result": "Corner-first decoder works; filled point-set wording conditional."
+          },
+          {
+            "claim": "native-centered mass",
+            "attack": "beta=.001 finite grid zero-site probe.",
+            "result": "Density share survives; retention is not guaranteed, consistent with candidate."
+          },
+          {
+            "claim": "support retention and useful recovery",
+            "attack": "Product cross-mode waste and second feedback score change reduce high count 25 -> 9.",
+            "result": "No guaranteed recovery claimed; empirical prediction is neither proved nor refuted."
+          }
+        ]
+      },
+      "unrepaired": [
+        {
+          "finding": "Separable marginal allocation loses joint multimodal dependence, already expressly acknowledged.",
+          "severity": "note",
+          "tag": "regime",
+          "source": "T2",
+          "derivation": "Actual induced density is px(x)py(y), not p(x,y). For disjoint diagonal rectangles with marginal masses a,b, cross mass is 2ab. Here high-mode mass in p is .3745 while its product-marginal mass is .15563025; cross-mode mass .4540695. These magnitudes depend on the illustrative assignment; this does not make the stated empirical tradeoff impossible.",
+          "executed_evidence": {
+            "main_counts": {
+              "low": 49,
+              "high": 25,
+              "other": 70
+            },
+            "p_high_mass": 0.3745,
+            "product_high_mass": 0.15563024999999997,
+            "cross_mass": 0.45406950000000007
+          },
+          "verbatim_step_quote": "their product density can waste samples between diagonally separated modes, which is an explicit limitation rather than a claimed optimal transport solution.",
+          "reading_dependence": "reading_robust",
+          "why_not_repaired": "Existing limitation, no redesign authorized.",
+          "structural_requirement": null
+        },
+        {
+          "finding": "Quantile inverses can jump on legal alpha=1 disjoint-candidate supports; exact filled-rectangle preservation depends on map direction.",
+          "severity": "note",
+          "tag": "parameter",
+          "source": "T3",
+          "derivation": "At alpha=1, beta=.1 and equal q, marginal mass .55 on [0,4] and .45 on [8,12] yields F^-1(.55)=4 but F^-1(.550001)=8.0000088889. W maps a canvas interval crossing .55 to two disjoint intervals, whose bounding box is still well defined. Image-to-canvas CDF images/preimages can retain rectangularity, so the wording has two defensible meanings. At main alpha=.9 with inherited full rectangle, marginals are positive throughout and W is continuous. Thus this is not impossibility for every admissible variable assignment.",
+          "executed_evidence": {
+            "u": [
+              0.549999,
+              0.55,
+              0.5500010000000001
+            ],
+            "x": [
+              3.999992727272727,
+              4.0,
+              8.000008888888889
+            ]
+          },
+          "verbatim_step_quote": "Separable monotone maps intentionally make image rectangles remain rectangles under inverse mapping, allowing the native head's predicted corner coordinates to be mapped back through W before native image-space clipping and reporting; their product density can waste samples between diagonally separated modes, which is an explicit limitation rather than a claimed optimal transport solution.",
+          "reading_dependence": "reading_dependent: filled image of a canvas rectangle under W; no contradiction under bounding-box or image-to-canvas reading",
+          "why_not_repaired": "Report wording suggestion only; corner decoder remains computable.",
+          "structural_requirement": null
+        },
+        {
+          "finding": "Empty-component renormalization has two defensible readings.",
+          "severity": "note",
+          "tag": "parameter",
+          "source": "T1",
+          "derivation": "Global normalization after dropping an empty q component changes beta .1 to .1278514961; normalizing surviving q within its group leaves beta .1. Both rules compute; main trace has no empty component so both yield identical results.",
+          "executed_evidence": {
+            "global_density_renorm": {
+              "beta_weight": 0.12785149609895885,
+              "q_surviving_weight": 0.7570821574119782
+            },
+            "renorm_q_within_group": {
+              "beta_weight": 0.1,
+              "q_surviving_weight": 0.81
+            },
+            "both_normalized": true,
+            "reading": "global total matches primary trace mixture(); within-group variant is alternative reading only"
+          },
+          "verbatim_step_quote": "Write U(A) for a normalized uniform pixel-area density on any nonempty clipped rectangle A, omit empty rectangles and renormalize",
+          "reading_dependence": "reading_dependent: global mixture versus within-group renormalization; T2/T5 main outcomes identical under both, empty probe differs",
+          "why_not_repaired": "Author must choose intended wording, not a structural failure.",
+          "structural_requirement": null
+        },
+        {
+          "finding": "Positive continuous native-centered density need not place a finite lattice site on that region.",
+          "severity": "note",
+          "tag": "parameter",
+          "source": "T3",
+          "derivation": "With beta=.001, alpha=1 and q_low=1e-6, native low marginal mass .001000999 lies below first midpoint .0416667, yielding zero low sites on a 12x12 grid. Main assignment beta=.1,alpha=.9 yields 49 low sites. Candidate already denies guaranteed target retention.",
+          "executed_evidence": {
+            "N": 12,
+            "beta": 0.001,
+            "alpha": 1,
+            "q_low": 1e-06,
+            "low_marginal_mass": 0.001000999,
+            "first_midpoint": 0.041666666666666664,
+            "low_grid_sites": 0,
+            "classification": "parameter; increasing beta, or resolving lattice more finely, permits samples; no retention guarantee claimed"
+          },
+          "verbatim_step_quote": "beta protects a share of native-centered sampling mass",
+          "reading_dependence": "reading_robust if density is distinguished from finite sites; would contradict only an unasserted finite-resolution guarantee",
+          "why_not_repaired": "Parameter selection and empirically stated resolution tradeoff, not structural.",
+          "structural_requirement": null
+        },
+        {
+          "finding": "Downstream AUC effect of permutation cannot be determined by synthetic rule execution.",
+          "severity": "note",
+          "tag": "instance_contingent",
+          "source": "T2b",
+          "derivation": "Permutation changes q-location association and lattice, but no function from lattice to learned head outputs or real-frame IoUs is available without the actual pinned network/data. Fabricating it would simulate performance. A tied-logit perturbation is an exact rule no-op and cannot have an effect if every downstream input and deterministic execution is fixed.",
+          "executed_evidence": {
+            "before": {
+              "low": 49,
+              "high": 25,
+              "other": 70
+            },
+            "after": {
+              "low": 36,
+              "high": 36,
+              "other": 72
+            },
+            "tied_control": {
+              "scores": [
+                0,
+                0
+              ],
+              "permutation_changes_q": false,
+              "derivation": "softmax of tied scores remains (1/2,1/2); swapping association changes no density",
+              "auc_no_op_if_all_other_inputs_fixed": true
+            }
+          },
+          "verbatim_step_quote": "permute the association between cell logits s_tj and box centers b_tj within each fork while keeping envelope, mixture weights, inherited mass, input shape and inference count fixed, and predict that the response-aware AUC benefit decreases",
+          "reading_dependence": "reading_robust",
+          "why_not_repaired": "Prediction correctly belongs to real falsification; not a method defect.",
+          "structural_requirement": null
+        }
+      ],
+      "previous_findings_status": [],
+      "suggested_repairs": [
+        {
+          "kind": "wording",
+          "op": "append_sentence",
+          "field": "core_mechanism",
+          "value": "Here rectangle decoding means mapping the two canvas-space corner endpoints on each axis through the generalized inverse CDF and reporting their axis-aligned image-space bounding box; when a marginal has a zero-density interval, that generalized inverse may jump, so the filled point-set image of a canvas rectangle need not be a filled image rectangle.",
+          "delta_summary": "Clarifies both defensible readings of rectangle preservation without changing corner-first CENTER decoding or imposing a new algorithm."
+        },
+        {
+          "kind": "definition",
+          "op": "append_sentence",
+          "field": "core_mechanism",
+          "value": "After dropping empty rectangles, renormalize all remaining weighted rectangle components together to total mass one; q retains its original cell softmax values before this final mixture normalization.",
+          "delta_summary": "Selects the global-density interpretation used by this trace; within-group normalization is also coherent but changes beta when components are dropped, so the author should select the intended reading."
+        }
+      ],
+      "applied_revisions": []
+    }
+  }
+}

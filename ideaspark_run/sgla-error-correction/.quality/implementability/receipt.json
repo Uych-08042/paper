@@ -1,0 +1,21 @@
+{
+  "contract_version": 2,
+  "request_id": "abfa4cb7-303d-4a01-80b9-b97dc1961357",
+  "spec_hash": "5d3826cea53bd3bcd8e9a3dbcd8016439ad86542cebdf37aaf9d905aa38253e5",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json": "2be7234b10e08337fe16ab9241d97e65132bb4e40a689d9844458d272e61b619",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase3_revise\\final_candidate.json": "99c1944cce4a2b5a308ac9d1ec7e6502fdf9c2020af8f7935706bd663fb7187d",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\mechanism_record.json": "96cd14d46776b932c41913af6dc28062cc63ef18f601084969e8a01763d91bcb",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json": "8a65ae8390e353c40c96d59b22d36216fbfe7e32e64659467e68d3773011ca82",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "52148eb9b0a82adad17e4ee98b8e20fc1069677b41b23bd93c780cbe2f521b14",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\fovea_prior_art.md": "bd417090f3015070598d0d453b9b820ddd7a8cda0df3e099d6e80ae9e65ba6a6",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\retrieval_bounds.md": "ea5659fe4fb18e8a9ed264215f6b50eaee93ca4d08b1d7c32a8f60e44c2d0152",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\runtime_differences.md": "72fdc9a875f895fa626ec68f8dee146a15532cb138071538891bac1fab8488d1",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\run_without_ss.py": "1e5a626a05182d5f5f4b059a904b7514d55ad032733cd00202f78b672a31d500",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\implementability_audit.txt": "521871e5323b24694fbf6c2bd6bc5d090e3b9b596dbb8260dcd1ce8fca1b06f6"
+  },
+  "outputs_sha256": {
+    "phase4/work/phase4_implementability.json": "cd63c1606eff3cdfd889bef3b401099be1a09dacd7a564f7d1d3f81d9458ad36",
+    "phase4/work/cost_assessment.json": "ebfcd2a8208b16b592ed1cddb15e7941f539d67a405d712c4cbb290545b4dce7"
+  }
+}

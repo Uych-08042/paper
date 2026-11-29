@@ -1,0 +1,44 @@
+[
+  {
+    "paper_id": "arxiv:2604.02654v1",
+    "title": "Drift-Resilient Temporal Priors for Visual Tracking",
+    "retrieved_via": "host_web",
+    "why": "User-required DTPTrack direct neighbor, absent from table. Its historical reliability calibration and synthesized temporal priors directly constrain novelty claims about suppressing accumulated prediction errors; must distinguish explicit correction from reliability-weighted memory. Recent 2026 title identified by search; runner must verify record and mechanism."
+  },
+  {
+    "paper_id": "openalex:W7239419946",
+    "title": "Learning Adaptive Two-Stream One-Stage Vision Transformers for Real-Time UAV Tracking",
+    "retrieved_via": "host_web",
+    "why": "User-required SGLATrackV2 direct neighbor and literal extension of chosen backbone. Search identifies this November 2026 title; selective appearance-token propagation and reorganized adaptive architecture could already cover an inexpensive temporal module. Bibliographic and mechanism verification required, since the title was surfaced by a secondary index."
+  },
+  {
+    "paper_id": "arxiv:2610.15929v1",
+    "title": "When Trackers Fail: VLM-Guided Verification and Recovery for Robust Video Object Segmentation",
+    "retrieved_via": "host_web",
+    "why": "Recent adjacent segmentation work explicitly separates failure verification from correction and recovery before propagation resumes. It could defeat a broad novelty claim based only on detecting drift and repairing state, even though its VLM resources and output modality differ. Search nomination only; runner must verify."
+  },
+  {
+    "paper_id": "arxiv:2609.39832v1",
+    "title": "P-SRM: Selective Recovery of Rejected Predictions in Visual Tracking",
+    "retrieved_via": "host_web",
+    "why": "Recent search hit explicitly targets verification and selective recovery of previously rejected predictions across trackers. This is load-bearing if the proposed mechanism reuses discarded alternatives or claims recovery beyond confidence gating. Search nomination only; runner must verify the title and actual task scope."
+  },
+  {
+    "paper_id": "arxiv:2104.00324v2",
+    "title": "STMTrack: Template-free Visual Tracking with Space-time Memory Networks",
+    "retrieved_via": "host_web",
+    "why": "Older exception required explicitly by user as a direct baseline: historical target information and pixel-level space-time memory already provide current-frame guidance. Needed to reject novelty based merely on storing history and attending to it."
+  },
+  {
+    "paper_id": "arxiv:2311.02072v2",
+    "title": "HIPTrack: Visual Tracking with Historical Prompts",
+    "retrieved_via": "host_web",
+    "why": "Older exception required explicitly by user as a direct baseline. Historical foreground masks and visual features supply plug-in prompts to an existing tracker; essential comparator for claims of historical correction without retraining the whole backbone."
+  },
+  {
+    "paper_id": "arxiv:2503.06625v1",
+    "title": "Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking",
+    "retrieved_via": "host_web",
+    "why": "Older exception because it is the literal native SGLATrack V1 backbone selected by the user and is absent from the supplied table. Its layer-similarity selection and efficiency rationale define which changes are inherited baseline behavior rather than new contributions."
+  }
+]

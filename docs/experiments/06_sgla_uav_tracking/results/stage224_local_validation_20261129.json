@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-29",
+  "stage": 224,
+  "status": "LOCAL_CPU_VALIDATION_SERVER_GPU_PENDING",
+  "tests": 4,
+  "seconds": 109.235,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "fixture": {
+    "real_repository_center": true,
+    "dimension": 8,
+    "search_grid": 4,
+    "synthetic_rgb": true,
+    "sources": 4,
+    "folds": 2,
+    "seeds": 2,
+    "trained_arms": 5,
+    "models": 20,
+    "workflow_optimizer_updates": 5120,
+    "synthetic_full_short_trajectories": 44,
+    "cuda_forbidden": true,
+    "zero_head_identity": true,
+    "same_initial_state_draws_capacity": true,
+    "visible_anchor_differs_from_edge_at_native_grid": true,
+    "gaussian_radius_matched": true,
+    "consistency_gradient_nonzero": true,
+    "frozen_native_unchanged": true,
+    "held_poison_does_not_change_fit_training": true,
+    "gt_not_in_inference": true,
+    "committed_model_reuse": true,
+    "artifact_tamper_rejected": true
+  },
+  "limitations": [
+    "Synthetic CPU geometry/sampler and small CENTER; not actual V1 pixel replay or UAV tracking gains.",
+    "CPU complete-workflow test substitutes partition scheduling with independent fresh runtimes; actual spawn replay is mandatory in server script, not claimed passed locally.",
+    "Physical Stage194/seven-source validation, real GPU training and418 complete OOF trajectories remain pending.",
+    "No independent confirmation sources opened; no GPU/server run or commit/push."
+  ],
+  "files": {
+    "tools/stage224_crop_model.py": "e9997c4afd81fbff2b2bfefaa735e300fe9cf7346f0f3d8e095d6721e8055960",
+    "tools/stage224_crop_common.py": "72d82f9bcfe2ba1c4abba1c7bbbb3c1a2b4dd20138deb1deef84d3d57286cdb6",
+    "tools/stage224_crop_experiment.py": "36390468ad2712b78893255923cddf2d9e7f98707b19019cfbdf9d82eb058599",
+    "tools/test_stage224_crop_factorial.py": "b9fee118696264ce782da3aef28b931ca7227c48a2f77ca5a9930524149d7a5d",
+    "tools/run_stage224_crop_factorial.sh": "7ff0c0e087c2096f53bd4e9267c5773de8fdaa2df01a9612032d1ceabec15b33",
+    "docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md": "f7edbfa02aa18ab530d49287268e1f43507500943c8e834a55f5110689b9cc3b"
+  }
+}

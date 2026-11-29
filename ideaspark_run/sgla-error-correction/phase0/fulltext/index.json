@@ -1,0 +1,182 @@
+{
+  "openalex:W4412444687": {
+    "file": "fulltext/openalex_W4412444687.md",
+    "title": "MambaEVT: Event Stream-Based Visual Object Tracking Using State Space Model",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6425,
+    "method_chars": 12406,
+    "warning": null
+  },
+  "arxiv:2503.06625v1": {
+    "file": "fulltext/arxiv_2503.06625v1.md",
+    "title": "Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 5567,
+    "method_chars": 10795,
+    "warning": null
+  },
+  "arxiv:2609.39832v1": {
+    "file": "fulltext/arxiv_2609.39832v1.md",
+    "title": "P-SRM: Selective Recovery of Rejected Predictions in Visual Tracking",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4902,
+    "method_chars": 6885,
+    "warning": null
+  },
+  "openalex:W7204607830": {
+    "file": "fulltext/openalex_W7204607830.md",
+    "title": "Object Tracking Algorithms for UAV",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 0,
+    "method_chars": 8,
+    "warning": null
+  },
+  "arxiv:2104.00324v2": {
+    "file": "fulltext/arxiv_2104.00324v2.md",
+    "title": "STMTrack: Template-free Visual Tracking with Space-time Memory Networks",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 5058,
+    "method_chars": 12226,
+    "warning": null
+  },
+  "openalex:W7151416410": {
+    "file": "fulltext/openalex_W7151416410.md",
+    "title": "Distractor-Aware Memory-Based Visual Object Tracking",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6981,
+    "method_chars": 8148,
+    "warning": null
+  },
+  "arxiv:2604.02654v1": {
+    "file": "fulltext/arxiv_2604.02654v1.md",
+    "title": "Drift-Resilient Temporal Priors for Visual Tracking",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 5576,
+    "method_chars": 7525,
+    "warning": null
+  },
+  "user_ref:title:https://github.com/GXNU-ZhongLab/SGLATrack/tree/main/SGLATrackV2": {
+    "file": "fulltext/user_ref_title_https___github.com_GXNU-ZhongLab_SGLATrack_tree_main_SGLATrackV2.md",
+    "title": "[user-supplied anchor] https://github.com/GXNU-ZhongLab/SGLATrack/tree/main/SGLATrackV2",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4413147546": {
+    "file": "fulltext/openalex_W4413147546.md",
+    "title": "A Distractor-Aware Memory for Visual Object Tracking with SAM2",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3933,
+    "method_chars": 6907,
+    "warning": null
+  },
+  "arxiv:2311.02072v2": {
+    "file": "fulltext/arxiv_2311.02072v2.md",
+    "title": "HIPTrack: Visual Tracking with Historical Prompts",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 4877,
+    "method_chars": 13254,
+    "warning": null
+  },
+  "openalex:W4409494140": {
+    "file": "fulltext/openalex_W4409494140.md",
+    "title": "UncTrack: Reliable Visual Object Tracking With Uncertainty-Aware Prototype Memory Network",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5883,
+    "method_chars": 16040,
+    "warning": null
+  },
+  "arxiv:2607.23669v1": {
+    "file": "fulltext/arxiv_2607.23669v1.md",
+    "title": "RRTrack: Robust and Recoverable Object 6D Pose Tracking for Dynamic Scenes",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6939,
+    "method_chars": 13286,
+    "warning": null
+  },
+  "arxiv:2611.32011v1": {
+    "file": "fulltext/arxiv_2611.32011v1.md",
+    "title": "Distractors are the Real Enemy: Visual Distraction Adversarial Perturbations on SAM2-Based Video Tracking and Segmentation",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4347,
+    "method_chars": 16293,
+    "warning": null
+  },
+  "arxiv:2607.26511v1": {
+    "file": "fulltext/arxiv_2607.26511v1.md",
+    "title": "Semantic-Aware Temporal Adaptation for UAV Anti-UAV Tracking",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4980,
+    "method_chars": 25119,
+    "warning": null
+  },
+  "arxiv:2611.27383v1": {
+    "file": "fulltext/arxiv_2611.27383v1.md",
+    "title": "PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4675,
+    "method_chars": 6780,
+    "warning": null
+  },
+  "openalex:W7123905231": {
+    "file": "fulltext/openalex_W7123905231.md",
+    "title": "SAMURAI: Motion-Aware Memory for Training-Free Visual Object Tracking With SAM 2",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1461,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7161554297": {
+    "file": "fulltext/openalex_W7161554297.md",
+    "title": "Tracker-LLM: Enhancing Visual Object Tracking via Bi-directional Chain-of-Thought Reasoning and Spatio-Temporal Memory",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1620,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7239419946": {
+    "file": "fulltext/openalex_W7239419946.md",
+    "title": "Learning Adaptive Two-Stream One-Stage Vision Transformers for Real-Time UAV Tracking",
+    "tier": "H",
+    "source_used": "failed",
+    "intro_chars": 2376,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7116843550": {
+    "file": "fulltext/openalex_W7116843550.md",
+    "title": "Occlusion-Resistant Visual Tracking for UAVs",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 706,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7165666838": {
+    "file": "fulltext/openalex_W7165666838.md",
+    "title": "Lightweight Transformer Target Tracking Algorithm Integrating Feature Enhancement",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1979,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  }
+}

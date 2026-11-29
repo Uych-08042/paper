@@ -1,0 +1,34 @@
+{
+  "contract_version": 2,
+  "request_id": "597afa78-5344-4be9-aa36-1d12e59ba6da",
+  "stage": "plain_derive",
+  "inputs": [
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\cost_assessment.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\phase4_implementability.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json"
+  ],
+  "outputs": [
+    "phase4/work/derive_map.json"
+  ],
+  "prompts": [
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\derive_plain.txt"
+  ],
+  "notes": "Audience: reader outside this subfield. Keep necessary explanations; no fixed short-card budget. Derive from this FINAL technical version only.",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json": "2be7234b10e08337fe16ab9241d97e65132bb4e40a689d9844458d272e61b619",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\cost_assessment.json": "ebfcd2a8208b16b592ed1cddb15e7941f539d67a405d712c4cbb290545b4dce7",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\phase4_implementability.json": "cd63c1606eff3cdfd889bef3b401099be1a09dacd7a564f7d1d3f81d9458ad36",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "52148eb9b0a82adad17e4ee98b8e20fc1069677b41b23bd93c780cbe2f521b14",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\derive_plain.txt": "652ee51daecb14dbf153ec8ee50c0bde105850ba78530b78125bec62e829b8ed"
+  },
+  "output_before": {
+    "phase4/work/derive_map.json": null
+  },
+  "candidate_digests": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\technical_expansion.json": "914beda0da90e230389fe1e61a385857e4af60d3e5b874dc565aea2d05ef6ab0",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\cost_assessment.json": "ac27fea8b2501bf6983b7ace3f62f647d2a83a63a2eee80785b0299f6c36a533",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase4\\work\\phase4_implementability.json": "87658d0cc4cdc0efe254685e9a88e76021a821aebd82ad59cbe07653d6a1090e",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "e7cfedbb53afd52d4c3b356212b319ef90e44181b5aa693756a28134fee96f3c"
+  }
+}

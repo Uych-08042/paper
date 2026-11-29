@@ -1,0 +1,14 @@
+{
+  "contract_version": 2,
+  "request_id": "7f454d25-499c-4d14-9411-b794ce4f4011",
+  "spec_hash": "9b1afb632d4ca5be386fc23f2b577829f8a9a68c3ba3603f245ab9824cd8c378",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_generate\\phase2_generate_output.json": "ebbc2eed4c3dcbe700d1d1d204425042464428a9d8daa0a698c8bee793064e45",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_select\\phase2_select_output.json": "8656d782a4ac4ff5c5dcd6a454b0336631e591bf31d406bbf16a750ab2b543a8",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "52148eb9b0a82adad17e4ee98b8e20fc1069677b41b23bd93c780cbe2f521b14",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\coherence_trace.txt": "2835ff7edcc6ca5182d350ea52c3e5433824f472ca27f33bdaa8a59c8964e5dc"
+  },
+  "outputs_sha256": {
+    "phase2_coherence/phase2_coherence_output.json": "16802eb40885a78b2200324888ec1f259b13c807a907f1abecf7e82f5dfcb197"
+  }
+}

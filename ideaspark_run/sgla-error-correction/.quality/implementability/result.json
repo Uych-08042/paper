@@ -1,0 +1,295 @@
+{
+  "request_id": "abfa4cb7-303d-4a01-80b9-b97dc1961357",
+  "artifacts": {
+    "phase4/work/phase4_implementability.json": {
+      "contract_version": 2,
+      "candidate_sha256": "babf83fec8755c6d01ee9c89d013232662e78d90e83286ec26a962232d4e94e1",
+      "reviewed_step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "trace_report": {
+        "formalized_procedure": [
+          {
+            "step": "S1",
+            "quoted": "Audit the actual SGLATrack V1 source, config and checkpoint for crop geometry C, padding, selector and cell tie rules, CENTER offsets/sizes and image-space update/clipping. Retain the fixed first-frame template, six shared prefix blocks and one independent candidate block with the native selector and CENTER head; initialize using the native observation, without replacing V1 by V2 or a guessed simulator.",
+            "consumes": [
+              "Native V1 source/config/checkpoint and existing initialization."
+            ],
+            "produces": [
+              "A version-bound replay and coordinate specification; unresolved native choices remain named variables for S7."
+            ],
+            "status": "stopped",
+            "note": "The canonical candidate names this prerequisite verbatim; its actual artifacts are absent. This is an external integration prerequisite, not an operation invented or dropped by the expansion.",
+            "unbound_defaults": [],
+            "stopped_reason": "The supplied inputs do not include a versioned native V1 source/config/checkpoint or audited replay specification.",
+            "source_present": "no",
+            "suggestion": "Obtain and pin the actual V1 artifacts, then audit crop, padding, selector, decoding, clipping and initialization; do not substitute V2 or guessed replay."
+          },
+          {
+            "step": "S2",
+            "quoted": "Implement a CPU reference path from weighted rectangles to marginal CDF tables, generalized-inverse lookup tables, native-shape RGB tensors and corner-endpoint decoding checks. Check identity/uniform rectangles and zero-density intervals before model comparisons; a canvas rectangle crossing an inverse jump is decoded to an image bounding box, without claiming its filled point-set image is a filled rectangle.",
+            "consumes": [
+              "Rectangle mixtures, native tensor dimensions and the coordinate conventions pinned in S1."
+            ],
+            "produces": [
+              "A reference mixture-to-raster and corner-to-image decoder with explicit degenerate-geometry checks."
+            ],
+            "status": "instantiated",
+            "note": "Written minimal geometric instance only: unit frame, equal half-size diagonal rectangles, an inherited full-frame rectangle and a 4-by-4 illustrative raster. A uniform single rectangle gives an affine inverse; a two-component disconnected mixture permits jumps while endpoint bounding boxes remain defined. Native parity and RGB filtering are not executed or certified.",
+            "unbound_defaults": [
+              {
+                "parameter": "Raster-site and CDF-breakpoint conventions",
+                "basis": "Native tensor dimensions are inherited; site placement and generalized-inverse endpoint handling need a reproducible numerical convention.",
+                "suggestion": "Document a consistent pixel-center convention and one-sided CDF-breakpoint handling; verify uniform/native parity after S1."
+              }
+            ]
+          },
+          {
+            "step": "S3",
+            "quoted": "At the native-initialized frame, capture every native search-grid cell's scalar classification logit s_tj and box, map its decoded canvas corner endpoints through the current W_t, and retain the used support R_t spanned by that map. Apply the pinned native winner and deterministic tie rule to obtain jstar; no annotation enters this online path.",
+            "consumes": [
+              "The current native-shape observation, W_t, frozen V1 dense CENTER outputs and pinned decoding/selection."
+            ],
+            "produces": [
+              "Image-coordinate boxes b_tj, logits s_tj, winner jstar and used support R_t for S4."
+            ],
+            "status": "stopped",
+            "note": "The input/output interface is defined: all current-cell logits and canvas corner boxes are consumed with the current map, producing image boxes and actual map span. Synthetic logits cannot certify extraction from V1.",
+            "unbound_defaults": [],
+            "stopped_reason": "No actual native dense CENTER tensor, source-pinned decoding/selection or initialized replay is supplied.",
+            "source_present": "no",
+            "suggestion": "After S1, expose existing dense outputs and deterministic winner selection, map all cell corners using the map that produced the input, and retain its span."
+          },
+          {
+            "step": "S4",
+            "quoted": "Use C_star=C(b_tjstar); expand it about its center by finite κ ≥ 1 and clip to the image to obtain E_t. Clip inherited R_t and each native response rectangle C(b_tj) to E_t. With τ>0 form q_tj from the cell softmax, then combine β native-centered uniform density, (1−β)(1−α) inherited density and (1−β)αq_tj response densities, where α ∈ [0,1] and β ∈ (0,1). Drop empty weighted components and globally normalize all survivors while retaining the original q before this last normalization. Compute marginal CDFs and their generalized inverses to obtain W_{t+1} at the native lattice dimensions; all parameter choices come from S7's grouped development procedure.",
+            "consumes": [
+              "S3's decoded boxes, logits and used support, native C, and grouped-development-selected α, β, τ and κ."
+            ],
+            "produces": [
+              "Globally normalized p_t, finite envelope E_t, marginal CDF tables and next-frame map W_{t+1}."
+            ],
+            "status": "instantiated",
+            "note": "Written illustrative assignment: unit frame and inherited support; native lower-left half-square and competing upper-right half-square; α=.5, β=.2, τ=1, κ=3, logits (ln 3,0). The clipped expanded native envelope is the unit frame. Raw component masses in native/inherited/first-response/second-response order are .2,.4,.3,.1; none is empty. Piecewise marginal CDFs and generalized inverses are specified mathematical operations. No sampler or V1 execution is claimed.",
+            "unbound_defaults": [
+              {
+                "parameter": "α, β, τ, κ",
+                "basis": "Canonical candidate explicitly declares ranges and grouped development selection; absent numerical values are implementation choices.",
+                "suggestion": "Use legal illustrative values only for geometry checks; select the actual values on source-disjoint development folds in S7."
+              }
+            ]
+          },
+          {
+            "step": "S5",
+            "quoted": "Rasterize the next raw RGB frame through W_{t+1} at the unchanged native search tensor dimensions, using bilinear interpolation and antialiasing footprints determined by neighboring lattice coordinates. Run the unchanged six-prefix-plus-one-candidate V1 once on this tensor, then map predicted corner endpoints through the map used for that input and report their image-space axis-aligned bounding boxes before native clipping/reporting. A generalized inverse may jump across zero-density intervals; use its endpoint bounding box rather than an assumed filled-rectangle image.",
+            "consumes": [
+              "The next raw frame, W_{t+1}, pinned fixed template and frozen V1 interface."
+            ],
+            "produces": [
+              "One native-shape tensor, V1 dense outputs and image-space decoded boxes; preprocessing adds work despite unchanged network-forward count."
+            ],
+            "status": "stopped",
+            "note": "The RGB-to-network-to-image-box operation is defined, including neighboring-coordinate footprints and endpoint decoding. Actual filtering, network robustness and runtime are unmeasured; unchanged tensor shape alone cannot establish latency or memory.",
+            "unbound_defaults": [
+              {
+                "parameter": "Antialiasing kernel and footprint discretization",
+                "basis": "The source specifies bilinear interpolation and footprints determined by neighboring lattice coordinates, without a complete filtering kernel or quadrature rule.",
+                "suggestion": "Pin footprint boundaries, filter weighting, boundary extension and numerical integration; verify identity/native parity and profile preprocessing."
+              }
+            ],
+            "stopped_reason": "The source-pinned native network/checkpoint, actual next RGB frame and verified native coordinate interface are unavailable in the supplied inputs.",
+            "source_present": "no",
+            "suggestion": "Complete S1-S3, specify the filtering implementation, then have the user profile one frozen native versus warped inference path."
+          },
+          {
+            "step": "S6",
+            "quoted": "Feed decoded image boxes, dense logits and the support actually used for the new tensor back into S4 on each subsequent frame, keeping the first-frame template and native selector. Recompute the lattice without appearance memory, retained particle identities, extra search forwards or future-frame access; record effective pixel spacing and wall time with the outputs.",
+            "consumes": [
+              "S5's boxes/logits and used support, followed by subsequent raw frames as they arrive."
+            ],
+            "produces": [
+              "A closed-loop warped-observation trajectory with image predictions, spacing and wall-time records."
+            ],
+            "status": "stopped",
+            "note": "The recurrence is fully named: current image boxes, logits and used support feed the same S4 rule; no undefined state update or additional online component is needed. A real closed-loop trajectory is not instantiated.",
+            "unbound_defaults": [],
+            "stopped_reason": "No actual S5 outputs or accessible subsequent native video replay are supplied.",
+            "source_present": "no",
+            "suggestion": "Use actual successive S5 outputs and each used map span; preserve the first template and native selector, and record spacing and total wall time."
+          },
+          {
+            "step": "S7",
+            "quoted": "Choose admissible α ∈ [0,1], β ∈ (0,1), τ>0 and finite κ ≥ 1 only on grouped development trajectories, requiring finite envelopes and acceptable measured latency/memory relative to native V1. Name each unpinned native setting as a variable with a bounded admissible set; dependent claims must survive that set until source pinning resolves it. The user-run resource profile, rather than unchanged forward count, determines admissibility under the retained single-L20 ceiling; campaign scale and GPU-days remain unmeasured.",
+            "consumes": [
+              "Grouped development trajectories, native replay settings and native-versus-warped latency/memory profiles."
+            ],
+            "produces": [
+              "A development-selected admissible variable set and resource evidence or explicit unresolved prerequisites, with independent confirmation sources sealed."
+            ],
+            "status": "stopped",
+            "note": "The parameter domains and resource procedure exist in the canonical candidate and were retained in the expansion. Missing profiles are empirical obligations, not an undefined admissibility operation or an excuse to shrink the falsification.",
+            "unbound_defaults": [
+              {
+                "parameter": "Development grid and resource acceptability thresholds",
+                "basis": "Ranges and development-only selection are explicit, but the bounded grids and acceptable latency/memory limits remain to be fixed.",
+                "suggestion": "Declare bounded grids, grouped folds, selection rule and measured latency/memory limits before comparisons; preserve the ceiling and all committed arms."
+              }
+            ],
+            "stopped_reason": "Accessible grouped annotated development trajectories and user-run native-versus-warped latency/memory profiles are absent.",
+            "source_present": "no",
+            "suggestion": "Fix the finite development choices, obtain the user-run profiles, and report either admissible settings or unresolved resource evidence under the original ceiling."
+          },
+          {
+            "step": "S8",
+            "quoted": "On repeatedly consumed development source groups, fork actual native trajectories at development-defined ambiguous states with identical fork-frame reported boxes, video frames, initialization, template and checkpoint. Specify membership and continuation horizon H from source-disjoint development folds before running; bound H by available annotated continuation and check admissible horizons. Evaluate paired continuation success AUC—the mean across IoU thresholds of the fraction of annotated frames exceeding each threshold—and losses of native-successful continuations. Retain native/identity sampling, matched-envelope uniform enlargement, center-only foveation and an offline annotation-centered density upper bound. Permute the logit-to-box associations within each fork while holding envelope, mixture weights, inherited mass, input shape and inference count fixed; the prediction is reduced downstream AUC benefit. Also compare source-faithful FOVEA-style previous-prediction temporal KDE with reflected Gaussian attraction and a map-only arm using the candidate's entire p_t mixture in that attraction map. Pin that adaptation/source implementation before comparison, match E_t, native canvas, inference count and development tuning opportunities, choose positive KDE bandwidth h and attraction scale σ on the same grouped development trajectories, and report preprocessing latency rather than assume equal cost. The desired result improves paired continuation AUC over native and uniform enlargement without compensating loss of native recoveries; reject the mechanism claim if permutation or generic foveation retains the effect, uniform enlargement explains it, or warped sampling consistently damages native recoveries. If FOVEA-style or same-density attraction retains the effect, claim no method advance over prediction-guided foveation.",
+            "consumes": [
+              "S1-S7's replay/sampler, development-native fork states and annotated continuations; source-pinned comparator implementations and grouped development choices."
+            ],
+            "produces": [
+              "Paired AUC and native-recovery comparisons, regime-specific failures and total latency evidence; actual V1 tracking efficacy remains untested until these runs occur, with independent confirmation sources sealed."
+            ],
+            "status": "stopped",
+            "note": "Every committed comparison is retained: candidate, native, uniform enlargement, center-only, offline oracle, permutation, temporal-KDE/reflected-attraction and same-density attraction. The AUC/recovery mechanism claim remains empirical. Comparator adaptation and operational outcome choices are implementation work; there is no newly undefined candidate sampling operation.",
+            "unbound_defaults": [
+              {
+                "parameter": "Fork definition, H, AUC threshold grid and native-success/recovery rule",
+                "basis": "The candidate intentionally delegates ambiguous-state membership and bounded horizons to development; the native-recovery loss outcome needs an operational rule.",
+                "suggestion": "Predefine these choices on source-disjoint development folds, including recovery success and compensation criteria, before evaluating outcomes."
+              },
+              {
+                "parameter": "Comparator implementation and tuning",
+                "basis": "The source names every arm, matching constraints, positive h and σ, and source pinning, but no adapted FOVEA implementation is supplied.",
+                "suggestion": "Pin the source-faithful KDE/reflected-attraction adaptation, center-only and offline oracle constructions, with matched interfaces and development tuning opportunities."
+              }
+            ],
+            "stopped_reason": "Actual native fork states, annotated continuations, replay outputs and pinned adapted comparator implementations are not supplied.",
+            "source_present": "no",
+            "suggestion": "Pin all evaluation implementations and predeclare membership/horizons/outcome rules, then perform the development-only paired comparisons after user-run resource validation; keep confirmation sources sealed."
+          }
+        ],
+        "dry_run": {
+          "instance": "Unexecuted written geometry instance, unrelated to measured V1 performance: unit frame; inherited full-frame support; native and competing crops are the lower-left and upper-right half-squares; α=.5, β=.2, τ=1, κ=3; logits (ln 3,0); illustrative raster 4-by-4. These are illustrative legal choices, not native tensor dimensions or tuned settings.",
+          "execution": {
+            "mode": "unexecuted",
+            "reason": "idea depth",
+            "script": null,
+            "output": null
+          },
+          "computed_quantities": [],
+          "anomalies": []
+        },
+        "negative_control": {
+          "executed": false,
+          "moved_outcome": null,
+          "evidence": "Idea depth: no paired trajectory outcome was executed. The source requires permuting logit-to-box associations while freezing the original envelope, mixture weights, inherited mass, tensor shape and forward count. A changed quantile lattice alone would not establish the predicted reduction in downstream AUC benefit."
+        },
+        "degenerate_probes": [
+          {
+            "probe": "α=0",
+            "behavior": "The response term vanishes, so within-fork response permutation has no effect.",
+            "finding": "Legal parameter degeneracy; no universal permutation sensitivity is claimed. Report it when interpreting development selection."
+          },
+          {
+            "probe": "κ=1",
+            "behavior": "Inherited support is clipped to the native envelope and cannot retain support outside that envelope.",
+            "finding": "Explicit source limitation; no recovery outside the envelope is claimed."
+          },
+          {
+            "probe": "Empty response rectangle",
+            "behavior": "Drop its weighted component, retain the original cell softmax values, then normalize all surviving components globally.",
+            "finding": "Specified in both current candidate and expansion; the stale pre-revision ambiguity is resolved."
+          },
+          {
+            "probe": "Disconnected marginal support and finite raster",
+            "behavior": "Generalized inverses can jump and positive density may receive no finite raster sites; endpoint bounding boxes remain defined.",
+            "finding": "Explicitly acknowledged limitations, not contradicted guarantees."
+          },
+          {
+            "probe": "Diagonal modes",
+            "behavior": "A separable raster follows the product of marginals and can allocate sites to cross-mode regions.",
+            "finding": "Joint dependence loss is expressly acknowledged; no optimality claim is made."
+          }
+        ],
+        "claim_step_map": [
+          {
+            "claim": "The specified bounded inherited-support/dense-response mixture with marginal quantile sampling may improve paired continuation success AUC under frozen SGLATrack V1 at an identical fork-frame reported box and unchanged search-forward count, while preserving native recoveries; a method advance requires surviving matched prediction-guided FOVEA-style and same-density attraction controls.",
+            "established_by": "S1,S3,S4,S5,S6,S7,S8",
+            "strength_grade": "empirical"
+          },
+          {
+            "claim": "At the native tensor shape, the sampler changes the actual next-frame RGB evidence consumed by V1 while retaining its fixed template, selector and CENTER head.",
+            "established_by": "S1,S3,S4,S5,S6",
+            "strength_grade": "conditional"
+          },
+          {
+            "claim": "The mixture assigns density to native-centered, inherited and dense-response rectangles inside a finite envelope, without guaranteeing target sampling or adequate detail on the finite lattice.",
+            "established_by": "S2,S4",
+            "strength_grade": "conditional"
+          },
+          {
+            "claim": "Whether that particular mixture/map improves downstream recovery beyond existing prediction-guided foveation remains an empirical question tested by paired continuations and the committed comparator arms.",
+            "established_by": "S7,S8",
+            "strength_grade": "empirical"
+          }
+        ],
+        "naive_comparison": {
+          "verdict": "confronts_obstacle",
+          "reasoning": "The fixed-size allocation directly addresses the coverage/detail tradeoff and retains matched-envelope uniform enlargement as a necessary comparator. Written nonuniform geometry does not establish an advantage over uniform enlargement, FOVEA-style prediction-guided attraction or the same-density attraction arm; only S8 can assess that."
+        }
+      },
+      "underspecified_points": [
+        {
+          "step_id": "S2",
+          "kind": "implementation_choice",
+          "hole": "Numerical raster-site and generalized-inverse breakpoint conventions need pinning.",
+          "evidence": "The candidate specifies native dimensions and generalized inverses but leaves discrete site placement and endpoint numerics to implementation.",
+          "suggestion": "Document a consistent pixel-center convention and one-sided CDF-breakpoint handling; verify uniform/native parity after S1."
+        },
+        {
+          "step_id": "S5",
+          "kind": "implementation_choice",
+          "hole": "Neighbor-derived antialiasing footprints do not yet specify a reproducible filter kernel and integration rule.",
+          "evidence": "Canonical `core_mechanism` states: “bilinear interpolation and antialiasing footprints determined by neighboring lattice coordinates”. This specifies the dependency, with filter details still open; it is present in the expansion.",
+          "suggestion": "Pin footprint boundaries, filter weighting, boundary extension and numerical integration; verify identity/native parity and profile preprocessing."
+        },
+        {
+          "step_id": "S7",
+          "kind": "implementation_choice",
+          "hole": "Bounded development grids, selection rule and latency/memory acceptability thresholds remain to be declared.",
+          "evidence": "Canonical step 7 requires “acceptable measured latency/memory relative to native V1”; it does not supply numerical acceptance thresholds or a completed profile.",
+          "suggestion": "Declare bounded grids, grouped folds, selection rule and measured latency/memory limits before comparisons; preserve the ceiling and all committed arms."
+        },
+        {
+          "step_id": "S8",
+          "kind": "implementation_choice",
+          "hole": "Fork membership, horizons, AUC threshold grid and native-success/recovery compensation rule need an operational protocol.",
+          "evidence": "Canonical falsification delegates “sample membership and continuation horizon H” to development specification and requires no compensating loss of previously successful recoveries. These are evaluation choices, not missing sampler operations.",
+          "suggestion": "Predefine these choices on source-disjoint development folds, including recovery success and compensation criteria, before evaluating outcomes."
+        },
+        {
+          "step_id": "S8",
+          "kind": "implementation_choice",
+          "hole": "The matched FOVEA adaptation and auxiliary comparator constructions require source pinning before comparison.",
+          "evidence": "Canonical falsification explicitly requires “the adaptation and source implementation are pinned before comparison”. The supplied FOVEA note identifies source operations but contains no executable V1 adaptation.",
+          "suggestion": "Pin the source-faithful KDE/reflected-attraction adaptation, center-only and offline oracle constructions, with matched interfaces and development tuning opportunities."
+        }
+      ]
+    },
+    "phase4/work/cost_assessment.json": {
+      "candidate_sha256": "babf83fec8755c6d01ee9c89d013232662e78d90e83286ec26a962232d4e94e1",
+      "user_budget": "USER-EXPLICIT CEILING: one NVIDIA L20, approximately 46 GiB; local CPU only; user operates the server; bounded prototype; no GPU training or server experiment authorized by this request",
+      "original_estimate": "USER CEILING retained: one NVIDIA L20, approximately 46 GiB, with local CPU work only and server operation by the user; no GPU training or remote experiment is authorized here. The initial deliverable is a CPU sampler/decoder and a frozen-V1 inference proposal, not a trained adapter; no paid model APIs or judges are needed (API cost zero). GPU-days G and full-prototype wall time are unmeasured variables to be obtained from a user-run native-versus-warped latency/memory profile before fixing campaign scale, and the allowable evaluation set is selected to fit that bounded single-L20 envelope; assigning an absolute GPU-day estimate without the native resolution/runtime would invent experimental arithmetic. Extra CPU resampling and antialiasing can reduce speed despite equal network forwards, so feasibility requires measured total latency and memory rather than an asserted equal-compute guarantee.",
+      "current_estimate": "GPU-days and full-prototype wall time unknown; paid API cost zero. Order of magnitude: one frozen native-sized V1 forward per evaluated frame per arm, with eight named arms including the candidate before development settings, folds, horizons and replay repetitions. Peak GPU-memory order is one native V1 inference instance if arms run sequentially, plus unmeasured preprocessing/buffer overhead; fit within approximately 46 GiB is not established.",
+      "status": "unknown",
+      "basis": "Campaign cost is driven by evaluated continuation frames multiplied by arm/settings/replay counts and measured per-frame native inference plus RGB resampling/antialiasing time. Dense-cell rectangle marginals, footprint filtering, image I/O and comparator preprocessing add CPU work despite unchanged network forwards. Frame counts, horizon schedule, grid sizes, native resolution/runtime and memory profiles are unavailable, so no defensible absolute GPU-day or wall-time number follows. The retained falsification requires all eight arms; none is removed or reduced to force affordability. No training, paid model API, GPU or server execution was performed or authorized by this audit.",
+      "change_reason": "The original estimate remains unknown and is retained verbatim. This audit names the full comparison-arm and preprocessing drivers; it does not change the single-L20 ceiling, experimental scope or authorization."
+    }
+  }
+}

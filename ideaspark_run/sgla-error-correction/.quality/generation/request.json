@@ -1,0 +1,45 @@
+{
+  "contract_version": 2,
+  "request_id": "d4a70ad0-71b1-40dc-b25e-3bf28209f400",
+  "stage": "generation",
+  "inputs": [
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase0\\user_query.txt",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase0\\lit_table.md",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_generate\\closest_abstracts.json",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\ideation-patterns",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\ideation-sub-patterns",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\cross_run.json"
+  ],
+  "outputs": [
+    "phase2_select/phase2_select_output.json",
+    "phase2_generate/phase2_generate_output.json"
+  ],
+  "prompts": [
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\ideate_select.txt",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\ideate_generate.txt"
+  ],
+  "notes": "Perform selection then generation in the SAME context. Include contract_version=2 in both. Pattern/reference files listed as inputs are evidence, not a composition quota. DEPTH=idea: state everything over named VARIABLES (symbol + selection rule or admissible range). Give a number only when the mechanism's definition fixes it or a cited paper measured it; no sample sizes, windows, thresholds, grid cells or budget arithmetic — those belong to an experiment not yet designed.",
+  "inputs_sha256": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json": "8a65ae8390e353c40c96d59b22d36216fbfe7e32e64659467e68d3773011ca82",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase0\\user_query.txt": "3f26206b22489968ee59068b8d219413786c73a2e889cb82a3a3fdd4e8744cb2",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase0\\lit_table.md": "1efc8eb39c79b90bd4d5e6b06f12a81f247799bf0d67ab5626e0ab78c0d6e32d",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase2_generate\\closest_abstracts.json": "776133c13b5290028a127a6112961a63b8e4a7bb822ed17f0e075fcf40584258",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "52148eb9b0a82adad17e4ee98b8e20fc1069677b41b23bd93c780cbe2f521b14",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\ideation-patterns": "08a93f7b367d5a256c3d62655b205dc238f443538f1e686c875e51d5a3685f86",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\ideation-sub-patterns": "e1c2c12319948cfcd1963eb08112c75ac6b2e0b9cc9166b6a1ea5dc5c97ee1dd",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\cross_run.json": "8b14122e9047c27a947917732d41575b69e3e0879f9567366ad3a6f7c6a7afd8",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\ideate_select.txt": "49f3bd14393fd2340f825d19019172a746788c7eee231b70e28e5bae7e3f0471",
+    "D:\\Users\\23920\\.codex\\skills\\idea_spark\\references\\system-prompts\\ideate_generate.txt": "09905263009538e91b3b3e1fe3b5cda243ef5b4102eea9682b8b0872c074aa98"
+  },
+  "output_before": {
+    "phase2_select/phase2_select_output.json": null,
+    "phase2_generate/phase2_generate_output.json": null
+  },
+  "candidate_digests": {
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\phase1\\phase1_output.json": "0268c76cc0033fc7eeaaf9a45c6ad9168ea1c697171842ea4a393351d1df060a",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\run_contract.json": "e7cfedbb53afd52d4c3b356212b319ef90e44181b5aa693756a28134fee96f3c",
+    "E:\\Program Files\\paper\\paper\\ideaspark_run\\sgla-error-correction\\context\\cross_run.json": "03f5b2a932cdf0987a8431947e1e0533447a5fece3b2f64ab84558fa2b3e7c6b"
+  }
+}

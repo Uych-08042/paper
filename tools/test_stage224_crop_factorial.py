@@ -1,0 +1,219 @@
+"""CPU synthetic images + actual repository CENTER; no CUDA or server claims."""
+import contextlib
+import copy
+import io
+from pathlib import Path
+import sys
+import tempfile
+from types import ModuleType, SimpleNamespace
+import unittest
+from unittest.mock import patch
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO/'tools'), str(REPO/'tracking')]
+import stage224_crop_experiment as run
+
+
+def sample_target(image, parent, factor, output_sz):
+    """Tiny synthetic sampler, integer geometry matched to sample_target.
+
+    Four-by-four output is for the small CPU fixture, not a V1 pixel replay.
+    """
+    import torch
+    side = int(np.ceil(np.sqrt(parent[2]*parent[3])*factor))
+    start = [round(parent[k]+parent[k+2]/2-side/2) for k in range(2)]
+    patch_image = np.zeros((side,side,3),np.float32)
+    lo = np.maximum(start,0); hi = np.minimum(np.asarray(start)+side,np.asarray(image.shape[:2])[::-1]-1)
+    if (hi>lo).all():
+        patch_image[lo[1]-start[1]:hi[1]-start[1],lo[0]-start[0]:hi[0]-start[0]] = image[lo[1]:hi[1],lo[0]:hi[0]]
+    small = torch.nn.functional.adaptive_avg_pool2d(torch.tensor(patch_image).permute(2,0,1)[None],(4,4))
+    return small, output_sz/side, None
+
+
+def native_fixture():
+    import torch
+    package = ModuleType('lib.models'); package.__path__ = [str(REPO/'lib/models')]
+    with patch.dict(sys.modules, {'lib.models':package}):
+        from lib.models.layers.head import CenterPredictor
+    torch.manual_seed(224)
+    backbone = torch.nn.Module()
+    backbone.blocks = torch.nn.ModuleList([torch.nn.Linear(8,8) for _ in range(12)])
+    backbone.MLP = torch.nn.Linear(20,6); backbone.norm = torch.nn.LayerNorm(8)
+    net = torch.nn.Module(); net.backbone = backbone; net.box_head = CenterPredictor(8,channel=16,feat_sz=4)
+    net.eval().requires_grad_(False)
+    class Tracker:
+        params = SimpleNamespace(search_factor=4.,search_size=256)
+        output_window = torch.ones(4,4)
+        def track(self,image):
+            return sample_target(image,self.state,self.params.search_factor,self.params.search_size)
+    tracker = Tracker()
+    rt = SimpleNamespace(torch=torch,net=net,backbone=backbone,tracker=tracker,identity=dict(embed_dim=8))
+    class Native:
+        def __init__(self):
+            self.rt = rt; self.initial = run.old.model_digest(net); self.handles = []
+        def initialize(self,image,box):
+            tracker.state = np.asarray(box,float); tracker.frame_id = 0
+        def assert_frozen(self):
+            if run.old.model_digest(net) != self.initial:
+                raise AssertionError('Frozen fixture changed')
+        def step(self,image,parent):
+            tracker.state = np.asarray(parent,float); tracker.frame_id += 1
+            patch_image,factor,_ = tracker.track(image)
+            with torch.no_grad():
+                grid = torch.linspace(-1,1,16).reshape(1,1,4,4)
+                x = torch.cat((patch_image,patch_image.square(),grid,torch.ones_like(grid)),1)
+                tokens = torch.cat((torch.zeros(1,4,8),x.flatten(2).transpose(1,2)),1)
+                for block in backbone.blocks[:6]:
+                    tokens = block(tokens)
+                layer = int(backbone.MLP(tokens[:,:,0]).argmax(1)[0])+7
+                feature = backbone.norm(backbone.blocks[layer-1](tokens))[:,-16:].transpose(1,2).reshape(1,8,4,4)
+                score,box,size,offset = net.box_head(feature)
+                boxes = run.common.protocol.dense_image_boxes(size[0].numpy(),offset[0].numpy(),parent,factor,256,image.shape[:2])
+                selected = int((score*tracker.output_window).flatten().argmax())
+            calls = np.zeros(12,int); calls[:6] = 1; calls[layer-1] = 1
+            tracker.state = boxes[selected]
+            return dict(box=boxes[selected],layer=layer,block_calls=calls,head_calls=1,selector_calls=1)
+    return Native()
+
+
+class Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        cls.torch = torch; torch.set_num_threads(1)
+
+    def test_shared_capacity_zero_identity_and_online_install(self):
+        torch = self.torch; native = native_fixture(); rt = native.rt
+        x = torch.randn(3,8,4,4)
+        handle = rt.net.box_head.register_forward_hook(lambda *args: None)
+        models = [run.model_code.build(torch,rt.net.box_head,8) for _ in run.ARMS]
+        handle.remove()
+        self.assertTrue(all(not m.center._forward_hooks for m in models))
+        self.assertEqual(len({run.old.model_digest(m) for m in models}),1)
+        with torch.no_grad():
+            raw = rt.net.box_head.get_score_map(x)
+            for m in models:
+                score,size,offset = m.get_score_map(x)
+                torch.testing.assert_close(score,raw[0],rtol=0,atol=0)
+                torch.testing.assert_close(m.cal_bbox(score,size,offset),rt.net.box_head.cal_bbox(*raw),atol=1e-6,rtol=1e-6)
+        image = np.random.default_rng(224).normal(size=(200,200,3)).astype(np.float32)
+        parent = np.array([60.,60.,20.,20.])
+        native.initialize(image,parent); a = native.step(image,parent)['box']
+        with patch.object(rt.net.box_head,'get_score_map',models[0].get_score_map):
+            b = native.step(image,parent)['box']
+        np.testing.assert_allclose(a,b,atol=1e-3,rtol=0); native.assert_frozen()
+
+    def test_actual_intersection_and_offscreen_anchor(self):
+        torch = self.torch
+        target = torch.tensor([[-.3,.25,.4,.3],[.2,.3,.2,.2],[-.8,.2,.2,.3]])
+        bounds = torch.tensor([[0.,0.,1.,1.]]).repeat(3,1)
+        anchored = run.model_code.anchors(torch,target,bounds,True)
+        torch.testing.assert_close(anchored[:,2:],target[:,2:],rtol=0,atol=0)
+        edge = run.model_code.anchors(torch,target,bounds,'edge')
+        self.assertGreater(float((anchored[0,:2]-edge[0,:2]).abs().max()),.01)
+        from stage18_tracking_loss import _center_heatmap
+        visible_map,_ = _center_heatmap(torch,anchored[:1],16,16)
+        edge_map,_ = _center_heatmap(torch,edge[:1],16,16)
+        self.assertNotEqual(int(visible_map.flatten().argmax()),int(edge_map.flatten().argmax()))
+        legacy,_ = _center_heatmap(torch,target,4,4); changed,_ = _center_heatmap(torch,anchored,4,4)
+        self.assertEqual(float(legacy[0].max()),0.)
+        self.assertGreater(float(changed[0].max()),0.)
+        torch.testing.assert_close(anchored[1],target[1]); self.assertEqual(float(changed[2].max()),0.)
+        # Labels remain full boxes; the anchor operation must not modify input.
+        self.assertAlmostEqual(float(target[0,0]),-.3,places=6)
+        side,origin,b = run.common.window_geometry(np.array([60.,60.,20.,20.]),256/80,256,[200,200])
+        self.assertEqual(side,80.)
+        np.testing.assert_allclose(b,[0.,0.,1.,1.]); np.testing.assert_allclose(origin,[30.,30.])
+
+    def data(self,native):
+        rt = native.rt; rng = np.random.default_rng(224)
+        groups = ['uav0001','uav0002','uav0003','uav0004']; images = {}; entries = {}; bank = {}; specs = []
+        yy,xx = np.indices((200,200))
+        for j,g in enumerate(groups):
+            seq = g+'_1_s'; files = [f'{seq}_{i}' for i in range(3)]
+            for i,file in enumerate(files):
+                images[file] = np.stack((np.sin(xx/(3+j)+i),np.cos(yy/(4+j)),np.sin((xx+yy)/(5+j))),-1).astype(np.float32)
+                images[file] += rng.normal(0,.03,size=(200,200,3)).astype(np.float32)
+            truth = np.tile([60.,60.,20.,20.],(3,1)); parents = np.tile([58.,59.,20.,20.],(2,1))
+            native.initialize(images[files[0]],truth[0]); boxes=[]; factors=[]; layers=[]
+            for i in range(2):
+                _,factor,out = run.capture(native,images[files[i+1]],parents[i],i+1)
+                boxes.append(out['box']); factors.append(factor); layers.append(out['layer'])
+            bank[g] = dict(frame_id=np.array([1,2]),truth=truth[1:],parent=parents,factor=np.array(factors),
+                native_box=np.array(boxes),native_layer=np.array(layers))
+            entries[seq] = (files,truth,None,lambda dataset,file:images[file],None)
+            specs.append(dict(group=g,sequence=seq,sample_frames=[1,2]))
+        folds = [dict(fold=0,fit=groups[:2],held=groups[2:]),dict(fold=1,fit=groups[2:],held=groups[:2])]
+        return bank,entries,specs,folds
+
+    def test_gradient_paths_common_support_and_no_gt_inference(self):
+        torch = self.torch; native = native_fixture(); bank,entries,specs,folds = self.data(native)
+        with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()):
+            root = Path(temp); progress = run.OverallProgress('collect',36)
+            plan = run.old.sealed(dict(entries=specs))
+            cached,_,controls = run.collect(root,plan,native,entries,None,bank,progress,{})
+            self.assertEqual(progress.done,36); self.assertTrue(all(r['layer_differences']==0 for r in controls))
+            self.assertTrue(all(r['zero_head_box_max_error']<=1e-3 for r in controls))
+            batch = run.tensor_batch(native.rt,cached,[('uav0001',0)])
+            self.assertTrue(bool(batch['pair_valid'][0]))
+            model = run.model_code.build(torch,native.rt.net.box_head,8)
+            loss,stats = run.model_code.objective(torch,model,'joint',batch,native.rt.tracker.output_window)
+            self.assertTrue(torch.isfinite(loss)); self.assertGreater(stats['pair_count'],0)
+            grads = torch.autograd.grad(stats['consistency'],tuple(model.parameters()),retain_graph=True,allow_unused=True)
+            self.assertGreater(max(float(v.abs().max()) for v in grads if v is not None),0.)
+            loss.backward(); self.assertTrue(all(p.grad is None for p in native.rt.net.parameters()))
+            # Same inference features, arbitrary future/current label changes: output identical.
+            with torch.no_grad():
+                before = model(batch['features'].flatten(0,1))[1].clone()
+                batch['target'] *= 10
+                after = model(batch['features'].flatten(0,1))[1]
+                torch.testing.assert_close(before,after,rtol=0,atol=0)
+
+    def test_complete_cpu_factorial_resume_isolation_and_tamper(self):
+        torch = self.torch; native = native_fixture(); bank,entries,specs,folds = self.data(native)
+        def workers(config,sequences,phase,count,progress,target=None):
+            # Real separate CPU runtimes/heads, deterministic partition scheduling.
+            # Production script separately checks actual spawn on the server.
+            local = native_fixture(); root = Path(config['root']); plan = run.old.read_sealed(root/'manifest.json')
+            models = run.load_models(root,plan,local)
+            for part in range(count):
+                for seq in sequences[part::count]:
+                    spec = next(e for e in specs if e['sequence']==seq)
+                    run.evaluate_video(root,plan,local,models,spec,entries[seq],None,progress,phase)
+            return 0.
+        with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()):
+            root = Path(temp)
+            plan = run.old.sealed(dict(schema=run.SCHEMA,entries=specs,folds=folds,code_sha256={},
+                protocol_sha256=run.file_hash(run.PROTOCOL),design=dict(updates=256),runtime={'tracker':{'device':'cpu'}}))
+            run.publish_identical(root/'manifest.json',plan)
+            config = dict(root=str(root),workers=2)
+            with patch.object(run.base,'run_workers',side_effect=workers),patch.object(torch.cuda,'_lazy_init',side_effect=AssertionError('No CUDA')):
+                run.experiment(root,plan,native,entries,None,bank,config)
+            decision = run.old.read_sealed(root/'stage224_decision.json')
+            self.assertEqual(decision['training_runs'],20); self.assertEqual(decision['training_updates'],5120)
+            self.assertEqual(decision['full_trajectories'],44); self.assertEqual(len(decision['primary']),1)
+            self.assertEqual(len(decision['table_sha256']),14)
+            receipt = run.old.read_sealed(root/'features/uav0001_1_s.receipt.json')
+            cached={}
+            for g in bank:
+                path=root/'features'/(g+'_1_s.npz'); meta=run.old.read_sealed(path.with_suffix('.receipt.json'))['metadata']
+                cached[g],_ = run.old.cache(path,meta,lambda:None)
+            progress = run.OverallProgress('reuse',264)
+            model,scope,history,pools = run.train(root,plan,native,cached,folds[0],2132,'baseline',progress,{})
+            self.assertEqual(progress.reused,264)
+            # A held source cannot affect a fit-only update or before/after pool.
+            polluted = copy.deepcopy(cached)
+            for g in folds[0]['held']:
+                polluted[g]['features'][:] = 1e6
+            with tempfile.TemporaryDirectory() as other:
+                model2,scope2,_,_ = run.train(Path(other),plan,native,polluted,folds[0],2132,'baseline',run.OverallProgress('fit',264),{})
+            self.assertEqual(scope['state_sha256'],scope2['state_sha256'])
+            native.assert_frozen()
+            (root/'stage224_cells.csv').write_text('tampered')
+            with self.assertRaises(ValueError):
+                run.verify(root)
+
+
+if __name__ == '__main__':
+    unittest.main()

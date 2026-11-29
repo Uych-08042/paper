@@ -1,0 +1,290 @@
+{
+  "contract_version": 2,
+  "candidate_sha256": "babf83fec8755c6d01ee9c89d013232662e78d90e83286ec26a962232d4e94e1",
+  "sources": {
+    "core_mechanism": "Keep V1's fixed first-frame template, six shared prefix blocks, one independent candidate block, selector and CENTER head; the candidate artifact is a search-image sampling map, with identity initialization and no appearance-memory bank or added head. Let W_t map normalized search-canvas coordinates to full-frame pixel coordinates, let R_t be the axis-aligned image rectangle spanned by that map, and obtain scalar classification logits s_tj and decoded image-coordinate boxes b_tj for every native search-grid cell j, using the version-pinned native decoding and deterministic tie rule. Let C(b) denote the next-search rectangle that the pinned native crop geometry would construct from box b, and C_star=C(b_tjstar) for the native winning cell jstar; restrict each C(b_tj) and R_t to a support envelope E_t formed by expanding C_star by factor kappa about its center and clipping to the image, where kappa is finite, at least unity, and selected on grouped development trajectories. Write U(A) for a normalized uniform pixel-area density on any nonempty clipped rectangle A, and define q_tj=softmax_j(s_tj/tau), with positive tau selected on development trajectories; q is an allocation heuristic over observed cells, not a calibrated posterior over the full frame. Form the weighted mixture beta U(C_star)+(1-beta)[(1-alpha)U(R_t intersect E_t)+alpha sum_j q_tj U(C(b_tj) intersect E_t)], with alpha in [0,1] and beta in (0,1) selected on grouped development trajectories, and call its globally normalized density p_t: drop empty rectangle components and renormalize all surviving weighted components together to total mass one, keeping q's original cell softmax values before this final normalization. Beta supplies native-centered density mass, while the inherited term retains support that immediate recentering would remove; neither density mass nor geometric coverage guarantees finite lattice sites or adequate target detail. Compute the x and y marginal CDFs F_tx and F_ty of p_t and rasterize the next RGB search tensor at W_{t+1}(u,v)=(F_tx^{-1}(u),F_ty^{-1}(v)), using the native tensor dimensions, bilinear interpolation and antialiasing footprints determined by neighboring lattice coordinates, so spatial allocation changes but the search-token count does not. Rectangle decoding maps the two canvas-space corner endpoints on each axis through the generalized inverse CDF and reports their axis-aligned image-space bounding box before native clipping; a zero-density marginal interval can make that inverse jump, so the filled point-set image of a canvas rectangle need not be a filled image rectangle. The product of marginal densities can waste samples between diagonally separated modes, an explicit limitation rather than a claimed optimal transport solution. At the next frame the fixed network consumes this one tensor and produces the task box; the lattice is recomputed from that frame's outputs, with no retained particle identities, extra search forwards or future-frame access. Prediction-guided foveation, support protection, separable warping and backward box mapping have FOVEA antecedents; the hypothesis concerns this specified bounded inherited-support/dense-response mixture with marginal quantiles under frozen V1, and does not claim standard inverse-CDF sampling as new. The research claim is an empirical preservation-versus-resolution tradeoff within the bounded envelope, not guaranteed retention of targets, guaranteed future recovery, or recovery of targets outside E_t; full coverage, partial coverage and effective target resolution must be distinguished in testing.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES\nNative access: SGLATrack V1 weights, dense CENTER logits and code-level crop/decoder hooks are required; source/config/checkpoint pinning is a prerequisite, not a completed fact.\nObservation-model: logits come only from the rasterized support and censor targets outside it; repeatedly consumed development states are selection-biased, so q is neither an unbiased full-frame belief nor a recovery probability.\nSpatial premise: losing responses or inherited support sometimes contain useful target evidence erased by recentering — untested — falsification target; Stage222's mixed failure categories do not establish frequency or causality.\nRepresentation premise: frozen V1 remains useful under bounded nonuniform RGB resampling after image-coordinate decoding — untested — falsification target; positional embeddings and shape priors may make the warp harmful.\nGeometric premise: separable generalized inverse CDFs define corner-first axis-aligned bounding-box decoding, including jumps at zero-density intervals; they do not guarantee filled point-set rectangle preservation. Mixture normalization is global after dropping empty weighted components, with q unchanged beforehand; native-centered density mass alone does not guarantee finite-site target resolution.\nEstimand: trajectory success AUC is the mean over IoU thresholds of the fraction of annotated frames whose image-space prediction exceeds that threshold, over the chosen development-source trajectory population; paired AUC differences condition on the same fork state, video frames, initialization, template and checkpoint. Density p chooses spatial allocation rather than estimating this outcome.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nEnlarging a rectangle to contain inherited and newly centered support and uniformly resizing to the native tensor can recover coverage while destroying detail. The response-supported lattice tests this coverage/resolution coupling under the frozen Transformer and CENTER decoder. DECNN already supplies density-based allocation, and FOVEA already supplies prediction-guided fixed-canvas separable foveation, backward box decoding and anti-cropping operations, including reflected padding and saliency floors/mixed priors; these are antecedents, not candidate novelty. FOVEA's temporal KDE/Gaussian attraction differs from the specified inherited-support/dense-response mixture and marginal quantiles, but coordinate-map nonidentity is not an efficacy result or a novelty proof. The residual empirical hypothesis must survive matched prediction-guided FOVEA-style foveation and the same-density attraction control, alongside the existing uniform-enlargement and center-only controls; if these retain the effect, no method advance over prediction-guided foveation is established.\nBLOCK 3 — DESIGN RATIONALE\nOne gap is selected because the other gaps require causal measurements rather than another object consumed by the sampler. The bounded mixture keeps support and density allocation inspectable without training, allowing decisive failure on the frozen-backbone distortion premise. Dual readouts, next-parent regression, multi-crop recovery and the occupied memory, particle-filtering, active-sensing, TLD, ATOM/DiMP and forward-backward families are not added. The only proposed method remains the specified sampler; new comparator arms evaluate it rather than extend it. The standard quantile construction, a density floor, support protection and the UAV label do not supply novelty; superiority remains untested, and unavailable search-region methods remain unknown.",
+    "core_mechanism_steps": "1. Pin the native SGLATrack V1 source, config and checkpoint, including crop geometry, padding, winner selection, CENTER decoding and image-space update; input is the actual implementation and output is an audited replay specification, without substituting V2 or a guessed simulator.\n2. Add a CPU reference sampler that takes rectangle mixtures and returns marginal CDF tables, generalized inverse-coordinate lookup tables, RGB tensors and corner-decoding checks, including zero-density intervals; verify identity/uniform rectangles first so decoding errors cannot masquerade as tracking effects.\n3. At a native-initialized frame, capture every CENTER cell's logit and box and the actual image-coordinate support R_t; these existing outputs become the inputs to p_t, with no ground truth entering the online pathway.\n4. Build the bounded mixture using development-selected variables, drop empty weighted rectangle components, globally normalize the survivors while retaining the pre-normalization q values, and construct its separable generalized inverse-CDF lattice W_{t+1} to replace the next affine RGB crop.\n5. Rasterize the next raw frame through W_{t+1} at the native search shape, run the unchanged six-prefix-plus-one-candidate V1, and map the predicted corner endpoints through W to their image-space bounding box before native clipping/reporting; do not assume a filled point-set rectangle across inverse-CDF jumps.\n6. Feed decoded image boxes and used support back into the same mixture construction for subsequent frames; keep the fixed first-frame template and native selector, and record effective pixel spacing and wall time alongside outputs.\n7. Define the admissible variable set on grouped development trajectories only, requiring finite support envelopes and acceptable measured latency/memory relative to native V1; any unpinned native setting remains a named variable with a bounded admissible set, and a dependent claim must survive that set until source pinning resolves it.\n8. Compare paired closed-loop continuations against identity/native sampling, matched-envelope uniform enlargement, center-only foveation and the annotation-centered upper-bound control, retaining the permutation control; add source-faithful FOVEA-style temporal prediction-KDE/reflected-attraction and the same-density attraction comparison specified in falsification, matching native canvas, envelope, inference count and development tuning opportunities and measuring preprocessing latency. These are evaluation arms, not additional online components; assess paired continuation AUC and native-recovery losses to determine whether the specified mixture/map contributes beyond prediction-guided foveation.",
+    "gap_closure": [
+      {
+        "gap": "At the V1 and DTP frontier, when the propagated spatial estimate is already wrong, a current-frame improvement has not been shown to predict the sign of its effect on later target recoverability under the same bounded compute; the unmet outcome is correction that gains useful future target evidence without sacrificing existing recoveries, not any particular correction mechanism — stakes: resource-limited UAV trackers can report a better box on a fixed state yet lose the target on subsequent frames, so fixed-state gains can mislead deployment and method selection.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern_not_applicable_reason": "",
+        "sub_pattern": "C15 (Liberate a Fixed Generative Component)",
+        "companion_pattern": null,
+        "how_closed": "Replace the uniform rectangular observation substrate with one monotone quantile canvas carrying bounded inherited and dense-response spatial support under the native input shape; test its effect on future evidence through paired continuation AUC and native-recovery preservation. Prediction-guided foveation and support protection are established antecedents, so closure by this particular mixture/map remains an empirical hypothesis against FOVEA-style foveation, not a novelty claim for nonuniform sampling or UAV deployment; C15's corpus examples motivate the construction pattern without establishing its tracking efficacy."
+      }
+    ],
+    "falsification_prediction": "On the existing repeatedly consumed SGLATrack V1 development source groups, fork actual native trajectories at development-defined ambiguous states, hold the fork-frame reported box identical and compare subsequent success AUC and losses of native-successful continuations using the unchanged checkpoint; sample membership and continuation horizon H are specified from source-disjoint development folds before running, with H bounded by available annotated continuation and checked across admissible horizons, while confirmation sources stay sealed. If the method works, paired continuation AUC improves against native sampling and matched-envelope uniform enlargement without a compensating loss of previously successful recoveries; support-absent and detail-insufficient regimes are reported separately, and no full-coverage oracle is treated as deployable evidence. The named load-bearing variable is the spatial density p_t: permute the association between cell logits s_tj and box centers b_tj within each fork while keeping envelope, mixture weights, inherited mass, input shape and inference count fixed, and predict that the response-aware AUC benefit decreases, rather than merely predicting a changed density. Compare also a center-only foveated map and an offline annotation-centered density upper-bound control to distinguish generic foveation from useful placement and from an incapable frozen backbone. Reject the mechanism claim if permutation or generic foveation retains the downstream effect, uniform enlargement explains it, or the nonuniform canvas consistently damages native recoveries; the retrospective support/readout strata do not establish first causal onset. Add a source-faithful FOVEA-style previous-prediction temporal KDE plus reflected Gaussian-attraction baseline, adapted to the same V1 interface with matched envelope E_t, native canvas, inference count and development tuning opportunities, and a map-only arm feeding the candidate's own p_t into that reflected-attraction map while retaining its entire mixture; KDE bandwidth h and attraction scale sigma are positive variables selected only on the same grouped development trajectories, the adaptation and source implementation are pinned before comparison, preprocessing latency is reported rather than assumed equal, both added arms use the already committed paired continuation AUC and native-recovery outcomes, and if they retain the effect no method advance over prediction-guided foveation is claimed."
+  },
+  "claim_step_map": [
+    {
+      "claim": "Keep native architecture, template, selector and one candidate forward",
+      "established_by": "S1,S5,S6",
+      "strength_grade": "conditional",
+      "assumptions_missing": [
+        "Native interfaces and pinned implementation available; unchanged input shape/patchification"
+      ],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "q is a heuristic over observed cells, not a calibrated full-frame posterior",
+      "established_by": "S3,S4",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Finite bounded support envelope and no future-frame input",
+      "established_by": "S4",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "beta protects native-centered sampling mass",
+      "established_by": "S4",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Inherited term retains evidence removed by immediate recentering",
+      "established_by": "S4,S5",
+      "strength_grade": "empirical",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Search-token count does not change",
+      "established_by": "S5",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Separable monotone maps make image rectangles remain rectangles under inverse mapping",
+      "established_by": "S4,S5",
+      "strength_grade": "conditional",
+      "assumptions_missing": [
+        "Specify inverse direction and whether rectangle means bounding box or filled point-set; generalized inverse can jump when alpha=1 and marginal support is disconnected"
+      ],
+      "arbitration": "proof-obligations",
+      "measured": null
+    },
+    {
+      "claim": "Map native head predicted corners through W before image clipping",
+      "established_by": "S3,S5",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Product density can waste samples between diagonal modes",
+      "established_by": "S4",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Frozen V1 remains useful on bounded warped RGB",
+      "established_by": "S5,S8",
+      "strength_grade": "empirical",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Preservation versus resolution may improve future recoverability in bounded envelope",
+      "established_by": "S8",
+      "strength_grade": "empirical",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "No extra search forwards or appearance memory or particle identities",
+      "established_by": "S4,S5,S6",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Gap closure changes subsequent evidence through next RGB lattice",
+      "established_by": "S4,S5,S6",
+      "strength_grade": "established",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Ordinary enlargement may destroy detail at same token count",
+      "established_by": "S8",
+      "strength_grade": "empirical",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    },
+    {
+      "claim": "Total latency/memory acceptable under one L20",
+      "established_by": "S7,S8",
+      "strength_grade": "empirical",
+      "assumptions_missing": [],
+      "arbitration": "argument",
+      "measured": null
+    }
+  ],
+  "dataflow": [
+    {
+      "step": "S1",
+      "verbatim_step_quote": "1. Pin the native SGLATrack V1 source, config and checkpoint, including crop geometry, padding, winner selection, CENTER decoding and image-space update; input is the actual implementation and output is an audited replay specification, without substituting V2 or a guessed simulator.",
+      "consumes": [
+        "native source/config/checkpoint"
+      ],
+      "produces": [
+        "audited crop C, selector/tie rule, canvas CENTER units and native image update"
+      ],
+      "status": "stopped",
+      "stopped_reason": "Empirical/native artifacts are explicitly required and outside the synthetic rule trace; not an undefined method object.",
+      "note": "Source pinning is an explicitly stated prerequisite; not completed by a synthetic trace."
+    },
+    {
+      "step": "S2",
+      "verbatim_step_quote": "2. Add a CPU reference sampler that takes rectangle mixtures and returns marginal CDF tables, inverse-coordinate lookup tables, RGB tensors and coordinate round-trip checks; verify identity/uniform rectangles first so decoding errors cannot masquerade as tracking effects.",
+      "consumes": [
+        "rectangle mixture: K weights and K image-coordinate rectangles"
+      ],
+      "produces": [
+        "piecewise marginal CDFs, inverses, HxWx3 raster, coordinate round-trip errors"
+      ],
+      "status": "instantiated",
+      "stopped_reason": null,
+      "note": "Instantiate with two observed cells, N=12 raster axes. These are illustrative tensor sites, not a claim that V1 has 144 Transformer tokens. Actual token count follows unchanged native input shape/patchification."
+    },
+    {
+      "step": "S3",
+      "verbatim_step_quote": "3. At a native-initialized frame, capture every CENTER cell's logit and box and the actual image-coordinate support R_t; these existing outputs become the inputs to p_t, with no ground truth entering the online pathway.",
+      "consumes": [
+        "current synthetic dense logits s in R^J; canvas CENTER boxes Jx4; current W"
+      ],
+      "produces": [
+        "q in simplex(J), image-coordinate b in R^(Jx4), R bbox(W)"
+      ],
+      "status": "instantiated",
+      "stopped_reason": null,
+      "note": "CENTER cell indices/offsets/sizes first form normalized canvas corners; W is applied to each corner, not to the center followed by native affine size scaling. Synthetic inputs are not model outputs measured on data."
+    },
+    {
+      "step": "S4",
+      "verbatim_step_quote": "4. Build the bounded mixture p_t and its separable inverse-CDF lattice using development-selected variables; input is the observed dense response and inherited support, output is W_{t+1}, which replaces the next frame's standard affine RGB crop.",
+      "consumes": [
+        "q,b,R,C,kappa,alpha,beta,tau"
+      ],
+      "produces": [
+        "E rectangle; normalized mixture p; Fx,Fy and next W:[0,1]^2 -> image"
+      ],
+      "status": "instantiated",
+      "stopped_reason": null,
+      "note": "Clipped rectangles and empty omission instantiated; global renormalization primary reading, within-q renormalization alternative reading also computed. No unresolved parameter number at IDEA depth."
+    },
+    {
+      "step": "S5",
+      "verbatim_step_quote": "5. Rasterize the next raw frame through W_{t+1} at the native search shape, run the unchanged six-prefix-plus-one-candidate V1, and map its predicted corners to image coordinates before native clipping/reporting; the resampled pixels therefore change the actual next task prediction, rather than only an auxiliary quality score.",
+      "consumes": [
+        "next raw synthetic RGB frame, W, pinned frozen network interface"
+      ],
+      "produces": [
+        "one fixed-shape RGB tensor; externally supplied next canvas boxes; mapped/clipped image box"
+      ],
+      "status": "instantiated",
+      "stopped_reason": null,
+      "note": "Sampler/decoder executed on an analytic linear RGB image; the actual network call is intentionally not executed or simulated. Bilinear interpolation and interior footprint averaging reproduce this linear image exactly."
+    },
+    {
+      "step": "S6",
+      "verbatim_step_quote": "6. Feed the decoded image boxes and the used support back into the same mixture construction for subsequent frames; keep the fixed first-frame template and native selector, and record effective pixel spacing and wall time alongside outputs.",
+      "consumes": [
+        "decoded synthetic boxes, current W span, next synthetic scores"
+      ],
+      "produces": [
+        "second mixture, second coordinate lattice"
+      ],
+      "status": "instantiated",
+      "stopped_reason": null,
+      "note": "Second iteration explicitly computed; changed site counts reflect invented scores, not trajectory performance."
+    },
+    {
+      "step": "S7",
+      "verbatim_step_quote": "7. Define the admissible variable set on grouped development trajectories only, requiring finite support envelopes and acceptable measured latency/memory relative to native V1; any unpinned native setting remains a named variable with a bounded admissible set, and a dependent claim must survive that set until source pinning resolves it.",
+      "consumes": [
+        "grouped development trajectories, measured native latency/memory"
+      ],
+      "produces": [
+        "admissible variable set"
+      ],
+      "status": "stopped",
+      "stopped_reason": "Empirical/native artifacts are explicitly required and outside the synthetic rule trace; not an undefined method object.",
+      "note": "External empirical prerequisite, not performed; alpha in [0,1], beta in (0,1), tau>0, finite kappa>=1 are already declared. Unpinned source choices are named variables per candidate."
+    },
+    {
+      "step": "S8",
+      "verbatim_step_quote": "8. Compare paired closed-loop continuations against identity/native sampling, matched-envelope uniform enlargement and center-only foveation, with the same head, checkpoint and search-token count; these runs test whether redistributed spatial allocation rather than ordinary expansion explains trajectory AUC and recovery losses.",
+      "consumes": [
+        "same frozen network, forks, frames, template, matched shapes"
+      ],
+      "produces": [
+        "paired image-IoU success AUC and latency comparisons"
+      ],
+      "status": "stopped",
+      "stopped_reason": "Empirical/native artifacts are explicitly required and outside the synthetic rule trace; not an undefined method object.",
+      "note": "Geometric baseline arms executed; AUC and recovery require real video/model and remain untested."
+    }
+  ],
+  "dataflow_status": "stale_since_revision",
+  "regime_notes": [
+    {
+      "finding": "Separable marginal allocation loses joint multimodal dependence, already expressly acknowledged.",
+      "derivation": "Actual induced density is px(x)py(y), not p(x,y). For disjoint diagonal rectangles with marginal masses a,b, cross mass is 2ab. Here high-mode mass in p is .3745 while its product-marginal mass is .15563025; cross-mode mass .4540695. These magnitudes depend on the illustrative assignment; this does not make the stated empirical tradeoff impossible."
+    },
+    {
+      "finding": "Quantile inverses can jump on legal alpha=1 disjoint-candidate supports; exact filled-rectangle preservation depends on map direction.",
+      "derivation": "At alpha=1, beta=.1 and equal q, marginal mass .55 on [0,4] and .45 on [8,12] yields F^-1(.55)=4 but F^-1(.550001)=8.0000088889. W maps a canvas interval crossing .55 to two disjoint intervals, whose bounding box is still well defined. Image-to-canvas CDF images/preimages can retain rectangularity, so the wording has two defensible meanings. At main alpha=.9 with inherited full rectangle, marginal"
+    },
+    {
+      "finding": "Empty-component renormalization has two defensible readings.",
+      "derivation": "Global normalization after dropping an empty q component changes beta .1 to .1278514961; normalizing surviving q within its group leaves beta .1. Both rules compute; main trace has no empty component so both yield identical results."
+    },
+    {
+      "finding": "Positive continuous native-centered density need not place a finite lattice site on that region.",
+      "derivation": "With beta=.001, alpha=1 and q_low=1e-6, native low marginal mass .001000999 lies below first midpoint .0416667, yielding zero low sites on a 12x12 grid. Main assignment beta=.1,alpha=.9 yields 49 low sites. Candidate already denies guaranteed target retention."
+    }
+  ],
+  "limits": "Source record, not proof. Final independent review checks semantic correspondence.",
+  "revision_changed_fields": [
+    "almost_prior_paper_id",
+    "composition_note",
+    "core_mechanism",
+    "core_mechanism_reasoning",
+    "core_mechanism_steps",
+    "differentiation_from_lit",
+    "falsification_prediction",
+    "gap_closure",
+    "what_step_was_missed"
+  ],
+  "authority": "sources (the post-revision candidate) are the authority; dataflow and claim_step_map trace the PRE-revision design and must not be used where they disagree with sources.",
+  "post_revision_evidence": {
+    "dataflow": "Written derivation from current core_mechanism and steps 1-6: observed dense logits/decoded boxes and used support R_t -> deterministic C_star/E_t and weighted clipped rectangles -> drop empties/global normalization -> marginal CDFs/generalized inverses -> one next-frame RGB tensor -> unchanged native network -> corner-endpoint image-space bounding box -> next mixture. No annotations or future frames enter the online sampler. Step 8 annotations are an offline upper bound only. Normalization and jump-aware decoding now appear in mechanism, reasoning and steps. Native source/config/checkpoint pinning, learned-warp robustness and wall-time profiling remain prerequisites, not executed facts.",
+    "dry_run": "Independently executed CPU Python using D:/Users/23920/Documents/Codex/research-tools/.venv/Scripts/python.exe with PYTHONUTF8=1/PYTHONIOENCODING=utf-8. My illustrative legal assignment: normalized frame R=E=[0,1]^2; C_star=C_low=[0,1/3]^2, C_high=[2/3,1]^2, alpha=.8,beta=.2,tau=1,kappa=5,N=12 midpoint sites per axis; logits=log(.6,.4), native argmax low. Expanding low crop by kappa and clipping yields E. Weighted components are .2,.16,.384,.256, total one. Marginal densities on thirds are 1.912,.16,.928 and cumulative breaks 0,.6373333333333334,.6906666666666668,1.0000000000000002. Quantiles are monotone; independently recomputed CDF round-trip max error 0.0. 144 sites yield 64 low-square and 16 high-square sites. Synthetic 65x65 coordinate-ramp bilinear rasterization max error 1.1102230246251565e-16; uniform inverse reference error 0.0. This executes sampler geometry and elementary rasterization, not V1, antialiasing efficacy, AUC, GPU latency or tracking.",
+    "degenerate_probes": "Executed global-empty probe with beta=.2,alpha=.8,q=(.6,.3,.1), last nonwinning rectangle empty: surviving raw weights (.2,.16,.384,.192) total .936; normalized weights [0.21367521367521367, 0.17094017094017094, 0.41025641025641024, 0.20512820512820512] sum one, leaving original q unchanged before final normalization. Executed alpha=1,beta=.1,q=(.5,.5) disjoint thirds: inverse at (.55-1e-6,.55,.55+1e-6) is (.3333327272727273,.3333333333333333,.6666674074074074), hence a jump but well-defined corner bounding box. Legal finite-resolution probe uses beta=.001,alpha=1 and 144 equal-logit cells, deterministic native tie winner low, 143 others sharing high support: low marginal mass 0.0079375 is below first midpoint 1/24 and produces zero low sites. This is tag=parameter, not blocking: the main assignment samples both supports and the candidate disclaims retention/detail guarantees. Written joint-density probe: separable sampling induces p_x p_y, so positive marginal masses create cross-mode allocations; the explicit diagonal-mode limitation survives. At kappa=1 envelope equals C_star, giving no inherited support outside native; at alpha=0 response permutation has no effect. These are legal parameter regimes, not universal impossibility.",
+    "claim_step_map": "Written claim-to-step derivation: changed future pixel evidence comes from steps 3-5; bounded inherited/native/response allocation comes from step 4 with R/E and weights; computable image-space reporting comes from steps 2 and 5; fixed template/head and one network forward per frame come from steps 1,5,6, not an equal-wall-time claim; closed-loop empirical preservation-versus-resolution and contribution beyond prior foveation are tested only by step 8. Step 7 requires measured resource admissibility under the unchanged single-L20 ceiling. No current-result or universal recovery claim follows from the executed geometry."
+  }
+}

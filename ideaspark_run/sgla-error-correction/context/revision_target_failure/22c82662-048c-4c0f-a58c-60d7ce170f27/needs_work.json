@@ -1,0 +1,10 @@
+{
+  "input_fingerprint": "db7be54fbfd7d74a24f224e1863a28ad13bd06ff77cc412dfc6aa299d2f64614",
+  "findings": [
+    {
+      "validator": "execution_contract",
+      "severity": "fail",
+      "message": "quality_materialize: Revision targets omitted: W1, W2"
+    }
+  ]
+}

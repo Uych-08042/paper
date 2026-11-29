@@ -1,0 +1,464 @@
+[
+ {
+  "title": "SatFix: Absolute Visual Localization of UAVs in Satellite Maps from a Single Oblique Image",
+  "title_norm": "satfix absolute visual localization of uavs in satellite maps from a single obli",
+  "abstract": "We study absolute metric UAV localization within a provided geo-referenced satellite region, recovering continuous map position and viewing heading from a single oblique image or a short multi-view clip. Existing cross-view geo-localization methods retrieve the most similar satellite tile from a gallery and report Recall@K, but retrieval depends on gallery sampling, provides no heading estimate, and returns a tile index rather than a continuous coordinate. We propose SatFix, a feed-forward UAV--satellite localization framework built on VGGT-$Ω$. Satellite-grid features act as queries that aggregate UAV visual evidence, and two lightweight heads regress a 3-DoF pose in the satellite-map frame: continuous 2D position and heading. SatFix requires no explicit 3D map, rendered bird's-eye image, auxiliary sensor, or test-time pose alignment. A single model supports both single- and multi-view inputs, with trajectory constraints used during multi-view training. For metric evaluation, we introduce University-Metric, where satellite imagery is re-collected over a region up to 10.7$\\times$ longer on a side (about 114$\\times$ the ground area) than the original University-1652 tiles, with continuous position and heading labels for the original UAV tours. With one UAV view, SatFix localizes 52.08% of test frames within 50 m and 17.34% within 10 m, with median position and heading errors of 45.66 m and $20.81^\\circ$, respectively. Inference takes under 0.1 s per single-view query on an NVIDIA RTX 4090. With nine UAV views, the median position error falls to 21.96 m and the median heading error to $8.73^\\circ$. Compared with a fine-tuned VGGT-$Ω$ baseline, SatFix reduces median position error by 34.0% and nine-view median heading error from $25.43^\\circ$ to $8.73^\\circ$.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiarui Zeng",
+   "Kun Shi",
+   "Chiman Vong",
+   "Zhedong Zheng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.11049v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.11049v2",
+  "published_iso": "2026-10-08T01:01:46Z",
+  "from_query": [
+   "UAV single object visual tracking"
+  ]
+ },
+ {
+  "title": "Search over the Visual World: Persistent Visual Memory, Layered Indexes, and Source-Grounded Evidence",
+  "title_norm": "search over the visual world persistent visual memory layered indexes and source",
+  "abstract": "Most video-retrieval systems assume a bounded corpus and return ranked files or timestamps. Agents operating over cameras, screens, streams, and archives face a different systems problem: observations arrive continuously; models interpret them at different temporal granularities; context must be selected without replaying the complete visual record; and results must stay connected to inspectable source evidence. We argue that search over such a corpus is an infrastructure problem that cannot be reduced to ranking video files. We develop a conceptual and formal model of search over the visual world built on analyzer-defined scenes, persistent understanding artifacts, visual memory as coexisting scene spaces over shared source time, and capability-declared indexes, distinguishing memory (everything retained), context (what is selected for a task), and evidence (the source intervals that ground it). The VideoDB data format (VDB) realizes this model in production, exposed through a typed search surface spanning planned retrieval, stateful investigation, direct access, and grounded synthesis. We contrast this model-agnostic infrastructure, where segmentation, sampling, model choice, embeddings, and ranking are system decisions and live streams are first-class sources, with video-native foundation models offered as fixed APIs. In a semantic-retrieval comparison against a commercial video-native engine spanning 9,800+ queries over four public datasets, a pipeline of general-purpose components achieves higher macro-averaged Recall@1/@3/@10 (73.09/83.39/91.20 versus 65.75/77.13/89.10), while the baseline is higher at Recall@50 (96.42 versus 96.07). Retrieval quality over the visual world is today governed more by system design than by video-specific pretraining, and visual-memory infrastructure can deliver it while keeping playable, source-grounded evidence first-class.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sankalp Nagaonkar",
+   "Rohit Garg",
+   "Ankit Raj",
+   "Ashish Choithani",
+   "Ashutosh Trivedi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.08075v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.08075v1",
+  "published_iso": "2026-08-08T11:46:54Z",
+  "from_query": [
+   "visual tracking search region localization error"
+  ]
+ },
+ {
+  "title": "Distractors are the Real Enemy: Visual Distraction Adversarial Perturbations on SAM2-Based Video Tracking and Segmentation",
+  "title_norm": "distractors are the real enemy visual distraction adversarial perturbations on s",
+  "abstract": "Promptable video trackers such as SAM2 achieve accurate and robust performance through strong temporal consistency, making them important foundations for downstream video understanding and tracking applications. As their use continues to expand, understanding their robustness to adversarial perturbations becomes increasingly important. Existing attacks on SAM2 largely focus on local mask degradation and short-term temporal feature disruption, leaving its longer-term dynamics and competing object interferences (Distractors) insufficiently explored. We observe that SAM2 itself exposes useful distractor cues when tracking becomes uncertain. Based on these observations, we propose DistractAttack, a white-box attack that uses background distractors to disrupt target tracking persistently. Its core procedure, Counterfactual Distractor Search (CDS), propagates clean and attacked trajectories in parallel to discover plausible competing regions and identify those that become increasingly effective under perturbation. The discovered evidence is accumulated over time to weaken target support and promote recurrent alternatives or disappearance predictions. Extensive experiments under video-level and one-shot perturbations across Visual Object Tracking and Video Object Segmentation demonstrate strong attack effectiveness, raising DRE to $4.4\\times$ and NRE to $7.3\\times$ their nearest baselines under video perturbation, while transferring effectively across model scales and tracker variants in black-box settings. Project page: https://adonaydem.github.io/sam2-da-page/",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Adonay Demewez Gebremedhin",
+   "Mohamad Alansari",
+   "Wessam Shehieb",
+   "Muzammal Naseer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.32011v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.32011v1",
+  "published_iso": "2026-11-24T05:57:07Z",
+  "from_query": [
+   "visual tracking distractor target ambiguity"
+  ]
+ },
+ {
+  "title": "Taking Apart and Putting Together: Tracking Objects Through Physical Transformations",
+  "title_norm": "taking apart and putting together tracking objects through physical transformati",
+  "abstract": "We introduce Transformation Tracking and Understanding (TTU), extending video object tracking to environments where objects undergo physical assemblies and disassemblies. TTU requires continuously tracking objects through transformations, identifying new entities, maintaining a state graph of their relationships, and assigning semantic labels to transformations. While foundation models (e.g., SAM 2/3) maintain tracklets through appearance changes, they cannot update semantic identities as objects physically evolve. Prior work addresses only disassemblies, relying on expensive searches triggered only when tracking fails. We propose Tracking Instances via Proposals and Overlaps (TIPO), a training-free framework that continuously infers transformations via a generate-evaluate-judge pipeline. TIPO generates split and merge proposals from disjoint mask components, scores them against mask-decoder priors using inner and external overlap, and queries an MLLM on the top proposal for visual verification and semantic labeling. To benchmark TTU, we curate Video Instances, States, and Transformation Annotations (VISTA), a dataset including state graphs with 124 assembly and 132 disassembly events across 50 sequences and over 26,000 frames. TIPO achieves state-of-the-art tracking and state-graph accuracy on VISTA, while operating $6\\times$ to $15\\times$ faster than prior methods. Project page: https://davidegardenal.github.io/tipo-tracking",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Davide Gardenal",
+   "Mingxuan Liu",
+   "Flavio Vella",
+   "Quentin Guimard",
+   "Elisa Ricci"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.27398v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.27398v1",
+  "published_iso": "2026-11-20T10:03:29Z",
+  "from_query": [
+   "single object tracking box refinement regression",
+   "UAV single object visual tracking",
+   "visual tracking distractor target ambiguity",
+   "visual tracking search region localization error"
+  ]
+ },
+ {
+  "title": "PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild",
+  "title_norm": "panouav track full spherical uav visual tracking in the wild",
+  "abstract": "Existing UAV tracking benchmarks predominantly rely on perspective cameras with limited fields of view. Omnidirectional cameras enable full-spherical observation, yet tracking from moving UAV platforms remains largely unexplored. Unlike ground-level panoramic tracking, UAV-mounted omnidirectional cameras observe targets across both azimuth and elevation, introducing geometric challenges under equirectangular projection (ERP). To investigate this setting, we capture approximately \\textbf{40 hours of real-world 8K panoramic UAV video} and construct \\textbf{PanoUAV-Track} through temporal clip extraction, target annotation, and the integration of simulated sequences. The resulting benchmark comprises 1,895 sequences, 507,961 frames, and 2,872 annotated objects, covering real-world daytime and nighttime scenes alongside simulation, and supporting both visual and language-based target specification. Through extensive evaluations, we reveal a clear \\textbf{perspective-to-spherical} generalization gap and identify tracking degradation associated with latitude-dependent distortion and ERP seam discontinuity. To address these challenges, we propose \\textbf{PanoUAV-Tracker (PUTrack)}, a geometry-aware tracking framework combining latitude-adaptive search and seam-aware periodic sampling. PUTrack improves zero-shot and in-domain tracking, particularly for seam-crossing targets. Code and benchmark resources will be available\\footnote{\\textcolor{tabpink}{https://libingyu01.github.io/PanoUAV-Track/}}.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Bingyu Li",
+   "Lichang Yang",
+   "Zhiyuan Zhao",
+   "Junyu Gao",
+   "Xuelong Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.27383v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.27383v1",
+  "published_iso": "2026-11-20T09:47:37Z",
+  "from_query": [
+   "UAV single object visual tracking"
+  ]
+ },
+ {
+  "title": "Lexara-RF: Reference-Free Metrics for Evaluating Conversational Visual Analytics Agents",
+  "title_norm": "lexara rf reference free metrics for evaluating conversational visual analytics ",
+  "abstract": "Conversational visual analytics (CVA) agents powered by large language models generate visualizations and natural-language explanations from open-ended queries. Evaluating these multimodal outputs is challenging: curated reference benchmarks are costly to author, cannot comprehensively capture the space of valid responses, and are unavailable in production. Building on the Lexara evaluation framework, we introduce Lexara-RF, a reference-free set of metrics that scores CVA outputs using only the prompt, data, and model response. We reformulate evaluation as verification: 13 metrics operationalize visualization design theory and Gricean cooperative principles as computable consistency, intent-alignment, and design validity checks. On a human-rated corpus of CVA test-cases, Lexara-RF achieves alignment comparable to reference-based formulations, outperforms surface-similarity NLG baselines, and localizes structurally grounded failures with high accuracy.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Srishti Palani",
+   "Vidya Setlur"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.17842v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.17842v1",
+  "published_iso": "2026-09-15T21:02:24Z",
+  "from_query": [
+   "visual tracking search region localization error",
+   "visual tracking distractor target ambiguity",
+   "UAV single object visual tracking"
+  ]
+ },
+ {
+  "title": "MoCA4D: Monocular 3D Bounding Box Lifting and Tracking with Camera and Object Motion",
+  "title_norm": "moca4d monocular 3d bounding box lifting and tracking with camera and object mot",
+  "abstract": "Monocular 3D bounding box tracking must account for both object motion and changes in camera viewpoint. Framewise box lifting with temporal filtering leaves these motion components implicit, while static-scene fusion assumes stationary objects. We introduce MoCA4D, a framework for 3D box lifting and tracking from monocular video, associated 2D box prompts, and camera intrinsics. An observation branch estimates per-frame geometry, while a dynamic branch predicts a camera transformation shared across objects and a separate rigid transformation for each object. We propose Star Optimization to refine current depth and orientation using the observation and historical boxes propagated through these transformations. The refined box then guides subsequent propagation. Across all evaluated objects in Argoverse 2 and ADT, Star Optimization reduces center motion error by 38.1% and 38.7%, respectively, relative to Kalman filtering of the same observations. On MOVi-F, the dynamic branch achieves the lowest corner and rotation errors and the highest IoU among the evaluated methods over eight-transition motion windows. Real-data camera-only controls further link predicted object motion to improved localization on dynamic-object tracks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Changwoo Jeon",
+   "Jongyoo Kim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.34370v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.34370v1",
+  "published_iso": "2026-11-25T13:34:03Z",
+  "from_query": [
+   "single object tracking box refinement regression"
+  ]
+ },
+ {
+  "title": "Towards Quadruped-Provided Localization and Active Tracking for Micro-UAVs",
+  "title_norm": "towards quadruped provided localization and active tracking for micro uavs",
+  "abstract": "Micro unmanned aerial vehicles (micro-UAVs) are small enough to reach confined spaces that larger robots cannot access, but too small to carry the sensing and computing power required for autonomous flight. We move the localization stack entirely off the aerial platform onto a quadruped robot with a 7-degree-of-freedom (DOF) arm, which supplies the micro-UAV (27 g bare, 42 g with fiducial markers) its full 6-DOF pose. A camera at the arm's end-effector detects AprilTag fiducial markers on the drone and composes that observation with the quadruped's own self-localization to place the drone in a shared map frame, so the ground robot localizes its partner, rather than only tracking it relative to the camera. The arm acts as an actively-controlled observer, repositioning to keep the drone in view as both robots move; the drone carries only an inertial measurement unit and fuses the external pose to fly commanded setpoints. In lab flights the external pose is accurate to 12-16 mm, enough to fly the drone autonomously within 2-5 cm of motion-capture-fed control. Having the quadruped actively follow the drone reduces the tracking error from 11.0 cm to 6.9 cm by holding the camera in the close range, where the markers are most accurate.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Alejandro Lorite Mora",
+   "Andrés Faíña"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.06215v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.06215v1",
+  "published_iso": "2026-10-05T12:24:11Z",
+  "from_query": [
+   "visual tracking search region localization error"
+  ]
+ },
+ {
+  "title": "Rectifying Mask via Entropy for Distractor-Free 3DGS in Ambiguous Scenarios",
+  "title_norm": "rectifying mask via entropy for distractor free 3dgs in ambiguous scenarios",
+  "abstract": "We present RefineSplat, a systematic framework that effectively constructs transient masks to identify diverse ambiguous distractors. To do this, we qualitatively and quantitatively analyze issues and propose a novel entropy-aware adaptive masking method. Unlike existing approaches that struggle to distinguish transient elements from static scenes due to color or semantic ambiguity, RefineSplat captures ambiguous distractors leveraging entropy and instance masks. Furthermore, we propose a simple yet effective entropy-aware density control to align Gaussians in ambiguous scenarios considering Entropy-aware positional gradients. Additionally, to rigorously validate our method, we first create and release the Ambiguous wild dataset, including 18 scenes where distractors and static scenes are hard to distinguish due to color or semantic resemblances. Experimental results on various datasets demonstrate that RefineSplat shows state-of-the-art performance, showing distractor-free novel view synthesis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wongi Park",
+   "Jiyeon Lim",
+   "Minjae Lee",
+   "Myeongseok Nam",
+   "Seongjun Choi",
+   "Jungwoo Kim",
+   "Soomok Lee",
+   "William J. Beksi",
+   "Sang-Hyun Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29496v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29496v2",
+  "published_iso": "2026-06-28T16:51:10Z",
+  "from_query": [
+   "visual tracking distractor target ambiguity"
+  ]
+ },
+ {
+  "title": "RRTrack: Robust and Recoverable Object 6D Pose Tracking for Dynamic Scenes",
+  "title_norm": "rrtrack robust and recoverable object 6d pose tracking for dynamic scenes",
+  "abstract": "Robust object 6D pose tracking is critical for robotic systems operating in dynamic and occluded scenes. Per-frame estimators are accurate but computationally expensive, while current trackers struggle with fast motion and complete occlusion due to their reliance on continuous visibility. To address these challenges, we present RRTrack, an efficient, recoverable object 6D pose tracker that enables robust tracking through fast motion and target disappearance--reappearance. RRTrack introduces a 2D--6D closed-loop tracking strategy that integrates memory-based video object segmentation (VOS) with 6D pose refinement. The 2D branch maintains target localization, and the 6D branch verifies geometric consistency before memory updates. In addition, a DINOv2-based dual-bank template matching module is developed to recover lost targets by jointly exploiting offline synthetic templates and online observation anchors while maintaining real-time efficiency. We also introduce a synthetic RGB-D benchmark comprising three robotic scenarios with fast motion and full occlusion. Experimental results on the synthetic benchmark demonstrate that RRTrack improves equal-subset mean ADD-S AR by 66.3\\% and ADD-S AUC by 65.7\\% over FoundationPose while achieving 55.2 FPS. Real-world experiments further validate the robustness of RRTrack under noisy sensing conditions. Project page: https://github.com/7kevin24/RRTrack",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Junyue Li",
+   "Ye Zheng",
+   "Yifan Chen",
+   "Zhe Sun",
+   "Xuelong Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.23669v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.23669v1",
+  "published_iso": "2026-07-26T14:05:46Z",
+  "from_query": [
+   "single object tracking box refinement regression"
+  ]
+ },
+ {
+  "title": "UAV-DualCog: A Dual-Cognition Benchmark for Grounded UAV Agent-World Reasoning with MLLMs",
+  "title_norm": "uav dualcog a dual cognition benchmark for grounded uav agent world reasoning wi",
+  "abstract": "Multimodal large language models (MLLMs) perform strongly across vision-language tasks, yet remain insufficiently explored in UAV scenarios. Recent UAV-oriented benchmarks have begun to evaluate MLLMs in aerial scenarios, but typically focus on scene understanding, event recognition, or navigation completion, rather than jointly assessing the dual-cognition capability required for UAV agents: reasoning about the UAV's own position, behavior, and observation state alongside external landmark states under continuously changing viewpoints, supported by explicit spatio-temporal grounding. To address this gap, we present UAV-DualCog, the first benchmark to formulate UAV dual cognition as the coordinated evaluation of Agent-State Reasoning and World-State Reasoning across multi-view images and egocentric videos, with explicit spatial or temporal grounding. The State-aware UAV Simulation Platform (SUSP) and the DualCog-aware Capture System (DCCS) construct 4,096 image and 2,048 video samples from 12 scenes, pairing complementary state questions within shared Agent-Landmark contexts. Extensive evaluations on 45 models show that current MLLMs remain far from reliable in UAV dual cognition: Agent-State Reasoning is generally weaker than World-State Reasoning, semantic answers do not reliably coincide with spatial or temporal grounding, and coordinated abilities remain limited. Thinking-mode comparisons, open-ended analyses, and sim-to-real validation show that these limitations persist across inference settings, formats, and environments. We further construct UAV-DualCog-Train and improve UAV dual-cognition performance through a lightweight optimization probe. Supplementary website, code, and dataset: https://smartdianlab.github.io/UAV-DualCog/",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Like Liu",
+   "Zhengzheng Xu",
+   "Hongzhe Li",
+   "Lin Wang",
+   "Dian Shao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.16193v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.16193v2",
+  "published_iso": "2026-07-17T17:59:56Z",
+  "from_query": [
+   "UAV single object visual tracking"
+  ]
+ },
+ {
+  "title": "Autonomous Subsea Cable Search and Tracking with Graph-Optimised Priors and Visual Tracking",
+  "title_norm": "autonomous subsea cable search and tracking with graph optimised priors and visu",
+  "abstract": "Global communications rely on subsea cable infrastructure that remains vulnerable to damage from natural hazards and human activity. Autonomous underwater vehicles (AUVs) offer an efficient means to inspect long sections of exposed cable, but uncertainty in cable route maps, small cable diameters and partial burial makes continuous tracking a challenge. This paper presents a novel cable search and tracking method that leverages uncertain prior cable route maps. Graph-based optimisation continuously update the cable route to remain consistent with visual observations. Route uncertainty is constrained as a function of distance from observations using physics-based catenary models that account for cable parameters (i.e., lay depth, diameter, and density), bounding the search space to physically feasible regions and improving search efficiency. Cable detection is performed using a semi-supervised classifier running in real-time on-board a camera-equipped AUV. These detections both update the graph-based optimisation and enable visual cable tracking. When tracking is lost due to misclassification, burial or imperfect control, the bounded search space enables efficient recovery. The approach was demonstrated in field trials using the University of Southampton's Smarty200 AUV. The system successfully located the cable despite deliberate errors in it initial cable route map, updating this to be consistent with observations and using visual tracking to inspect up to 59% of a 120m test cable, with successful recovered after tracking loss.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ibrahim Fadhil Djauhari",
+   "Adrian Bodenmann",
+   "Samuel Simmons",
+   "Cailei Liang",
+   "David White",
+   "Susan Gourvenec",
+   "Tom Bennetts",
+   "Darryl Newborough",
+   "Blair Thornton"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.23606v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.23606v1",
+  "published_iso": "2026-06-22T17:08:10Z",
+  "from_query": [
+   "visual tracking search region localization error"
+  ]
+ },
+ {
+  "title": "Zero-Shot Object Removal via Attention Masking, Latent Anchoring, and Refinement",
+  "title_norm": "zero shot object removal via attention masking latent anchoring and refinement",
+  "abstract": "Removing an object from a real image requires more than synthesizing plausible content within a mask: the method must suppress residual object features, preserve the unedited scene, and generate replacement content that is consistent with the surrounding background. This paper approaches object removal from a stage-based perspective and proposes a zero-shot framework for constrained latent inpainting with a frozen pretrained Stable Diffusion model, requiring no task-specific training or model fine-tuning. The method integrates SAM-based mask construction, BLIP image-caption conditioning, DDIM inversion, background-weighted masked null-text optimization, decoder self-attention masking, hard outside-mask latent anchoring, and localized renoise--denoise refinement into a unified pipeline. The method is evaluated through qualitative examples, quantitative local-consistency metrics, and ablation studies. The results demonstrate effective object removal and context-consistent replacement content. The ablations indicate that background-weighted masked NTI is particularly beneficial for structurally complex backgrounds, whereas the no-NTI variant is sufficient in other evaluated examples. Repeated refinement further reduces object remnants and boundary artifacts remaining after the primary editing pass.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Arman Taghizadeh",
+   "Ulf Krumnack",
+   "Kai-Uwe Kühnberger"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.28342v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.28342v1",
+  "published_iso": "2026-09-23T16:19:31Z",
+  "from_query": [
+   "single object tracking box refinement regression"
+  ]
+ },
+ {
+  "title": "JitTrack: Onboard Multi-Object Tracking Against Viewpoint Jitter for Agile UAVs",
+  "title_norm": "jittrack onboard multi object tracking against viewpoint jitter for agile uavs",
+  "abstract": "Multi-object tracking (MOT) onboard agile unmanned aerial vehicles (UAVs) remains challenging due to severe viewpoint jitter induced by camera ego-motion. Rapid attitude changes during flight often lead to significant target displacement across frames, causing inaccurate target association and degraded tracking performance. Existing UAV MOT methods are primarily evaluated on offline benchmarks and seldom address the practical requirements of real-world onboard deployment, including robustness to camera motion and active target following. To address these challenges, we propose JitTrack, an active onboard multi-object tracking framework that accommodates drone dynamics and camera ego-motion. Built upon a query-based transformer tracker, JitTrack introduces semantic refinement to improve the detection of emerging targets, motion-aware query rectification to compensate for target misalignment caused by viewpoint jitter, and a motion-inspired denoising training strategy that simulates camera motion patterns for robust supervision. Furthermore, we develop a perception-planning-control closed-loop tracking pipeline for real-world deployment, enabling collision-free and physically feasible target following on agile UAVs. Extensive experiments on public UAV MOT benchmarks demonstrate consistent improvements over the baseline method, while real-world flight experiments validate the effectiveness and practicality of JitTrack for robust onboard visual tracking under viewpoint jitter.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yachun Shan",
+   "Feitian Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.10485v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.10485v1",
+  "published_iso": "2026-08-11T05:00:31Z",
+  "from_query": [
+   "UAV single object visual tracking"
+  ]
+ },
+ {
+  "title": "Visual Geometry Transformer in the Wild: Distractor-Free 3D Reconstruction",
+  "title_norm": "visual geometry transformer in the wild distractor free 3d reconstruction",
+  "abstract": "Current end-to-end multi-view 3D reconstruction methods achieve impressive results, but rely on a restrictive static assumption: the scenes is entire distractor-free with perfect cross-view geometry. This reliance on idealized inputs causes even the most advanced methods to fail in real-world settings, where transient distractors and occlusions present. To address this, we propose Visual Geometry Transformer in the Wild (VGTW), an end-to-end framework for robust reconstruction from inconsistent views. At its core, we isolate and suppress distractor-affected regions while preserving the consistent components across views. Specifically, we introduce a Distractor-aware Training (DAT) strategy that separates clean features from distractor-contaminated ones in the attention mechanism while enforcing feature consistency across images. To enable this, we train the model with an auxiliary mask prediction head, using supervision from a new dataset we collected with pixel-level distractor masks. The resulting VGTW model is a feed-forward network that directly outputs clean, distractor-free point clouds. Remarkably, it requires no additional 3D supervision, remains computationally efficient, and is compatible with existing pipelines. Extensive experiments validate our approach, demonstrating state-of-the-art performance and robust generalization in diverse, real-world scenarios.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tianbo Pan",
+   "Xingyi Yang",
+   "Shizun Wang",
+   "Xinchao Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.22787v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.22787v1",
+  "published_iso": "2026-06-22T02:52:22Z",
+  "from_query": [
+   "visual tracking distractor target ambiguity"
+  ]
+ },
+ {
+  "title": "Length-Independent State Tracking Under a Parallel Scan",
+  "title_norm": "length independent state tracking under a parallel scan",
+  "abstract": "Learning robust and scalable finite-state tracking is fundamental to sequence processing. While linear recurrent neural networks (RNNs), linear attention, and state space models enable scalable parallel training through affine recurrences, their theoretical expressivity guarantees assume idealized arithmetic and do not extend to finite precision, where the parallel scan that makes them fast is itself a source of perturbation. We formalize finite-state tracking at finite precision and characterize length independence: tracking that stays correct at every sequence length, at a precision cost that does not grow with the length. We show that length-independent state tracking requires two competing dynamics within a single map: contraction to suppress numerical perturbations and separation to keep distinct states apart. We prove that affine recurrences, which offer a single rate at each step to serve both roles, realize at most definite automata at finite precision. Instead of treating scan compatibility as a restriction on the update map, we reinterpret it as a computational budget and introduce the Neural Finite-State Machine (NFSM): a nonaffine, scan-compatible RNN built for length-independent finite-state tracking. On synthetic benchmarks spanning abelian and nonabelian groups, noninvertible monoids, and textual state-tracking tasks, affine baselines fail on every nondefinite task, most of them within a few hundred steps. A single NFSM layer instead learns the exact transition tables of every algebraic task, which certifies correctness beyond the tested lengths, and a stack of NFSMs keeps perfect accuracy on the textual tasks at every tested length.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Julien Brandoit",
+   "Arthur Fyon",
+   "Thomas Braipson",
+   "Tom Clara",
+   "Florent De Geeter",
+   "Pierre Sacré",
+   "Damien Ernst",
+   "Guillaume Drion"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.32447v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.32447v1",
+  "published_iso": "2026-09-26T10:27:34Z",
+  "from_query": [
+   "single object tracking box refinement regression",
+   "visual tracking search region localization error"
+  ]
+ },
+ {
+  "title": "Semantic-Aware Temporal Adaptation for UAV Anti-UAV Tracking",
+  "title_norm": "semantic aware temporal adaptation for uav anti uav tracking",
+  "abstract": "UAV Anti-UAV tracking is an emerging low-altitude security task for localizing an adversarial UAV using the onboard camera of a moving observer UAV. It differs from conventional UAV tracking and ground-based Anti-UAV tracking because both the camera platform and the target move simultaneously. This dual-dynamic setting induces rapid viewpoint changes, motion blur, scale variation, and visually similar distractors, making reliable appearance matching difficult. Under such rapidly changing conditions, fixed visual representations are often insufficient because target appearance becomes unreliable and feature distributions may deviate from the training domain. The target language description remains stable across frames and can therefore serve as a semantic anchor for temporal state propagation, while online feature-distribution alignment can reduce video-specific test-time shifts. In this paper, we propose \\emph{SATATrack}, a Semantic-Aware Temporal Adaptation framework for UAV Anti-UAV tracking. SATATrack introduces Semantic-Aware Context Propagation (SACP), which uses the target description to guide temporal context propagation across backbone stages and preserve target identity under rapid appearance changes. An auxiliary contrastive regularizer is used during training to discourage responses to semantically similar background regions. During inference, Temporal-Aware Distribution Alignment (TADA) aligns feature distributions online without updating model parameters, combining recent-frame estimates with training-time statistics for stability. SATATrack achieves state-of-the-art performance on the UAV-Anti-UAV benchmark while remaining competitive in Anti-UAV and UAV object tracking tasks. The code will be available at https://github.com/XiaozhenQiao/SATATrack.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaozhen Qiao",
+   "Da Zhang",
+   "Yubin Guo",
+   "Junyu Gao",
+   "Zhiyuan Zhao",
+   "Xuelong Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.26511v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.26511v1",
+  "published_iso": "2026-07-29T06:22:03Z",
+  "from_query": [
+   "UAV single object visual tracking"
+  ]
+ },
+ {
+  "title": "Equilibrium singular dividend control under ambiguity aggregation of heterogeneous discount rates",
+  "title_norm": "equilibrium singular dividend control under ambiguity aggregation of heterogeneo",
+  "abstract": "This paper studies a singular dividend control problem for a firm with heterogeneous shareholders whose discount rates follow a given distribution. The central planner aggregates expected discounted payoffs using an ambiguity aggregation function $phi$, which captures shareholder heterogeneity and ambiguity attitudes but also leads to time inconsistency. To address this issue, we seek a time-homogeneous equilibrium dividend law characterized by a partition of the state space into waiting and dividend-paying regions. We provide a rigorous mathematical characterization by proving a verification theorem and deriving necessary conditions for the equilibrium law. We then analyze barrier-type equilibria, showing non-existence for a class of aggregation functions that includes power-type and logarithmic aggregation functions, and establishing existence and uniqueness under linear and exponential aggregation. In the linear case, the bounded-rate equilibrium is shown to converge to the singular barrier-type equilibrium as the dividend rate bound tends to infinity. Numerical examples illustrate the effects of discount-rate heterogeneity and ambiguity aversion on the equilibrium barrier.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yue Cao",
+   "Guohui Guan",
+   "Zongxia Liang",
+   "Xiaodong Luo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.25461v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.25461v1",
+  "published_iso": "2026-06-24T06:43:40Z",
+  "from_query": [
+   "visual tracking distractor target ambiguity"
+  ]
+ },
+ {
+  "title": "Crop Yield Prediction Using Regression Models: A Comparative Evaluation of Model Performance",
+  "title_norm": "crop yield prediction using regression models a comparative evaluation of model ",
+  "abstract": "Reliable crop-yield prediction can support agricultural planning and resource allocation. This study evaluates five regression models for predicting crop yield from environmental, crop-related, and agricultural management variables. The dataset initially contained 1,000,000 observations and ten variables, with 231 observations having negative target values removed during preprocessing. Categorical variables were represented using one-hot encoding, and Boolean variables were converted into binary values. The models considered were multiple linear regression (LR), random-forest regression (RF), decision-tree regression (DT), ridge regression, and lasso regression. Their performance was evaluated using 80:20 and 70:30 training-testing splits based on the coefficient of determination (R-squared), mean squared error (MSE), and root mean squared error (RMSE). Applying an 80:20 split, LR achieved a test R-squared of approximately 0.9130 and a test RMSE of 0.5008. Applying a 70:30 split, lasso regression yielded the highest test R-squared (approximately 0.9131) and the lowest test RMSE (approximately 0.5008), with performance almost identical to LR and ridge regression. DT also showed improved test performance under the 70:30 split, whereas RF exhibited a substantial gap between training and testing performance. These results indicate that the evaluated linear regression model provides competitive baselines for this dataset. Further experimentation, including validation testing, will help determine the models' performance and predictability.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Saptak Das",
+   "Arijit Sarkar",
+   "Soumik Neogi",
+   "Suborno Naskar"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2610.37022v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2610.37022v1",
+  "published_iso": "2026-10-27T10:58:16Z",
+  "from_query": [
+   "single object tracking box refinement regression"
+  ]
+ },
+ {
+  "title": "Visual-RFT++: Extending Visual Reinforcement Fine-Tuning to Multimodal Tool Use",
+  "title_norm": "visual rft extending visual reinforcement fine tuning to multimodal tool use",
+  "abstract": "Reinforcement Fine-Tuning (RFT) has recently become a central paradigm for advancing Large Reasoning Models (LRMs), as demonstrated by systems such as OpenAI's o3 and the R1 series. Despite significant progress in LLMs, how to leverage RFT to unify visual perception, step-by-step reasoning, and agentic tool use into one coherent training paradigm remains an open challenge. In this work, we present Visual Reinforcement Fine-Tuning++ (Visual-RFT++), a unified framework that extends RFT to both visual perception tasks and multimodal agentic workflows, enabling LVLMs to reason with images, act upon images, and evaluate their own outputs using verifiable reward. With Visual-RFT++, open-source LVLMs not only show significant gains on diverse visual perception tasks, but also acquire agentic abilities such as web searching for real-time information and code-based image manipulation (e.g., cropping, rotation, and analysis). Across visual perception tasks, including fine-grained classification, few-shot detection, reasoning grounding, and open-vocabulary detection, Visual-RFT++ delivers strong gains over SFT, including a +24.3 percentage points improvement in one-shot fine-grained classification and +21.0 percentage points on COCO's 4-shot setting and +15.4 percentage points on LVIS with around several hundred samples. To evaluate agentic behaviors, we introduce the Multimodal Agentic Tool Bench (MAT) with MAT-Search and MAT-Coding. Visual-RFT++ surpasses its baseline by +18.6 F1 / +13.0 EM percentage points on MAT-Coding and +10.3 F1 / +8.7 EM percentage points on MAT-Search. It also shows gains of 29.3 F1 and 25.9 EM percentage points on multi-hop QA benchmarks such as 2Wiki and HotpotQA, demonstrating strong cross-modal generalization. Visual-RFT++ introduces a data-efficient and reward-driven framework that strengthens both visual reasoning and agentic adaptability.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ziyu Liu",
+   "Zeyi Sun",
+   "Xiaoyi Dong",
+   "Yuhang Cao",
+   "Haodong Duan",
+   "Dahua Lin",
+   "Jiaqi Wang",
+   "Yuhang Zang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2611.30193v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2611.30193v1",
+  "published_iso": "2026-11-23T07:36:15Z",
+  "from_query": [
+   "visual tracking search region localization error"
+  ]
+ }
+]

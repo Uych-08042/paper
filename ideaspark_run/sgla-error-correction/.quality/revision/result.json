@@ -1,0 +1,120 @@
+{
+  "request_id": "5c57d31d-698e-49cf-b08a-8ae61cc857ee",
+  "artifacts": {
+    "phase3_revise/phase3_revise_output.json": {
+      "contract_version": 2,
+      "base_candidate_sha256": "2c4e7e46fb90a3851cf7e33d869a3f9516b2a2dbc730ec2626fe6a5d2d424fea",
+      "candidate_id": null,
+      "applied_revisions": [
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "append_items",
+          "field": "differentiation_from_lit",
+          "value": [
+            {
+              "paper_id": "openalex:W7164480366",
+              "delta": "Pool collision hit DECNN, primary method https://arxiv.org/html/2606.12869v1, sections 3.2 and 4–5: density equalization already converts spatial importance into nonuniform sampling, using diffusion and a learned shared density for convolution. This occupies density-based allocation; the candidate instead tests a response-conditioned rectangle mixture and marginal inverse-CDF mapping for frozen V1. That operational distinction alone establishes neither novelty nor tracking superiority."
+            },
+            {
+              "paper_id": "arxiv:2108.12102v1",
+              "delta": "Separately supplied FOVEA evidence, rather than a pool collision hit, https://arxiv.org/html/2108.12102v1, sections 3.2–3.3: previous predictions guide a small fixed canvas, separable maps permit backward box decoding, reflected padding avoids cropping, and saliency incorporates a floor and mixed priors. Prediction guidance, sampling redistribution, separability, box decoding, frozen-network compatibility and support protection are therefore occupied operations. FOVEA uses temporal KDE and Gaussian attraction; these are not identical to the specified bounded inherited-support/dense-response rectangle mixture and marginal quantiles. The residual is the empirical hypothesis that this particular mixture/map combination improves paired continuation AUC while preserving native recoveries under frozen V1 relative to matched prediction-guided FOVEA-style foveation. The standard quantile construction is not claimed as new, a density floor or the UAV task label is not the novelty, and superiority remains untested. The audit's same-density coordinate difference demonstrates map nonidentity only, without establishing an advance; unavailable methods remain unknown."
+            }
+          ],
+          "outcome": "applied",
+          "delta_summary": "Attributes DECNN's density allocation and the separately supplied FOVEA operations, delimiting an untested mixture/map hypothesis without changing the sampler or claiming absence in unavailable methods."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "almost_prior_paper_id",
+          "value": "arxiv:2108.12102v1",
+          "outcome": "applied",
+          "delta_summary": "Updates the closest operational comparator from rectangular expansion to the audit's separately supplied prediction-guided FOVEA."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "what_step_was_missed",
+          "value": "Relative to the separately supplied FOVEA sections 3.2–3.3, prediction-guided fixed-canvas foveation, separability, backward box decoding and anti-cropping support protection are already present. The remaining candidate hypothesis is the specified bounded mixture of inherited support and dense CENTER-response rectangles, coupled to marginal inverse-CDF sampling under frozen V1. FOVEA's temporal KDE and Gaussian reflected-attraction map are operationally different, but that difference and standard quantile mathematics do not establish novelty or superiority. A matched FOVEA-style baseline and a map-only comparison using the candidate density are required to determine whether the mixture/map choice advances paired continuation AUC and native-recovery preservation; unavailable search-region methods remain unknown.",
+          "outcome": "applied",
+          "delta_summary": "Replaces the expansion-based residual with the precise FOVEA mixture/map comparison authorized by R1."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "gap_closure[0].how_closed",
+          "value": "Replace the uniform rectangular observation substrate with one monotone quantile canvas carrying bounded inherited and dense-response spatial support under the native input shape; test its effect on future evidence through paired continuation AUC and native-recovery preservation. Prediction-guided foveation and support protection are established antecedents, so closure by this particular mixture/map remains an empirical hypothesis against FOVEA-style foveation, not a novelty claim for nonuniform sampling or UAV deployment; C15's corpus examples motivate the construction pattern without establishing its tracking efficacy.",
+          "outcome": "applied",
+          "delta_summary": "Aligns gap closure with the attributed antecedent and the unchanged empirical outcome rather than implying that support protection is novel."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "core_mechanism",
+          "value": "Keep V1's fixed first-frame template, six shared prefix blocks, one independent candidate block, selector and CENTER head; the candidate artifact is a search-image sampling map, with identity initialization and no appearance-memory bank or added head. Let W_t map normalized search-canvas coordinates to full-frame pixel coordinates, let R_t be the axis-aligned image rectangle spanned by that map, and obtain scalar classification logits s_tj and decoded image-coordinate boxes b_tj for every native search-grid cell j, using the version-pinned native decoding and deterministic tie rule. Let C(b) denote the next-search rectangle that the pinned native crop geometry would construct from box b, and C_star=C(b_tjstar) for the native winning cell jstar; restrict each C(b_tj) and R_t to a support envelope E_t formed by expanding C_star by factor kappa about its center and clipping to the image, where kappa is finite, at least unity, and selected on grouped development trajectories. Write U(A) for a normalized uniform pixel-area density on any nonempty clipped rectangle A, and define q_tj=softmax_j(s_tj/tau), with positive tau selected on development trajectories; q is an allocation heuristic over observed cells, not a calibrated posterior over the full frame. Form the weighted mixture beta U(C_star)+(1-beta)[(1-alpha)U(R_t intersect E_t)+alpha sum_j q_tj U(C(b_tj) intersect E_t)], with alpha in [0,1] and beta in (0,1) selected on grouped development trajectories, and call its globally normalized density p_t: drop empty rectangle components and renormalize all surviving weighted components together to total mass one, keeping q's original cell softmax values before this final normalization. Beta supplies native-centered density mass, while the inherited term retains support that immediate recentering would remove; neither density mass nor geometric coverage guarantees finite lattice sites or adequate target detail. Compute the x and y marginal CDFs F_tx and F_ty of p_t and rasterize the next RGB search tensor at W_{t+1}(u,v)=(F_tx^{-1}(u),F_ty^{-1}(v)), using the native tensor dimensions, bilinear interpolation and antialiasing footprints determined by neighboring lattice coordinates, so spatial allocation changes but the search-token count does not. Rectangle decoding maps the two canvas-space corner endpoints on each axis through the generalized inverse CDF and reports their axis-aligned image-space bounding box before native clipping; a zero-density marginal interval can make that inverse jump, so the filled point-set image of a canvas rectangle need not be a filled image rectangle. The product of marginal densities can waste samples between diagonally separated modes, an explicit limitation rather than a claimed optimal transport solution. At the next frame the fixed network consumes this one tensor and produces the task box; the lattice is recomputed from that frame's outputs, with no retained particle identities, extra search forwards or future-frame access. Prediction-guided foveation, support protection, separable warping and backward box mapping have FOVEA antecedents; the hypothesis concerns this specified bounded inherited-support/dense-response mixture with marginal quantiles under frozen V1, and does not claim standard inverse-CDF sampling as new. The research claim is an empirical preservation-versus-resolution tradeoff within the bounded envelope, not guaranteed retention of targets, guaranteed future recovery, or recovery of targets outside E_t; full coverage, partial coverage and effective target resolution must be distinguished in testing.",
+          "outcome": "applied",
+          "delta_summary": "Applies W1's corner-bounding-box clarification and W2's global component normalization, and attributes the unchanged sampling mechanism to its antecedents; intervention_object, hook, title and signature_terms remain valid descriptions rather than novelty claims."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "core_mechanism_reasoning",
+          "value": "BLOCK 1 — PREMISES\nNative access: SGLATrack V1 weights, dense CENTER logits and code-level crop/decoder hooks are required; source/config/checkpoint pinning is a prerequisite, not a completed fact.\nObservation-model: logits come only from the rasterized support and censor targets outside it; repeatedly consumed development states are selection-biased, so q is neither an unbiased full-frame belief nor a recovery probability.\nSpatial premise: losing responses or inherited support sometimes contain useful target evidence erased by recentering — untested — falsification target; Stage222's mixed failure categories do not establish frequency or causality.\nRepresentation premise: frozen V1 remains useful under bounded nonuniform RGB resampling after image-coordinate decoding — untested — falsification target; positional embeddings and shape priors may make the warp harmful.\nGeometric premise: separable generalized inverse CDFs define corner-first axis-aligned bounding-box decoding, including jumps at zero-density intervals; they do not guarantee filled point-set rectangle preservation. Mixture normalization is global after dropping empty weighted components, with q unchanged beforehand; native-centered density mass alone does not guarantee finite-site target resolution.\nEstimand: trajectory success AUC is the mean over IoU thresholds of the fraction of annotated frames whose image-space prediction exceeds that threshold, over the chosen development-source trajectory population; paired AUC differences condition on the same fork state, video frames, initialization, template and checkpoint. Density p chooses spatial allocation rather than estimating this outcome.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nEnlarging a rectangle to contain inherited and newly centered support and uniformly resizing to the native tensor can recover coverage while destroying detail. The response-supported lattice tests this coverage/resolution coupling under the frozen Transformer and CENTER decoder. DECNN already supplies density-based allocation, and FOVEA already supplies prediction-guided fixed-canvas separable foveation, backward box decoding and anti-cropping operations, including reflected padding and saliency floors/mixed priors; these are antecedents, not candidate novelty. FOVEA's temporal KDE/Gaussian attraction differs from the specified inherited-support/dense-response mixture and marginal quantiles, but coordinate-map nonidentity is not an efficacy result or a novelty proof. The residual empirical hypothesis must survive matched prediction-guided FOVEA-style foveation and the same-density attraction control, alongside the existing uniform-enlargement and center-only controls; if these retain the effect, no method advance over prediction-guided foveation is established.\nBLOCK 3 — DESIGN RATIONALE\nOne gap is selected because the other gaps require causal measurements rather than another object consumed by the sampler. The bounded mixture keeps support and density allocation inspectable without training, allowing decisive failure on the frozen-backbone distortion premise. Dual readouts, next-parent regression, multi-crop recovery and the occupied memory, particle-filtering, active-sensing, TLD, ATOM/DiMP and forward-backward families are not added. The only proposed method remains the specified sampler; new comparator arms evaluate it rather than extend it. The standard quantile construction, a density floor, support protection and the UAV label do not supply novelty; superiority remains untested, and unavailable search-region methods remain unknown.",
+          "outcome": "applied",
+          "delta_summary": "Synchronizes geometric premises with W1/W2 and the residual argument with FOVEA attribution while preserving the original sampling, distortion and trajectory-outcome premises."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "core_mechanism_steps",
+          "value": "1. Pin the native SGLATrack V1 source, config and checkpoint, including crop geometry, padding, winner selection, CENTER decoding and image-space update; input is the actual implementation and output is an audited replay specification, without substituting V2 or a guessed simulator.\n2. Add a CPU reference sampler that takes rectangle mixtures and returns marginal CDF tables, generalized inverse-coordinate lookup tables, RGB tensors and corner-decoding checks, including zero-density intervals; verify identity/uniform rectangles first so decoding errors cannot masquerade as tracking effects.\n3. At a native-initialized frame, capture every CENTER cell's logit and box and the actual image-coordinate support R_t; these existing outputs become the inputs to p_t, with no ground truth entering the online pathway.\n4. Build the bounded mixture using development-selected variables, drop empty weighted rectangle components, globally normalize the survivors while retaining the pre-normalization q values, and construct its separable generalized inverse-CDF lattice W_{t+1} to replace the next affine RGB crop.\n5. Rasterize the next raw frame through W_{t+1} at the native search shape, run the unchanged six-prefix-plus-one-candidate V1, and map the predicted corner endpoints through W to their image-space bounding box before native clipping/reporting; do not assume a filled point-set rectangle across inverse-CDF jumps.\n6. Feed decoded image boxes and used support back into the same mixture construction for subsequent frames; keep the fixed first-frame template and native selector, and record effective pixel spacing and wall time alongside outputs.\n7. Define the admissible variable set on grouped development trajectories only, requiring finite support envelopes and acceptable measured latency/memory relative to native V1; any unpinned native setting remains a named variable with a bounded admissible set, and a dependent claim must survive that set until source pinning resolves it.\n8. Compare paired closed-loop continuations against identity/native sampling, matched-envelope uniform enlargement, center-only foveation and the annotation-centered upper-bound control, retaining the permutation control; add source-faithful FOVEA-style temporal prediction-KDE/reflected-attraction and the same-density attraction comparison specified in falsification, matching native canvas, envelope, inference count and development tuning opportunities and measuring preprocessing latency. These are evaluation arms, not additional online components; assess paired continuation AUC and native-recovery losses to determine whether the specified mixture/map contributes beyond prediction-guided foveation.",
+          "outcome": "applied",
+          "delta_summary": "Synchronizes execution steps with W1/W2 and the audited comparison without adding any sampler component or altering compute_budget."
+        },
+        {
+          "target_id": "R1",
+          "scope": "tactical",
+          "op": "replace",
+          "field": "composition_note",
+          "value": "One observation-operator construction; analyses of coupling and correctable regimes remain falsification rather than additional method components. Pool DECNN establishes density-allocation antecedents, and the separately supplied FOVEA establishes previous-prediction-guided fixed-canvas separable warping, box decoding and support protection. The remaining untested hypothesis is the specified bounded inherited-support/dense-response mixture with marginal quantiles under frozen V1, assessed against matched FOVEA-style foveation and a same-density attraction map; no novelty follows from the standard quantile construction, a density floor or UAV deployment. Unavailable search-region methods, including the author-named SRRT/SAT/DATDT threats, remain unknown. Condensation/particle-filter visual tracking supplies importance-allocation vocabulary; adaptive image warping/retargeting and saliency-based sampling remain neighboring comparator families. POMDP action-value/information-gain planning, TLD online detection/learning, ATOM/DiMP refinement or appearance adaptation, and reverse-time forward-backward consistency computations remain absent from the deterministic forward sampler.",
+          "outcome": "applied",
+          "delta_summary": "Updates prior-art status consistently while preserving the single sampler and selected gap/pattern; alias_terms remain appropriate collision vocabulary."
+        },
+        {
+          "target_id": "R2",
+          "scope": "falsification",
+          "op": "rewrite_falsification",
+          "field": "falsification_prediction",
+          "value": "On the existing repeatedly consumed SGLATrack V1 development source groups, fork actual native trajectories at development-defined ambiguous states, hold the fork-frame reported box identical and compare subsequent success AUC and losses of native-successful continuations using the unchanged checkpoint; sample membership and continuation horizon H are specified from source-disjoint development folds before running, with H bounded by available annotated continuation and checked across admissible horizons, while confirmation sources stay sealed. If the method works, paired continuation AUC improves against native sampling and matched-envelope uniform enlargement without a compensating loss of previously successful recoveries; support-absent and detail-insufficient regimes are reported separately, and no full-coverage oracle is treated as deployable evidence. The named load-bearing variable is the spatial density p_t: permute the association between cell logits s_tj and box centers b_tj within each fork while keeping envelope, mixture weights, inherited mass, input shape and inference count fixed, and predict that the response-aware AUC benefit decreases, rather than merely predicting a changed density. Compare also a center-only foveated map and an offline annotation-centered density upper-bound control to distinguish generic foveation from useful placement and from an incapable frozen backbone. Reject the mechanism claim if permutation or generic foveation retains the downstream effect, uniform enlargement explains it, or the nonuniform canvas consistently damages native recoveries; the retrospective support/readout strata do not establish first causal onset. Add a source-faithful FOVEA-style previous-prediction temporal KDE plus reflected Gaussian-attraction baseline, adapted to the same V1 interface with matched envelope E_t, native canvas, inference count and development tuning opportunities, and a map-only arm feeding the candidate's own p_t into that reflected-attraction map while retaining its entire mixture; KDE bandwidth h and attraction scale sigma are positive variables selected only on the same grouped development trajectories, the adaptation and source implementation are pinned before comparison, preprocessing latency is reported rather than assumed equal, both added arms use the already committed paired continuation AUC and native-recovery outcomes, and if they retain the effect no method advance over prediction-guided foveation is claimed.",
+          "outcome": "applied",
+          "delta_summary": "Preserves the entire existing five-sentence falsification verbatim and adds the audited FOVEA-style and same-density attraction controls in one sentence, prioritizing R2's explicit strengthen-only retention over the generic sentence-count guidance; compute_budget stays untouched and the authorized rewrite requires re-audit."
+        },
+        {
+          "target_id": "W1",
+          "scope": "tactical",
+          "op": "append_sentence",
+          "field": "core_mechanism",
+          "value": "",
+          "outcome": "skipped_already_satisfied",
+          "delta_summary": "Satisfied by the preceding R1 core_mechanism replacement: rectangle decoding maps the two canvas-space corner endpoints on each axis through the generalized inverse CDF to an image-space bounding box, explicitly allowing jumps and denying filled point-set rectangle preservation; the coordinated reasoning and steps replacements retain the same premise, so no duplicate sentence is appended."
+        },
+        {
+          "target_id": "W2",
+          "scope": "tactical",
+          "op": "append_sentence",
+          "field": "core_mechanism",
+          "value": "",
+          "outcome": "skipped_already_satisfied",
+          "delta_summary": "Satisfied by the preceding R1 core_mechanism replacement: empty rectangle components are dropped and all surviving weighted components are globally normalized to total mass one while q retains its original cell softmax values before final normalization; the coordinated reasoning and steps replacements select the same global-density premise, so no duplicate sentence is appended."
+        }
+      ]
+    }
+  }
+}

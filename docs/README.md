@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-224现按用户新授权验证裁剪稳定性×截断交集锚点，取代未实现的Hann排序建议。四组核心＋同容量边界夹取控制，复制CENTER＋共同零角点残差、同四视图/初值/256×4预算，冻结骨干与原生路由；20模型5120更新，新增四裁剪缓存后做418完整OOF，含22组串/独立spawn核验、真实fit池前后指标及14表TXT。真实GPU尚未运行。[协议与服务器入口](experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md)
+
+Stage-223真实结果已复核：held原任务/分离/联合IoU .665567/.665243/.665266，主增量+.00002289区间跨零，对原任务仍负。梯度和控制有效，联合/分离选择格点全同；误改已有适配好框，未进入反馈。八表/456组/6汇总/54配对复算差0，四控制权重/152读出精确208。按预案停止MSE原型；其原224排序建议已被上方用户新授权替代。[结果与下一步](experiments/06_sgla_uav_tracking/STAGE223_RESULTS_REVIEW.md) · [机器核验](experiments/06_sgla_uav_tracking/results/stage223_review_audit_20261129.json)
+
 Stage-223空间质量梯度路径对照已实现，真实GPU缓存训练待运行。同初值/数据/预算比较原定位、分离质量、联合质量；分组clip保证分离组不间接改适配器，实测梯度与调用。38源双seed12模型3072更新，固定194/207原生父框，0新图像/完整轨迹。3项真实CPU CENTER合成测试通过；总体进度、后台和八表TXT，未观察真实新收益。 [协议与运行](experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md) · [本地验证](experiments/06_sgla_uav_tracking/results/stage223_local_validation_20261129.json)
 
 Stage-222真实结果已复核：主提供历史raw严重偏离969条、19源；源等权四类.58%适配已好、58.42%未完整覆盖、20.79%覆盖无好网格、20.21%覆盖漏读。七表及304组/15汇总/4主描述复算差0，无新AUC。覆盖缺口不等于最早原因，不据此盲目扩大裁剪；建议223检验质量监督回传空间适配器对同头detached控制的定位增量，先固定搜索状态，再独立验证反馈，尚未实现。 [结果与下一步](experiments/06_sgla_uav_tracking/STAGE222_RESULTS_REVIEW.md) · [机器核验](experiments/06_sgla_uav_tracking/results/stage222_review_audit_20261129.json)

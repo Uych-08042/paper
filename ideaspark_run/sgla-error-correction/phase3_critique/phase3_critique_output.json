@@ -1,0 +1,39 @@
+{
+  "paper_pointed_threat": {
+    "threat_paper_id": "openalex:W7164480366",
+    "threat_source": "collision_hits",
+    "threat_channel": "alias",
+    "subsumption_argument": "The pool's DECNN paper already converts importance density into nonuniform sampling by density equalization; its actual §3.2 and §4–5 use diffusion and a learned shared density for convolution, rather than the candidate's response-conditioned rectangle mixture and marginal quantiles ([primary method](https://arxiv.org/html/2606.12869v1)). The independently supplied FOVEA source is the closer operational threat: previous predictions guide a small canvas, separable maps enable box decoding, reflected padding avoids cropping, and saliency includes a floor and mixed priors ([§3.2–3.3](https://arxiv.org/html/2108.12102v1)). Thus sampling redistribution, separability, backward box mapping, frozen-network compatibility and support protection are occupied mechanisms, irrespective of task labels. FOVEA's Gaussian attraction is nevertheless not the candidate's inverse-CDF map, and its temporal KDE is not the specified inherited-support/dense-response mixture: exact whole-mechanism subsumption is not established. Executed CPU quadrature using the same marginal saliency distinguishes the maps: illustrative alpha=0, beta=.6, tau=1, kappa=4, R=E=[0,1]², C_star=[.375,.625]², a 32² midpoint lattice and attraction sigma=.15 yield maximum coordinate difference .13477869; at u=.265625, quantile=.41629464 versus attraction=.37415869. This is a mathematical distinction, not novelty or tracking efficacy evidence. Current native/uniform/center-only comparisons cannot establish an advance beyond prediction-guided foveation.",
+    "addressable_via": "Revise `differentiation_from_lit` to attribute the occupied operations and identify the remaining mixture/map hypothesis; add a matched prediction-guided foveation comparison to `falsification_prediction`.",
+    "parametric_family_concern": null
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the spatial density p_t",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "none",
+    "verdict": "sound",
+    "reasoning": "Paired native-trajectory continuations specify setup, comparison, increasing success AUC and preservation of native recoveries; permuting logit-to-box associations predicts loss of downstream AUC benefit, rather than only a changed density. No unsupported numeric outcome or resource bar appears; the missing prediction-guided prior-art baseline is a separate strengthen-only concern, not a structural deficiency of the stated falsification."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "revise",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "The paper-pointed comparison establishes substantial occupied operations but not exact-mechanism overlap, so the hard floor does not fire; a defensible residual needs explicit attribution and a direct prediction-guided baseline. `falsification_structure_check` is sound, and the supplied blocking-findings array is empty; its diagonal-mode regime is already acknowledged, while its three parameter notes do not justify blocking or standalone revision targets. The independent CPU geometry check gives monotone quantiles, maximum CDF round-trip error 1.11e-16 and 484/1024 sites in the central square for the stated illustrative assignment, establishing computability only; actual native decoding, AUC, model distortion and latency remain unexecuted, and unavailable full texts remain unknown.",
+  "revision_targets": [
+    {
+      "target_id": "R1",
+      "scope": "tactical",
+      "field": "differentiation_from_lit",
+      "issue": "The paper-pointed threat exposes direct density-allocation antecedents and a much closer prediction-guided separable-warp comparator than the current listed tracking-memory/expansion neighbors.",
+      "fix_direction": "Add source-grounded entries for pool DECNN and the separately supplied FOVEA evidence, preserving their actual provenance. Attribute density-based allocation and FOVEA's previous-prediction guidance, fixed canvas, separability, box decoding and anti-cropping operations; state that the remaining testable hypothesis is the specified bounded inherited-support/dense-response mixture and quantile mapping under frozen V1, without claiming the standard quantile construction itself is new or deriving novelty from the UAV task label. Treat superiority as untested and make no absence claim for unavailable methods."
+    },
+    {
+      "target_id": "R2",
+      "scope": "falsification",
+      "field": "falsification_prediction",
+      "issue": "The paper-pointed comparison shows that center-only foveation does not control for existing previous-prediction-guided, separable, support-protected foveation.",
+      "fix_direction": "STRENGTHEN-ONLY: retain the entire existing experiment, claim, metric, variable and every control verbatim. ADD a source-faithful FOVEA-style previous-prediction KDE plus reflected-attraction baseline adapted to the same V1 interface, with matched envelope, native canvas, inference count and development tuning opportunities; report preprocessing latency rather than assume equal cost. ADD a map-only arm feeding the candidate's own density into that attraction map, retaining its mixture, so any benefit of marginal quantiles can be distinguished from saliency construction. Evaluate these arms on the already committed paired continuation AUC and native-recovery outcomes; if they retain the effect, do not claim a method advance over prediction-guided foveation."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "request_id": "d4a70ad0-71b1-40dc-b25e-3bf28209f400",
+  "attempts": 1,
+  "result_sha256": "5da332e9e9916e990b2ba519af137a2d1152a4dfd5d345caddb5c3cb5d525a9e",
+  "findings": [
+    {
+      "validator": "alias_collateral_unjustified",
+      "severity": "warn",
+      "message": "alias_terms[] queries none of these Phase 1 collateral families and composition_note does not name them: Condensation / particle-filter visual tracking. Add one alias term per family in THAT field's vocabulary, or say in composition_note which family is unreachable from this mechanism and why."
+    }
+  ],
+  "accepted": false
+}
