@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-225已按最新授权实现冻结训练状态来源×在线反馈，补齐native_pair适配器＋原生状态推进；优先于224微调排障。8冻结权重，0训练，342新完整OOF/18串与独立spawn对照，原生/两mm/own_nn历史端点精确核验，两nn状态链精确原生；默认同L20首次UUID可变、续跑runtime锁定。12表TXT、总体进度、断点复用；6项CPU测试73.696秒通过，含真实独立spawn合成完整流程，真实GPU待运行。[协议与服务器入口](experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage225_local_validation_20261129.json)
+
+Stage-224真实结果已复核：原生/baseline/stability/truncation/joint/edge AUC64.4185/58.1960/58.1405/58.5575/58.6025/58.4383，主joint−baseline+.4065区间跨零，joint对原生−5.8160且新增五源失败。训练/梯度执行有效，但cut截断IoU未超baseline；固定历史改善没有转化为自身闭环能力。14表、12160组/126汇总/705配对复算差0，原包归档。暂停本版，不认定两个有效贡献；下一步仅建议先核共同微调损伤，未启动新阶段。[结果与建议](experiments/06_sgla_uav_tracking/STAGE224_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage224_review_audit_20261129.json)
+
 Stage-224稳定性梯度检查已修复为probe_v3：原图包含判定修正float32覆盖率误排除，整数窗口配对、有效步自适应探测；真无支持或全程零梯度仍停止并保存诊断。可从已知identity_v2根严格核验导入原始F7，仅重算支持字段，各组模型重训，默认独立probe_v3输出。完整13项CPU回归185.727秒通过，真实L20复跑待验证。[修复与缓存复用命令](experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md) · [核验记录](experiments/06_sgla_uav_tracking/results/stage224_support_probe_fix_validation_20261129.json)
 
 Stage-224零头控制已修复为identity_v2：零残差用差值重构精确保留原size/offset，核验/固定读出改为在线batch1和原生Torch/Python解码顺序；0.001px容差不变，逐视图失败诊断先落盘。6项完整CPU回归＋2项定向检查通过，真实L20复跑待验证。默认改为独立output/stage224/crop_stability_visible_anchor_identity_v2，旧输出/协议不改、不删缓存。[修复与重跑命令](experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md)

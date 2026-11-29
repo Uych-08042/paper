@@ -335,8 +335,16 @@ tools/run_stage224_crop_factorial.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md text eol=lf
+tools/review_stage224_results.py text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE224_RESULTS_REVIEW.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage224_results_20261129T112046Z_902430.txt -text
 tools/stage223_quality_experiment.py text eol=lf
 tools/test_stage223_quality_gradient.py text eol=lf
 tools/run_stage223_quality_gradient.sh text eol=lf
+tools/stage225_state_feedback.py text eol=lf
+tools/stage225_state_feedback_common.py text eol=lf
+tools/test_stage225_state_feedback.py text eol=lf
+tools/run_stage225_state_feedback.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/results/stage223_results_20261128T171446Z_524144.txt -text

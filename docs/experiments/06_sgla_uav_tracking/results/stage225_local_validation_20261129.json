@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-29",
+  "stage": 225,
+  "status": "CPU_PASSED_SERVER_GPU_PENDING",
+  "tests": 6,
+  "seconds": 73.696,
+  "real_cpu_spawn": true,
+  "synthetic_trajectories": 342,
+  "smoke_pairs": 18,
+  "result_tables": 12,
+  "new_training_updates": 0,
+  "frozen_model_count": 8,
+  "primary": "own_pair__nn_minus_native_pair__nn",
+  "source207_208_correct_model_digests_match": true,
+  "reviewed_207_208_212_roster_folds_runtime_physical_json_binding": true,
+  "source_model_receipt_sha_tamper_rejection": true,
+  "historical_npz_metadata_sha_tamper_rejection": true,
+  "single_dual_bridge_and_native_state_identity": true,
+  "hook_cleanup_on_exception": true,
+  "committed_trace_resume_and_result_tamper_rejection": true,
+  "source_weighted_primary_and_interaction_direction": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "limitations": [
+    "Real server PT/NPZ/image data not available locally; no L20 inference or tracking gains claimed.",
+    "Complete CPU workflow uses real small repository CENTER and synthetic image tensors; server production loader tested separately with synthetic bound checkpoints and reviewed real source metadata.",
+    "No remote login, GPU experiment launch, old source modifications, commit or push."
+  ],
+  "files": {
+    "tools/stage225_state_feedback.py": "fbfae096b4d2b6220221587e11e16aab8c6920485aef6140ef6a8d226d48f992",
+    "tools/stage225_state_feedback_common.py": "b653ae1925efbce4c2f68ac5f1228e4a0d3381fd7c053e7de08ab1c70669e36e",
+    "tools/test_stage225_state_feedback.py": "a88026ed75734ba0593ce9ad2c7360a9d99f1a0c334bee9a391df15d1b47ec88",
+    "tools/run_stage225_state_feedback.sh": "c255b58953f9c7b4bdac04b376cf1f138e6b470b4214722c5a5e666168034020",
+    "docs/experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md": "993a2eb2db55b12c99c915f211f95c531345b2ab5fdcd88f758224176f416a0d"
+  }
+}

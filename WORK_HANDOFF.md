@@ -2,6 +2,12 @@
 
 更新日期：2026-11-29（Asia/Hong_Kong）
 
+**Stage-225已按最新授权实现：冻结训练状态来源×在线反馈，真实GPU待运行。** 接续论文主线讨论，优先补齐native_pair适配器＋原生状态推进的缺失格点；此项取代此前224原生CENTER微调A/B作为当前下一步，224排障方案保留。只用208中复现207的8个冻结适配器，0训练，342新完整OOF（新格点76＋历史条件同卡重放266），18串/独立spawn对照、12表TXT/总体进度/断点复用。原生与两mm桥接208，own_nn桥接212，两个nn状态链须精确原生；仅允许同L20首次UUID变化、续跑锁runtime。6项CPU测试73.696秒通过，含真实独立spawn完整合成流程。[协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md)
+
+**实验设计约定已按用户纠正：每一步只改一个模块/因素。** Stage-224共同baseline同时变更全头微调、残差和四视图，不能逐项归因。下一步建议已改为先原生A vs仅native样本微调原CENTER的B，不加残差/GT增强；其后才逐项引入残差、full、shifted_full、cut，再分别验证两个研究因素。各训练组从同一原生权重独立重训、同预算，不接上一组checkpoint；尚未实现或启动新实验。相邻差异为条件增量，交互另验。[修正方案](docs/experiments/06_sgla_uav_tracking/STAGE224_RESULTS_REVIEW.md)
+
+**Stage-224真实结果已复核，见0.245：两因素增量与原生保护均未建立，暂停本版原型。** 原生/baseline/stability/truncation/joint/edge AUC64.4185/58.1960/58.1405/58.5575/58.6025/58.4383；主joint−baseline+.4065、名义CI[−1.2265,+2.2393]，21正17负，去最大正源转负。joint−原生−5.8160；梯度/训练有效，cut截断IoU未超baseline，joint新增五源失败。固定父框IoU改善与自身闭环严重损伤并存；建议先验证共同微调设置，不把1/3写两个有效贡献。14表/12160组/120+6汇总/640+65配对复算差0，原包已归档；225未实现。[结果复核](docs/experiments/06_sgla_uav_tracking/STAGE224_RESULTS_REVIEW.md)
+
 **Stage-224稳定性梯度检查错误已修复为probe_v3，见0.244；真实L20复跑待验证。** 本地复现float32覆盖率0.99999991将完整目标误排除，现按原图GT与实际整数窗口判支持；有效步持续探测至非零，真无支持/全程零梯度仍停止并落盘。新增已知identity_v2原始F7的manifest/逐文件SHA核验导入，只重算四项支持字段，旧模型不导入；默认新probe_v3根。[修复与复用命令](docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md)
 
 **Stage-224零残差控制启动错误已修复，见0.243；真实L20复跑待验证。** 本地复现旧零残差map漂移5.96e−8，并补batch近似并列峰/大裁剪测试；差值重构保持原map、核验与固定读出走batch1和原生解码。0.001px不放宽，8项CPU检查通过（6完整＋2专项），默认独立identity_v2输出；旧manifest/缓存保留。科学设计和20模型/418轨迹不变。[修复与运行](docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md)
@@ -3818,6 +3824,30 @@ CPU完整6项回归95.263秒通过，新增大裁剪精确解码/诊断落盘/�
 
 完整13项CPU回归185.727秒通过；此前5项专项分别24.931s＋12.859s通过，包含非方形误分类、原固定步漏探、真零梯度退出、F7导入/续用/篡改与runtime/模型变更拒绝、无支持训练前停止。完整流程20模型/5120更新、44合成轨迹、14表、fit隔离/模型续用及诊断审计篡改拒绝均通过。CLI/Python3.10语法/Bash语法和diff检查通过；原协议与identity_v2数值说明、模型文件SHA均保持原值。真实L20/独立spawn/跟踪收益未验证，不代commit/push。详见[修复及服务器命令](docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md)与[核验记录](docs/experiments/06_sgla_uav_tracking/results/stage224_support_probe_fix_validation_20261129.json)。
 
+### 0.245 Stage-224真实结果复核：未建立两因素增量，共同训练损伤显著
+
+用户提供stage224_results_20261129T112046Z_902430.txt，已原字节归档，SHA e19691b76a2ad3d90e49f2dcbe9fa79d9404f88b03d1cdf264b50bfcb3a72398。14表/两个JSON/三个协议、223来源包/208划分通过；代码41精确8仅EOL。145920cell独立复算12160组/120汇总/640配对，418视频摘要复算6汇总/65配对，最大差0，原生38条导出非计时指标精确208；2753内部PT/NPZ/receipt仅有哈希引用，未独立核原始张量/GPU或轨迹帧。22组串并行、38源原生/零头误差0为服务器导出声明。
+
+20模型5120更新全部完成，五组同初值/draws/2493577参数/预算，最终state均不同；1823/1824个有效配对，实际各模型draw256次均有效，stability/joint梯度最大元素.5683～11.9568非零，共24probe反传。完整fit池task均下降，但5120步全clip，未证明充分收敛。stability的平均fit一致性反而弱于baseline（一个fold/seed拖累），joint对truncation四模型略改善，不冒充held稳定性证据。
+
+全轨迹原生/baseline/stability/truncation/joint/edge AUC64.418451/58.196005/58.140508/58.557500/58.602470/58.438305。唯一主joint−baseline+.406464、CI[−1.226496,+2.239294]，21正17负，中位+.148168；两seed+.130626/+.682303，去0076最大正源转−.179367，去0076/0169转−.612459。因素简单效应、差中差、truncation−edge完整轨迹区间均跨零；stability与truncation对baseline两seed均异号。joint−原生−5.815982，CI[−11.428522,−.846954]，23源受损。
+
+零热图每模型fit池平均543降75确实改变监督，但held cut truncation IoU.184227低于baseline.185299，joint.184152；truncation只优于更弱edge.178755，不建立目标条件增量。固定原生父框baseline从原生IoU.657246升.665238，却整轨AUC降6.222446；不能指定GT增强、全头微调或闭环反馈某项为唯一触因。joint新增0080/0170/0174/0199/0304五源失败，丢22条原生恢复事件—seed记录/10源；0331第383帧原生.749536→joint双seed0，GT完整覆盖。
+
+按原停止规则暂停本版两因素原型；不把执行成功或较受损baseline的微增写成两个有效贡献。用户随后明确每步只改一个模块/因素，替代此前直接做native四次vs四视图的建议：先原生A vs仅native样本微调原CENTER的B（无残差/GT增强），再逐项引入残差、full、shifted_full、cut。各组同原生初始化、draws/256×4，独立训练，不接上一组checkpoint；稳定性/截断锚点随后各自单独比较，再测联合。仅建议，未实现/启动225，不自动扫参或开确认集。完整见[结果报告](docs/experiments/06_sgla_uav_tracking/STAGE224_RESULTS_REVIEW.md)及[机器复算](docs/experiments/06_sgla_uav_tracking/results/stage224_review_audit_20261129.json)。
+
+### 0.246 Stage-225冻结训练来源×状态反馈：已实现，真实GPU待运行
+
+用户在综合主线讨论后授权“进行下一步实验”。最新任务是补齐“原生状态训练适配器＋原生状态推进”，不是继续优化224头/裁剪或重训PPO。新增225 runner/common/test/shell与独立协议，不修改任何旧阶段冻结代码/权重/协议。
+
+208物理模型树的native_pair/own_pair matched_spatial八权重，逐PT/receipt SHA与metadata/scope绑定208，再核state精确对应207；同fold/seed初值和draws须相同。两反馈使用同一冻结权重，对外总取适配框；mm写适配状态，nn写当前同裁剪原生状态。四格均1 crop/1原生selector/6共享＋2次同候选block/2CENTER；原生7block/1head。GT只首帧与离线评分，不增加224残差/增强/锚点，不重训或扫参。
+
+全38源双seed342新完整轨迹；两个固定源前4帧18组单worker串行/独立spawn双worker精确对照，完整两nn的reference/parent/next_parent/layer精确本轮原生，原生与两mm桥接208、own_nn桥接212。需要208/212物理run供模型和历史NPZ，207仅固定已归档TXT，不要求207物理根。所有38源历史端点在新推理前预检。仅同GPU型号首次UUID变化，所有组当前卡重跑、历史非计时数组仍精确，否则停止；续跑同runtime。
+
+唯一主要比较own_pair__nn−native_pair__nn AUC；另mm来源效应、每来源nn−mm、各组对原生和own_mm能力保护，差中差(own_mm−native_mm)−(own_nn−native_nn)单列。20000次源bootstrap，先源内平均seed再38源等权；不显著不当等效，也不拿单格显著差异替代交互检验。12表/decision/manifest自动TXT，总体进度和逐视频×arm×seed原子续用，未提交轨迹重跑。
+
+入口bash tools/run_stage225_state_feedback.sh；默认根output/stage225/training_state_feedback_v1，读取STAGE208_ROOT/STAGE212_ROOT、原七图像源和CHECKPOINT，GPU0/workers2。6项CPU测试73.696秒通过，含342条真实小型CENTER/合成图像轨迹、1/2 worker独立spawn、18精确对照、状态链/单路桥接、模型与历史NPZ SHA/receipt拒篡改、hook异常清理、缓存续用与主比较/交互源等权计算。真实207/208/212原包、八模型state摘要和来源JSON绑定通过；CLI、Python3.10 AST、Bash语法通过。未登录服务器运行GPU，未产生新真实AUC，不代commit/push。详见[协议](docs/experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md)与[本地核验](docs/experiments/06_sgla_uav_tracking/results/stage225_local_validation_20261129.json)。
+
 ## 1. 接手后首先要知道的结论
 
 用户于 2026-10-29 明确重申：**核心目标是以 SGLA 为基础开展无人机跟踪研究。**主任务保持给定首帧目标框的单目标跟踪，主要基线保持原生 SGLATrack；后续方法应在其上形成可测的改进。既有模型压缩探索继续保留，跟踪性能与资源收益分别验证。文献中的检测方法可提供机制参考，不能据此默认更换任务和主基线。
@@ -4116,6 +4146,7 @@ Stage-46、46B、47、48已由用户报告完成，Stage-49已提供focus／onse
 
 ## 10. 用户协作约定
 
+- 用户明确要求实验每步只改一个模块或因素，先验证单项再组合；保持其他训练设置与预算一致，各组从同一基础checkpoint独立训练，避免累计训练量混入模块效应。相邻对比的条件效应与模块交互要分开说明。
 - 核心任务保持以原生 SGLA 为基础的无人机单目标跟踪。未经用户另行要求，不把检测文献调研解释为切换到检测任务，也不以 YOLOFT 等检测器替换主要基线。
 - 选题以“新增价值、可验证差异与后续发展空间”为重点。存在相似工作是建立基线和寻找改进点的依据，不是直接否定方向的理由。
 - 想法不成熟时，具体说明可以改善哪个环节、形成什么差异、怎样用最小实验验证；诊断和小原型可并行推进，不要求先完成所有机制证明才允许尝试。已有冻结实验结论和证据标准保持不变。
