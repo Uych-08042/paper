@@ -26,6 +26,8 @@ old = base.old
 SCHEMA = common.SCHEMA
 ARMS = model_code.ARMS
 PROTOCOL = REPO/'docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md'
+REPAIR_PROTOCOL = REPO/'docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md'
+NUMERIC_REVISION = 'zero_identity_singleton_v2'
 FILES = ('tools/stage224_crop_model.py', 'tools/stage224_crop_common.py',
          'tools/stage224_crop_experiment.py', 'tools/run_stage224_crop_factorial.sh')
 
@@ -36,6 +38,8 @@ def check_code(plan):
             raise ValueError('Changed frozen dependency '+n)
     if file_hash(PROTOCOL) != plan['protocol_sha256']:
         raise ValueError('Changed Stage-224 protocol')
+    if plan.get('numeric_revision') != NUMERIC_REVISION or file_hash(REPAIR_PROTOCOL) != plan.get('repair_protocol_sha256'):
+        raise ValueError('Changed numeric repair binding; use the new identity-v2 output directory')
 
 
 def fail(root, metadata, step):
@@ -47,6 +51,65 @@ def tensor_batch(rt, bank, pairs):
     return {k: rt.torch.as_tensor(np.stack([bank[g][k][i] for g,i in pairs]),
              device=next(rt.net.parameters()).device, dtype=rt.torch.float32)
             for k in ('features', 'target', 'bounds', 'side', 'origin', 'pair_valid', 'pair_distance')}
+
+
+def image_box(rt, head, maps, parent, factor, image_hw):
+    """Execute the public tracker's selected-box Torch/Python arithmetic order.
+
+    Do not replace cal_bbox/mean/search_size/factor by a NumPy dense surrogate:
+    tiny rounding differences can exceed the pixel tolerance on large crops.
+    """
+    from lib.utils.box_ops import clip_box
+    score,size,offset = maps
+    if len(score) != 1:
+        raise ValueError('Online image-box decoding requires a singleton view')
+    box = head.cal_bbox(score*rt.tracker.output_window,size,offset).view(-1,4)
+    cx,cy,w,h = (box.mean(dim=0)*rt.tracker.params.search_size/float(factor)).tolist()
+    px,py,pw,ph = map(float,parent)
+    half = .5*rt.tracker.params.search_size/float(factor)
+    cx_real = cx+(px+.5*pw-half)
+    cy_real = cy+(py+.5*ph-half)
+    decoded = clip_box([cx_real-.5*w,cy_real-.5*h,w,h],int(image_hw[0]),int(image_hw[1]),margin=10)
+    return np.asarray(decoded,float)
+
+
+def zero_control(root,plan,rt,head,data,group,artifacts):
+    """Retain per-view evidence before rejecting any zero-identity mismatch."""
+    path = root/'zero_readout_diagnostics'/(group+'.npz')
+    metadata = dict(plan_fingerprint=plan['fingerprint'],group=group,frame=int(data['frame_id'][0]),
+                    kind='native_singleton_vs_zero_singleton_with_batch_diagnostic')
+    def compute():
+        feature = rt.torch.as_tensor(data['features'][0],device=next(rt.net.parameters()).device)
+        zero = model_code.inference_maps(head,feature)
+        raw = model_code.inference_maps(rt.net.box_head,feature)
+        batched = rt.net.box_head.get_score_map(feature)
+        rows = []
+        for j,view in enumerate(model_code.VIEWS):
+            one = lambda maps: tuple(v[j:j+1] for v in maps)
+            zbox = image_box(rt,head,one(zero),data['parent'][0,j],data['factor'][0,j],data['image_hw'][0,j])
+            rbox = image_box(rt,rt.net.box_head,one(raw),data['parent'][0,j],data['factor'][0,j],data['image_hw'][0,j])
+            cell = lambda maps: int((maps[0][j]*rt.tracker.output_window).flatten().argmax())
+            rows.append(dict(view=view,zero_cell=cell(zero),raw_singleton_cell=cell(raw),raw_batch4_cell=cell(batched),
+                zero_box_error=float(np.abs(zbox-data['native_box'][0,j]).max()),
+                raw_singleton_box_error=float(np.abs(rbox-data['native_box'][0,j]).max()),
+                zero_score_error=float((zero[0][j]-raw[0][j]).abs().max()),
+                zero_size_error=float((zero[1][j]-raw[1][j]).abs().max()),
+                zero_offset_error=float((zero[2][j]-raw[2][j]).abs().max()),
+                batch4_score_error=float((batched[0][j]-raw[0][j]).abs().max())))
+        return {k:np.asarray([r[k] for r in rows]) for k in rows[0]}
+    with rt.torch.no_grad():
+        data_diag,_ = old.cache(path,metadata,compute)
+    old.record(root,path,artifacts)
+    report = old.sealed(dict(metadata,views=[{k:v[j].item() for k,v in data_diag.items()} for j in range(4)],
+        tolerance_px=.001,numeric_revision=NUMERIC_REVISION))
+    json_path = path.with_suffix('.json'); publish_identical(json_path,report)
+    artifacts[json_path.relative_to(root).as_posix()] = file_hash(json_path)
+    maximum = float(data_diag['zero_box_error'].max())
+    if maximum > 1e-3 or not np.isfinite(data_diag['zero_box_error']).all():
+        j = int(data_diag['zero_box_error'].argmax())
+        raise ValueError(f'Zero-residual head mismatch: group={group}, frame={metadata["frame"]}, '
+            f'view={data_diag["view"][j]}, max_error={maximum:.9g}px (>0.001px); diagnostics: {json_path}')
+    return maximum,float(data_diag['raw_singleton_box_error'].max()),int((data_diag['raw_batch4_cell']!=data_diag['raw_singleton_cell']).sum())
 
 
 def capture(native, image, parent, frame):
@@ -117,20 +180,11 @@ def collect(root, plan, native, entries, dataset, source_bank, progress, artifac
                 raise ValueError('Nonfinite collected crop data')
         bank[g] = value
         old.record(root, path, artifacts)
-        with rt.torch.no_grad():
-            feature = rt.torch.as_tensor(value['features'][0],device=next(rt.net.parameters()).device)
-            score,size,offset = zero_head.get_score_map(feature)
-            zero_error = 0.
-            for j in range(4):
-                grid = common.protocol.dense_image_boxes(size[j].cpu().numpy(),offset[j].cpu().numpy(),value['parent'][0,j],
-                    value['factor'][0,j],rt.tracker.params.search_size,value['image_hw'][0,j])
-                cell = int((score[j]*rt.tracker.output_window).flatten().argmax())
-                zero_error = max(zero_error,float(np.abs(grid[cell]-value['native_box'][0,j]).max()))
-            if zero_error > 1e-3:
-                raise ValueError('Zero-residual head does not reproduce native readout (>0.001px)')
+        zero_error,raw_error,batch_changes = zero_control(root,plan,rt,zero_head,value,g,artifacts)
         progress.advance()
         controls.append(dict(group=g, samples=len(value['frame_id']), raw_box_max_error=float(np.abs(value['native_box'][:,0]-src['native_box']).max()),
             zero_head_box_max_error=zero_error,zero_head_control_views=4,
+            raw_singleton_box_max_error=raw_error,batch4_peak_changes=batch_changes,
             raw_factor_max_error=float(np.abs(value['factor'][:,0]-src['factor']).max()),
             layer_differences=int((value['layer'][:,0]!=src['native_layer']).sum())))
         if controls[-1]['layer_differences'] or controls[-1]['raw_factor_max_error'] > 1e-12:
@@ -226,13 +280,13 @@ def readout(rt, model, data, progress):
     with torch.no_grad():
         for i,frame in enumerate(data['frame_id']):
             feature = torch.as_tensor(data['features'][i],device=next(rt.net.parameters()).device)
-            score,size,offset = model.get_score_map(feature)
+            score,size,offset = model_code.inference_maps(model,feature)
             for j,view in enumerate(model_code.VIEWS):
-                grid = common.protocol.dense_image_boxes(size[j].cpu().numpy(),offset[j].cpu().numpy(),data['parent'][i,j],
-                    data['factor'][i,j],rt.tracker.params.search_size,data['image_hw'][i,j])
+                box = image_box(rt,model,(score[j:j+1],size[j:j+1],offset[j:j+1]),data['parent'][i,j],
+                    data['factor'][i,j],data['image_hw'][i,j])
                 cell = int((score[j]*rt.tracker.output_window).flatten().argmax())
                 rows.append(dict(frame=int(frame),view=view,stratum=str(data['stratum'][i,j]),
-                    output_iou=float(old.tracking_iou(grid[cell],data['truth'][i])),
+                    output_iou=float(old.tracking_iou(box,data['truth'][i])),
                     native_iou=float(old.tracking_iou(data['native_box'][i,j],data['truth'][i])), selected_cell=cell))
             progress.advance()
     return rows
@@ -425,6 +479,7 @@ def experiment(root,plan,native,entries,dataset,source_bank,config):
         parallel_smoke_seconds=parallel_seconds,workers=config['workers'],new_full_trajectories=len(tables['seed_video']),
         new_sampled_searches=4*n,collection_image_reads=n+len(plan['entries']),train_head_examples=4*len(tables['training']),
         zero_head_control_examples=4*len(plan['entries']),
+        native_head_replay_examples=8*len(plan['entries']),
         fixed_readout_head_examples=4*trained*n,fit_pool_head_examples=8*per_fold*fit_states,confirmation_groups_opened=0)]
     hashes = {}
     for name,rows in tables.items():
@@ -494,6 +549,7 @@ def main():
         if file_hash(packet) != '8bca754ce70570e5af5f7d7019ff32e553579249035fafde1aff86cc9f5c934f':
             raise ValueError('Changed reviewed Stage223 design evidence')
         plan = old.sealed(dict(schema=SCHEMA,source194=d194['fingerprint'],source223_packet_sha256=file_hash(packet),
+            numeric_revision=NUMERIC_REVISION,repair_protocol_sha256=file_hash(REPAIR_PROTOCOL),
             entries=p208['entries'],folds=p208['folds'],runtime=actual,runtime_binding=binding,code_sha256=code,
             protocol_sha256=file_hash(PROTOCOL),design=dict(updates=common.UPDATES,views=list(model_code.VIEWS),
                 seeds=list(common.SEEDS),arms=list(ARMS),learning_rate=1e-5,weight_decay=1e-4,gradient_clip=1.,consistency_weight=1.,

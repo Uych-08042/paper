@@ -104,6 +104,86 @@ class Tests(unittest.TestCase):
             b = native.step(image,parent)['box']
         np.testing.assert_allclose(a,b,atol=1e-3,rtol=0); native.assert_frozen()
 
+    def test_zero_residual_maps_bit_identity_with_live_gradient(self):
+        torch = self.torch; native = native_fixture(); rt = native.rt
+        x = torch.randn(3,8,4,4)
+        model = run.model_code.build(torch,rt.net.box_head,8)
+        with torch.no_grad():
+            raw = rt.net.box_head.get_score_map(x)
+        actual = model.get_score_map(x)
+        for expected,value in zip(raw,actual):
+            self.assertTrue(torch.equal(expected,value),
+                'Zero residual changed native map by '+str(float((expected-value).abs().max())))
+        # An exact zero-output identity must retain the trainable residual path.
+        (actual[1].sum()+actual[2].sum()).backward()
+        self.assertGreater(float(model.corner.weight.grad.abs().max()),0.)
+
+    def test_singleton_inference_rejects_batch_dependent_peak_changes(self):
+        torch = self.torch; native = native_fixture()
+        center_type = type(native.rt.net.box_head)
+        class NearTie(torch.nn.Module):
+            feat_sz = 4
+            cal_bbox = center_type.cal_bbox
+            def get_score_map(self,x):
+                score = x.new_full((len(x),1,4,4),.01)
+                score[:,:,1,1] = .5; score[:,:,1,2] = .5
+                # Deterministic stand-in for small batch-dependent kernel drift.
+                if len(x)>1:
+                    score[:,:,1,2] += 1e-7
+                return score,x.new_full((len(x),2,4,4),.3),x.new_full((len(x),2,4,4),.2)
+        original = NearTie()
+        model = run.model_code.build(torch,original,8)
+        x = torch.randn(4,8,4,4)
+        reference = [original.get_score_map(x[i:i+1])[0].flatten().argmax().item() for i in range(4)]
+        batched = model.get_score_map(x)[0].flatten(1).argmax(1).tolist()
+        self.assertNotEqual(reference,batched)
+        single = run.model_code.inference_maps(model,x)[0].flatten(1).argmax(1).tolist()
+        self.assertEqual(reference,single)
+
+    def test_large_crop_native_decoder_identity(self):
+        torch = self.torch; native = native_fixture(); rt = native.rt
+        model = run.model_code.build(torch,rt.net.box_head,8).requires_grad_(False)
+        parent = np.array([1e7,2e7,2.5e6,2.5e6]); factor = 256/1e7
+        hw = np.array([100000000,100000000]); x = torch.randn(8,8,4,4)
+        legacy_error = 0.
+        with torch.no_grad():
+            raw = run.model_code.inference_maps(rt.net.box_head,x)
+            fixed = run.model_code.inference_maps(model,x)
+            yy,xx = torch.meshgrid(torch.arange(4),torch.arange(4),indexing='ij')
+            grid = torch.stack((xx,yy)).float()[None]
+            center = (grid+raw[2])/4
+            lower,upper = center-raw[1]/2,center+raw[1]/2
+            old_maps = (raw[0],(upper-lower).clamp_min(1e-6),(lower+upper)/2*4-grid)
+            for i in range(len(x)):
+                one = lambda maps:tuple(v[i:i+1] for v in maps)
+                expected = run.image_box(rt,rt.net.box_head,one(raw),parent,factor,hw)
+                actual = run.image_box(rt,model,one(fixed),parent,factor,hw)
+                np.testing.assert_array_equal(expected,actual)
+                legacy = run.image_box(rt,model,one(old_maps),parent,factor,hw)
+                legacy_error = max(legacy_error,float(np.abs(legacy-expected).max()))
+        self.assertGreater(legacy_error,.001)
+
+    def test_zero_failure_keeps_tolerance_and_writes_diagnostics(self):
+        torch = self.torch; native = native_fixture(); rt = native.rt
+        model = run.model_code.build(torch,rt.net.box_head,8).requires_grad_(False)
+        x = torch.randn(4,8,4,4); parent = np.array([60.,60.,20.,20.]); hw = [200,200]; factor = 256/80
+        with torch.no_grad():
+            raw = run.model_code.inference_maps(rt.net.box_head,x)
+            boxes = np.stack([run.image_box(rt,rt.net.box_head,tuple(v[i:i+1] for v in raw),parent,factor,hw) for i in range(4)])
+        boxes[0,0] += .01
+        data = dict(features=x.numpy()[None],frame_id=np.array([1]),parent=np.tile(parent,(1,4,1)),factor=np.full((1,4),factor),
+            image_hw=np.tile(hw,(1,4,1)),native_box=boxes[None])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); plan = run.old.sealed(dict(fixture='bad-reference'))
+            with self.assertRaisesRegex(ValueError,'max_error='):
+                run.zero_control(root,plan,rt,model,data,'uav0001',{})
+            report = run.old.read_sealed(root/'zero_readout_diagnostics/uav0001.json')
+            self.assertEqual(report['tolerance_px'],.001)
+            self.assertGreater(report['views'][0]['zero_box_error'],.001)
+        old_plan = dict(code_sha256={},protocol_sha256=run.file_hash(run.PROTOCOL))
+        with self.assertRaisesRegex(ValueError,'new identity-v2 output directory'):
+            run.check_code(old_plan)
+
     def test_actual_intersection_and_offscreen_anchor(self):
         torch = self.torch
         target = torch.tensor([[-.3,.25,.4,.3],[.2,.3,.2,.2],[-.8,.2,.2,.3]])
@@ -185,6 +265,7 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()):
             root = Path(temp)
             plan = run.old.sealed(dict(schema=run.SCHEMA,entries=specs,folds=folds,code_sha256={},
+                numeric_revision=run.NUMERIC_REVISION,repair_protocol_sha256=run.file_hash(run.REPAIR_PROTOCOL),
                 protocol_sha256=run.file_hash(run.PROTOCOL),design=dict(updates=256),runtime={'tracker':{'device':'cpu'}}))
             run.publish_identical(root/'manifest.json',plan)
             config = dict(root=str(root),workers=2)

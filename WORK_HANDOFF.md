@@ -2,6 +2,8 @@
 
 更新日期：2026-11-29（Asia/Hong_Kong）
 
+**Stage-224零残差控制启动错误已修复，见0.243；真实L20复跑待验证。** 本地复现旧零残差map漂移5.96e−8，并补batch近似并列峰/大裁剪测试；差值重构保持原map、核验与固定读出走batch1和原生解码。0.001px不放宽，8项CPU检查通过（6完整＋2专项），默认独立identity_v2输出；旧manifest/缓存保留。科学设计和20模型/418轨迹不变。[修复与运行](docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md)
+
 **Stage-224已按用户新授权实现裁剪稳定性×截断交集锚点验证，真实GPU待运行。** 四组核心＋边界夹取朴素控制，同容量复制CENTER＋共同零角点残差，冻结原骨干/路由；同四视图数据/初值/256×4，20模型5120更新，418完整OOF。区别训练敏感性约束与部分截断锚点监督，真实fit池前后与22组串/独立spawn对照、14表TXT/总体进度。该具体操作化版本取代未实现的224 Hann排序建议，不改旧冻结实验；不把两个模块预认定为两个创新点。[协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md)
 
 **Stage-223真实结果已复核，见0.241：质量梯度有效，但新增定位收益未建立，按预案停止本MSE原型。** held原定位/分离质量/联合质量IoU .665567/.665243/.665266；主要joint−detached仅+.00002289、名义CI跨零，8正1负29平；joint对原任务−.00030058、双seed负。联合/分离全部留出格点选择相同，质量头每组改选28/3648、7好8差13平，并丢失0237同帧双seed已有适配好框。八表/456组/6汇总/54配对重算差0，四控制权重与152读出精确208。建议224只检验Hann决策一致的同帧排序，含普通排序/MSE/原任务控制，尚未实现，不进入反馈。 [结果与下一步](docs/experiments/06_sgla_uav_tracking/STAGE223_RESULTS_REVIEW.md)
@@ -3793,6 +3795,16 @@ Stage144已经做过冻结候选池/9维特征排序且难例加权损伤，不�
 本地真实CPU CENTER小通道/4×4网格、合成图像流程4项测试全部通过（最终109.235秒）；20模型5120更新/44条合成短轨迹，fit/held隔离、梯度、相同容量/初始化/draws、完整模型续用及篡改拒绝通过。CPU测试用独立fresh运行时模拟分区调度；真实进程spawn/实际V1/服务器数据验证仍待服务器执行，不能冒充已本地验证GPU并行或真实AUC。Python3.10 AST/CLI/Bash语法通过。未代commit/push，未登录服务器。
 
 入口：`bash tools/run_stage224_crop_factorial.sh`；原STAGE194_ROOT与七来源/检查点，默认L20 GPU0、workers2、新output/stage224/crop_stability_visible_anchor_v1。协议见[Stage-224](docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md)。
+
+### 0.243 Stage-224零残差重放控制修复与重跑
+
+用户回传零头误差>0.001px启动异常，发生在训练前的collect控制。原实现零残差仍size/offset→corner→size/offset往返；实际原生batch1而零头核验/固定读出batch4，且NumPy dense解码不完全复现在线Torch/Python顺序。CPU新增测试先复现5.960464477539063e-08 map差异；不能据此断言服务器唯一触因，原失败NPZ未取得。
+
+修复为zero_identity_singleton_v2：只将修正前后corner差值加回原size/offset，零初值保持map且梯度有效；核验和固定读出逐张执行，选框/回映射严格沿原生运算顺序。训练batch4、五组/20模型/5120更新/418完整轨迹及原0.001px容差不变。每源四视图保存raw singleton/zero singleton/batch4选峰、map误差和框误差，失败也先落盘JSON/NPZ/receipt。
+
+原224协议与旧输出保留，修复说明单独SHA绑定，新增numeric_revision阻止旧manifest混用；默认新根output/stage224/crop_stability_visible_anchor_identity_v2，重新采集，不导入未经验证的旧缓存。用户若残留STAGE224_ROOT须显式覆盖成新根。
+
+CPU完整6项回归95.263秒通过，新增大裁剪精确解码/诊断落盘/旧绑定拒绝2项8.042秒通过；共8项，不是L20重现或真实收益验证。CLI/Python3.10语法/Bash语法通过；原生GPU需用户Git同步后复跑，不代commit/push。详见[修复协议](docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md)。
 
 ## 1. 接手后首先要知道的结论
 

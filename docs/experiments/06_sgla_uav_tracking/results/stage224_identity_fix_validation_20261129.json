@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "stage": 224,
+  "numeric_revision": "zero_identity_singleton_v2",
+  "status": "CPU_REGRESSIONS_PASSED_L20_REPLAY_PENDING",
+  "full_suite": {
+    "tests": 6,
+    "seconds": 95.263
+  },
+  "additional_targeted_tests": {
+    "tests": 2,
+    "seconds": 8.042
+  },
+  "tests_total": 8,
+  "old_zero_map_drift_reproduced": 5.960464477539063e-08,
+  "zero_maps_exact_with_live_residual_gradient": true,
+  "batch_dependent_near_tie_fixture": true,
+  "large_crop_decoding_exact": true,
+  "original_tolerance_px": 0.001,
+  "diagnostics_written_before_failure": true,
+  "stale_numeric_binding_rejected": true,
+  "training_views_parameters_budget_unchanged": true,
+  "original_protocol_unchanged_sha256": "f7edbfa02aa18ab530d49287268e1f43507500943c8e834a55f5110689b9cc3b",
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "limitations": [
+    "No original server failure NPZ or GPU replay is available; exact L20 trigger is not confirmed.",
+    "Batch-dependent peak test is a deterministic synthetic stand-in, not measured GPU drift.",
+    "Complete CPU workflow uses synthetic images/small repository CENTER and simulated partition scheduling, not server spawn or tracking gains.",
+    "No old manifest rewrite, cache deletion, training result import, server login, commit or push."
+  ],
+  "files": {
+    "tools/stage224_crop_model.py": "cda65487f998712abcc07a7381ac7edb3672ca5fbd86079b04e3fdea752aac93",
+    "tools/stage224_crop_experiment.py": "f56eccd9c3f3f6af81470e96c3656ce3c85cf1d3ae76bf730a647583049f0df1",
+    "tools/test_stage224_crop_factorial.py": "1f8fa5a01e76781161feda6d2e52ad92062148cdd746da57561d257b2e2c7d72",
+    "tools/run_stage224_crop_factorial.sh": "53c17c0cd38a6c9efad69ed477fabc66f5678360f59669ae0f3f548c92fdf244",
+    "docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md": "07972679563d5c07c9ad1203b58add67420cdf6c9a9068c12351625a965ccda4"
+  }
+}

@@ -48,10 +48,14 @@ def build(torch, original_head, dimension):
                                     torch.arange(self.feat_sz, device=x.device), indexing='ij')
             grid = torch.stack((xx, yy)).to(x.dtype)[None]
             center = (grid + offset) / self.feat_sz
-            left, right = center-size/2+residual[:, :2], center+size/2+residual[:, 2:]
+            base_left, base_right = center-size/2, center+size/2
+            left, right = base_left+residual[:, :2], base_right+residual[:, 2:]
             lower, upper = torch.minimum(left, right), torch.maximum(left, right)
-            corrected_size = (upper-lower).clamp_min(1e-6)
-            corrected_offset = (lower+upper)/2*self.feat_sz-grid
+            # Reconstruct only the CHANGE. A size/offset -> corners -> size/offset
+            # round trip is not a floating-point identity, even at zero residual.
+            base_span = (base_right-base_left).clamp_min(1e-6)
+            corrected_size = (size+((upper-lower).clamp_min(1e-6)-base_span)).clamp_min(1e-6)
+            corrected_offset = offset+((lower+upper)-(base_left+base_right))*(.5*self.feat_sz)
             return score, corrected_size, corrected_offset
 
         def cal_bbox(self, scores, sizes, offsets, return_score=False):
@@ -62,6 +66,18 @@ def build(torch, original_head, dimension):
             chosen = score if gt_score_map is None else gt_score_map.unsqueeze(1)
             return score, self.cal_bbox(chosen, size, offset), size, offset
     return Head().eval()
+
+
+def inference_maps(model, features):
+    """Use deployment's batch-one convolution path for every cached view.
+
+    Batch-four convolutions can perturb nearly tied peaks despite identical
+    weights. Training remains the same matched batch-four objective.
+    """
+    if len(features) == 0:
+        raise ValueError('Empty inference view batch')
+    rows = [model.get_score_map(features[i:i+1].contiguous()) for i in range(len(features))]
+    return tuple(__import__('torch').cat([r[k] for r in rows],0) for k in range(3))
 
 
 def anchors(torch, target, bounds, truncation):

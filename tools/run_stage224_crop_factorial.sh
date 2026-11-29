@@ -5,7 +5,7 @@ cd "$repo"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
 export MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}"
-run="${STAGE224_ROOT:-$repo/output/stage224/crop_stability_visible_anchor_v1}"
+run="${STAGE224_ROOT:-$repo/output/stage224/crop_stability_visible_anchor_identity_v2}"
 python -u -B tools/stage224_crop_experiment.py \
   --stage194-root "${STAGE194_ROOT:-$repo/output/stage194/module_ablation_v1}" \
   --stage76-root "${STAGE76_ROOT:-$repo/output/stage76/matched_four_candidate_horizon_v1}" \
