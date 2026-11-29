@@ -334,6 +334,7 @@ tools/test_stage224_crop_factorial.py text eol=lf
 tools/run_stage224_crop_factorial.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md text eol=lf
 tools/stage223_quality_experiment.py text eol=lf
 tools/test_stage223_quality_gradient.py text eol=lf
 tools/run_stage223_quality_gradient.sh text eol=lf

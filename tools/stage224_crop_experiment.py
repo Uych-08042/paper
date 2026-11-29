@@ -28,6 +28,12 @@ ARMS = model_code.ARMS
 PROTOCOL = REPO/'docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md'
 REPAIR_PROTOCOL = REPO/'docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md'
 NUMERIC_REVISION = 'zero_identity_singleton_v2'
+PROBE_REVISION = 'physical_support_adaptive_probe_v3'
+PROBE_PROTOCOL = REPO/'docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md'
+SOURCE_V2_HASHES = {
+    'tools/stage224_crop_experiment.py':'f56eccd9c3f3f6af81470e96c3656ce3c85cf1d3ae76bf730a647583049f0df1',
+    'tools/stage224_crop_common.py':'72d82f9bcfe2ba1c4abba1c7bbbb3c1a2b4dd20138deb1deef84d3d57286cdb6',
+    'tools/run_stage224_crop_factorial.sh':'53c17c0cd38a6c9efad69ed477fabc66f5678360f59669ae0f3f548c92fdf244'}
 FILES = ('tools/stage224_crop_model.py', 'tools/stage224_crop_common.py',
          'tools/stage224_crop_experiment.py', 'tools/run_stage224_crop_factorial.sh')
 
@@ -40,6 +46,26 @@ def check_code(plan):
         raise ValueError('Changed Stage-224 protocol')
     if plan.get('numeric_revision') != NUMERIC_REVISION or file_hash(REPAIR_PROTOCOL) != plan.get('repair_protocol_sha256'):
         raise ValueError('Changed numeric repair binding; use the new identity-v2 output directory')
+    if plan.get('probe_revision') != PROBE_REVISION or file_hash(PROBE_PROTOCOL) != plan.get('probe_protocol_sha256'):
+        raise ValueError('Changed support/probe binding; use the new probe-v3 output directory')
+
+
+def checked_feature_source(source, root, plan):
+    source = Path(source).resolve()
+    common.protocol.safe_output(root,[source])
+    prior = old.read_sealed(source/'manifest.json')
+    for k in ('schema','source194','source223_packet_sha256','entries','folds','runtime','design',
+              'numeric_revision','protocol_sha256','repair_protocol_sha256'):
+        if prior.get(k) != plan.get(k):
+            raise ValueError('Feature source changed '+k)
+    if set(prior['code_sha256']) != set(plan['code_sha256']):
+        raise ValueError('Wrong feature-source dependency inventory')
+    for name,sha in prior['code_sha256'].items():
+        if sha != SOURCE_V2_HASHES.get(name,plan['code_sha256'][name]):
+            raise ValueError('Feature source is not the known identity-v2 release: '+name)
+    if prior.get('probe_revision') is not None:
+        raise ValueError('Only original identity-v2 raw banks can be imported')
+    return prior
 
 
 def fail(root, metadata, step):
@@ -133,10 +159,11 @@ def capture(native, image, parent, frame):
     return captured[0], factors[0], out
 
 
-def collect(root, plan, native, entries, dataset, source_bank, progress, artifacts):
+def collect(root, plan, native, entries, dataset, source_bank, progress, artifacts, feature_source=None):
     rt = native.rt
     bank, sampling, controls = {}, [], []
     zero_head = model_code.build(rt.torch,rt.net.box_head,rt.identity['embed_dim']).to(next(rt.net.parameters()).device).requires_grad_(False)
+    prior = checked_feature_source(feature_source,root,plan) if feature_source else None
     for spec in plan['entries']:
         g, seq = spec['group'], spec['sequence']
         src = source_bank[g]
@@ -147,6 +174,23 @@ def collect(root, plan, native, entries, dataset, source_bank, progress, artifac
         meta = dict(plan_fingerprint=plan['fingerprint'], group=g, source_arrays_sha256=fingerprint({
             k: fingerprint(np.asarray(src[k]).tolist()) for k in ('frame_id','parent','factor','truth')}))
         def compute():
+            if prior is not None:
+                source_path = Path(feature_source)/'features'/(seq+'.npz')
+                if source_path.with_suffix('.receipt.json').exists():
+                    oldmeta = dict(meta,plan_fingerprint=prior['fingerprint'])
+                    raw,_ = old.cache(source_path,oldmeta,lambda:(_ for _ in ()).throw(ValueError('Missing source feature')))
+                    repaired = common.repair_support(raw,rt.tracker.params.search_size)
+                    derived = {'coverage_fraction','stratum','pair_valid','pair_distance'}
+                    for k in set(raw)-derived:
+                        np.testing.assert_array_equal(repaired[k],raw[k],err_msg='Raw feature import changed '+k)
+                    receipt_path = root/'feature_imports'/(seq+'.json')
+                    publish_identical(receipt_path,old.sealed(dict(plan_fingerprint=plan['fingerprint'],source_plan=prior['fingerprint'],
+                        source_path=str(source_path.resolve()),source_sha256=file_hash(source_path),
+                        source_receipt_sha256=file_hash(source_path.with_suffix('.receipt.json')),
+                        derived_fields_recomputed=sorted(derived),old_pairs=int(raw['pair_valid'].sum()),
+                        new_pairs=int(repaired['pair_valid'].sum()),raw_arrays_unchanged=True)))
+                    old.reused_work(progress,4*len(raw['frame_id']))
+                    return repaired
             native.initialize(reader(dataset, files[0]), truth[0])
             rows = []
             for i, frame in enumerate(src['frame_id']):
@@ -157,16 +201,14 @@ def collect(root, plan, native, entries, dataset, source_bank, progress, artifac
                     feature, factor, out = capture(native, image, parent, frame)
                     side, origin, bounds = common.window_geometry(parent, factor, rt.tracker.params.search_size, image.shape[:2])
                     target = old.executed_crop_roi(truth[frame], parent, factor, rt.tracker.params.search_size)
-                    visible = model_code.visible_target(target, bounds)
-                    fraction = float(np.prod(visible[2:])/np.prod(target[2:]))
-                    stratum = 'absent' if fraction <= 0 else ('full' if fraction >= 1-1e-9 else 'partial')
+                    fraction,stratum = common.coverage(truth[frame],parent,factor,rt.tracker.params.search_size,image.shape[:2])
                     current.append(dict(features=feature, target=target, bounds=bounds, side=side, origin=origin,
                         parent=parent, factor=factor, image_hw=image.shape[:2], native_box=out['box'],
                         layer=out['layer'], coverage_fraction=fraction, stratum=stratum))
                     progress.advance()
                 if float(np.max(np.abs(current[0]['native_box']-src['native_box'][i]))) > 1e-3:
                     raise ValueError('Native historical fixed-state box bridge failed (>0.001px)')
-                distance = float(np.linalg.norm(current[1]['origin']-current[2]['origin']))
+                distance = common.pair_distance(current[1]['origin'],current[2]['origin'])
                 valid = current[1]['stratum'] == current[2]['stratum'] == 'full' and distance >= 1
                 row = {k: np.asarray([v[k] for v in current]) for k in current[0]}
                 rows.append(dict(row, frame_id=int(frame), truth=truth[frame], pair_valid=valid, pair_distance=max(distance, 1.)))
@@ -180,6 +222,9 @@ def collect(root, plan, native, entries, dataset, source_bank, progress, artifac
                 raise ValueError('Nonfinite collected crop data')
         bank[g] = value
         old.record(root, path, artifacts)
+        imported = root/'feature_imports'/(seq+'.json')
+        if imported.exists():
+            artifacts[imported.relative_to(root).as_posix()] = file_hash(imported)
         zero_error,raw_error,batch_changes = zero_control(root,plan,rt,zero_head,value,g,artifacts)
         progress.advance()
         controls.append(dict(group=g, samples=len(value['frame_id']), raw_box_max_error=float(np.abs(value['native_box'][:,0]-src['native_box']).max()),
@@ -212,6 +257,17 @@ def pool_metrics(rt, model, arm, bank, fold, seed, phase, progress):
         pair_count=pair_count, zero_heatmaps=zeros, **{k:v/count for k,v in total.items()})
 
 
+def consistency_support(bank, fold, draws):
+    scheduled = {1,2,len(draws)}
+    eligible_steps = [step for step,(g,i) in enumerate(draws,1) if bool(bank[g]['pair_valid'][i])]
+    return dict(fit_eligible_pairs=sum(int(np.asarray(bank[g]['pair_valid']).sum()) for g in fold['fit']),
+        drawn_eligible_steps=len(eligible_steps),scheduled_eligible_steps=[step for step in eligible_steps if step in scheduled])
+
+
+def probe_due(step, updates, pair_count, enabled, probe_max):
+    return enabled and bool(pair_count) and (probe_max<=0 or step in (1,2,updates))
+
+
 def train(root, plan, native, bank, fold, seed, arm, progress, artifacts):
     rt, torch = native.rt, native.rt.torch
     if set(fold['fit']) & set(fold['held']) or any(g not in bank for g in fold['fit']):
@@ -224,27 +280,46 @@ def train(root, plan, native, bank, fold, seed, arm, progress, artifacts):
     meta = dict(plan_fingerprint=plan['fingerprint'], fold=fold['fold'], seed=seed, arm=arm,
         fit=fold['fit'], held=fold['held'], initial_sha256=initial, draws_sha256=fingerprint(draws), updates=len(draws))
     path = root/'training'/f"f{fold['fold']}__s{seed}__{arm}.pt"
+    diagnostic = root/'probe_diagnostics'/f"f{fold['fold']}__s{seed}__{arm}.json"
     saved = old.load_model(torch, path, meta)
     if saved is not None:
         model.load_state_dict(saved['state'])
         if old.model_digest(model) != saved['scope']['state_sha256']:
             raise ValueError('Changed trained head')
         old.record(root, path, artifacts)
+        if not diagnostic.exists():
+            raise ValueError('Missing committed gradient audit')
+        support_file = diagnostic.with_name(diagnostic.stem+'__support.json')
+        if file_hash(diagnostic)!=saved.get('audit_sha256') or file_hash(support_file)!=saved.get('support_sha256'):
+            raise ValueError('Changed committed gradient/support audit')
+        artifacts[diagnostic.relative_to(root).as_posix()] = file_hash(diagnostic)
+        artifacts[support_file.relative_to(root).as_posix()] = file_hash(support_file)
         old.reused_work(progress, len(draws)+2*sum(len(bank[g]['frame_id']) for g in fold['fit']))
         return model.requires_grad_(False), saved['scope'], saved['history'], saved['fit_pool']
+    enabled = arm in ('stability','joint')
+    support = consistency_support(bank,fold,draws)
+    support_path = diagnostic.with_name(diagnostic.stem+'__support.json')
+    publish_identical(support_path,old.sealed(dict(meta,probe_revision=PROBE_REVISION,**support)))
+    artifacts[support_path.relative_to(root).as_posix()] = file_hash(support_path)
+    if enabled and support['drawn_eligible_steps']==0:
+        publish_identical(diagnostic,old.sealed(dict(meta,status='NO_ELIGIBLE_DRAWN_PAIRS',probe_revision=PROBE_REVISION,**support)))
+        raise ValueError('No eligible consistency pairs drawn; diagnostics: '+str(diagnostic))
     pools = [pool_metrics(rt,model,arm,bank,fold,seed,'before',progress)]
     opt = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=1e-4)
-    history = []; probe_max = 0.
+    history = []; probe_max = 0.; probe_calls = 0
     for step,(g,i) in enumerate(draws, 1):
         opt.zero_grad(set_to_none=True)
         loss, stats = model_code.objective(torch,model,arm,tensor_batch(rt,bank,[(g,i)]),rt.tracker.output_window)
         if not torch.isfinite(loss):
             fail(root,meta,step)
         probe = 0.
-        if step in (1,2,len(draws)) and stats['pair_count']:
+        probed = probe_due(step,len(draws),stats['pair_count'],enabled,probe_max)
+        if probed:
             grads = torch.autograd.grad(stats['consistency'],tuple(model.parameters()),retain_graph=True,allow_unused=True)
+            if any(v is not None and not torch.isfinite(v).all() for v in grads):
+                fail(root,meta,step)
             probe = max((float(v.abs().max()) for v in grads if v is not None),default=0.)
-            probe_max = max(probe_max,probe)
+            probe_max = max(probe_max,probe); probe_calls += 1
         loss.backward()
         try:
             grad = float(torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True))
@@ -258,19 +333,30 @@ def train(root, plan, native, bank, fold, seed, arm, progress, artifacts):
         history.append(dict(fold=fold['fold'], seed=seed, arm=arm, step=step, group=g, sample=i,
             loss=float(loss.detach()), task=float(stats['task'].detach()), consistency=float(stats['consistency'].detach()),
             pair_count=stats['pair_count'], zero_heatmaps=stats['zero_heatmaps'], gradient_norm=grad, sensitivity_gradient_probe=probe,
+            probe_executed=bool(probed),
             head_examples=4, prefix_examples=0))
         progress.advance()
     native.assert_frozen()
+    audit = dict(meta,probe_revision=PROBE_REVISION,**support,probe_calls=probe_calls,gradient_max=probe_max,
+        status='DISABLED_CONTROL' if not enabled else ('EFFECTIVE_GRADIENT_OBSERVED' if probe_max>0 else 'NO_EFFECTIVE_GRADIENT_ALL_ELIGIBLE'))
+    if enabled and probe_max<=0:
+        diagnostic.parent.mkdir(parents=True,exist_ok=True)
+        hp = diagnostic.with_name(diagnostic.stem+'__history.csv'); write_csv(hp,history)
+        audit.update(history_sha256=file_hash(hp),history_file=hp.name)
+    publish_identical(diagnostic,old.sealed(audit))
+    artifacts[diagnostic.relative_to(root).as_posix()] = file_hash(diagnostic)
+    if enabled and probe_max <= 0:
+        raise ValueError('No effective consistency gradient after every eligible update was checked; diagnostics: '+str(diagnostic))
     if old.model_digest(model) == initial:
         raise ValueError('Head did not update')
-    if arm in ('stability','joint') and probe_max <= 0:
-        raise ValueError('No effective consistency gradient on scheduled probes')
     pools.append(pool_metrics(rt,model,arm,bank,fold,seed,'after',progress))
     scope = dict(fold=fold['fold'], seed=seed, arm=arm, initial_sha256=initial, draws_sha256=meta['draws_sha256'],
         state_sha256=old.model_digest(model), updates=len(draws), examples=4*len(draws),
         trainable_parameters=sum(p.numel() for p in model.parameters()), sensitivity_gradient_probe_max=probe_max,
+        consistency_probe_calls=probe_calls,drawn_eligible_steps=support['drawn_eligible_steps'],
         frozen_native_unchanged=True)
-    old.save_model(torch,path,dict(state={k:v.detach().cpu() for k,v in model.state_dict().items()},scope=scope,history=history,fit_pool=pools),meta)
+    old.save_model(torch,path,dict(state={k:v.detach().cpu() for k,v in model.state_dict().items()},scope=scope,history=history,fit_pool=pools,
+        audit_sha256=file_hash(diagnostic),support_sha256=file_hash(support_path)),meta)
     old.record(root,path,artifacts)
     return model.requires_grad_(False),scope,history,pools
 
@@ -435,8 +521,8 @@ def experiment(root,plan,native,entries,dataset,source_bank,config):
     tables = {k:[] for k in common.TABLES}; artifacts = {}; started = perf_counter()
     if (root/'source_receipt.json').exists():
         artifacts['source_receipt.json'] = file_hash(root/'source_receipt.json')
-    progress.report('New four-view image/F7 collection; controlled GT crops are offline only')
-    bank,tables['sampling'],tables['source_replay'] = collect(root,plan,native,entries,dataset,source_bank,progress,artifacts)
+    progress.report('Four-view F7 collection / verified reuse; controlled GT crops are offline only')
+    bank,tables['sampling'],tables['source_replay'] = collect(root,plan,native,entries,dataset,source_bank,progress,artifacts,config.get('feature_source'))
     models = {}
     for fold in plan['folds']:
         for seed in common.SEEDS:
@@ -477,9 +563,12 @@ def experiment(root,plan,native,entries,dataset,source_bank,config):
     aggregate(root,plan,entries,tables,artifacts)
     tables['execution'] = [dict(seconds=perf_counter()-started,full_seconds=full_seconds,serial_smoke_seconds=serial_seconds,
         parallel_smoke_seconds=parallel_seconds,workers=config['workers'],new_full_trajectories=len(tables['seed_video']),
-        new_sampled_searches=4*n,collection_image_reads=n+len(plan['entries']),train_head_examples=4*len(tables['training']),
+        collection_search_budget=4*n,collection_image_read_budget=n+len(plan['entries']),
+        imported_feature_searches=sum(4*len(bank[e['group']]['frame_id']) for e in plan['entries']
+            if (root/'feature_imports'/(e['sequence']+'.json')).exists()),train_head_examples=4*len(tables['training']),
         zero_head_control_examples=4*len(plan['entries']),
         native_head_replay_examples=8*len(plan['entries']),
+        consistency_probe_extra_backwards=sum(int(r['probe_executed']) for r in tables['training']),
         fixed_readout_head_examples=4*trained*n,fit_pool_head_examples=8*per_fold*fit_states,confirmation_groups_opened=0)]
     hashes = {}
     for name,rows in tables.items():
@@ -519,12 +608,15 @@ def main():
     parser.add_argument('--checkpoint',type=Path); parser.add_argument('--gpu',type=int,default=0)
     parser.add_argument('--workers',type=int,choices=(1,2),default=2)
     parser.add_argument('--output-dir',type=Path,required=True); parser.add_argument('--check-results',action='store_true')
+    parser.add_argument('--feature-source',type=Path,help='Verified identity-v2 raw bank; support is recomputed, models are not imported')
     args = parser.parse_args(); root = args.output_dir.resolve()
     if args.check_results:
         verify(root); return
     if args.checkpoint is None or any(getattr(args,f'stage{k}_root') is None for k in keys):
         parser.error('Need original checkpoint, Stage194 and all seven frozen dataset source roots')
     common.protocol.safe_output(root,[args.checkpoint,*[getattr(args,f'stage{k}_root') for k in keys]])
+    if args.feature_source:
+        common.protocol.safe_output(root,[args.feature_source])
     with writer_lock(root):
         base.guard(root)
         if (root/'stage224_decision.json').exists():
@@ -550,12 +642,20 @@ def main():
             raise ValueError('Changed reviewed Stage223 design evidence')
         plan = old.sealed(dict(schema=SCHEMA,source194=d194['fingerprint'],source223_packet_sha256=file_hash(packet),
             numeric_revision=NUMERIC_REVISION,repair_protocol_sha256=file_hash(REPAIR_PROTOCOL),
+            probe_revision=PROBE_REVISION,probe_protocol_sha256=file_hash(PROBE_PROTOCOL),
             entries=p208['entries'],folds=p208['folds'],runtime=actual,runtime_binding=binding,code_sha256=code,
             protocol_sha256=file_hash(PROTOCOL),design=dict(updates=common.UPDATES,views=list(model_code.VIEWS),
                 seeds=list(common.SEEDS),arms=list(ARMS),learning_rate=1e-5,weight_decay=1e-4,gradient_clip=1.,consistency_weight=1.,
                 cut_fraction=.5,full_shift_fraction=.15,trainable='copied CENTER plus common zero corner residual',workers=args.workers)))
+        if args.feature_source:
+            prior = checked_feature_source(args.feature_source,root,plan)
+            body = {k:v for k,v in plan.items() if k!='fingerprint'}
+            body['feature_source'] = dict(root=str(args.feature_source.resolve()),plan_fingerprint=prior['fingerprint'],
+                manifest_sha256=file_hash(args.feature_source/'manifest.json'))
+            plan = old.sealed(body)
         publish_identical(root/'manifest.json',plan)
         config = dict(root=str(root),checkpoint=str(args.checkpoint.resolve()),gpu=args.gpu,workers=args.workers,
+            feature_source=str(args.feature_source.resolve()) if args.feature_source else None,
             source_paths={str(k):str(getattr(args,f'stage{k}_root').resolve()) for k in sources.SOURCES})
         entries,dataset = base.load_entries(config,plan); common.protocol.safe_output(root,[dataset])
         native = base.open_runtime(config,plan,'stage224_training')

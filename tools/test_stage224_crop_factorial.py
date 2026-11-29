@@ -266,6 +266,7 @@ class Tests(unittest.TestCase):
             root = Path(temp)
             plan = run.old.sealed(dict(schema=run.SCHEMA,entries=specs,folds=folds,code_sha256={},
                 numeric_revision=run.NUMERIC_REVISION,repair_protocol_sha256=run.file_hash(run.REPAIR_PROTOCOL),
+                probe_revision=run.PROBE_REVISION,probe_protocol_sha256=run.file_hash(run.PROBE_PROTOCOL),
                 protocol_sha256=run.file_hash(run.PROTOCOL),design=dict(updates=256),runtime={'tracker':{'device':'cpu'}}))
             run.publish_identical(root/'manifest.json',plan)
             config = dict(root=str(root),workers=2)
@@ -291,9 +292,125 @@ class Tests(unittest.TestCase):
                 model2,scope2,_,_ = run.train(Path(other),plan,native,polluted,folds[0],2132,'baseline',run.OverallProgress('fit',264),{})
             self.assertEqual(scope['state_sha256'],scope2['state_sha256'])
             native.assert_frozen()
+            audit = root/'probe_diagnostics/f0__s2132__baseline.json'
+            audit.write_bytes(audit.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'Changed committed gradient/support audit'):
+                run.train(root,plan,native,cached,folds[0],2132,'baseline',run.OverallProgress('reject',264),{})
             (root/'stage224_cells.csv').write_text('tampered')
             with self.assertRaises(ValueError):
                 run.verify(root)
+
+    def test_nonbinary_geometry_and_integer_pair_distance(self):
+        truth = np.array([60.,60.,2.,6.])
+        parent = run.common.requested_parents(truth,truth,1,'uav0001',4.)[1]
+        factor = 256/int(np.ceil(np.sqrt(parent[2]*parent[3])*4))
+        target = run.old.executed_crop_roi(truth,parent,factor,256)
+        _,_,bounds = run.common.window_geometry(parent,factor,256,[200,200])
+        old_fraction = run.model_code.visible_target(target,bounds)[2:].prod()/target[2:].prod()
+        self.assertLess(old_fraction,1-1e-9)
+        self.assertEqual(run.common.coverage(truth,parent,factor,256,[200,200]),(1.,'full'))
+        self.assertEqual(run.common.pair_distance([10.49,20.],[10.51,20.]),1.)
+        self.assertEqual(run.common.pair_distance([10.1,20.],[10.4,20.]),0.)
+
+    def test_probes_find_effect_when_original_schedule_has_no_support(self):
+        native = native_fixture(); raw,entries,specs,folds = self.data(native)
+        with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()):
+            root = Path(temp); plan = run.old.sealed(dict(entries=specs,design=dict(updates=256)))
+            bank,_,_ = run.collect(root,plan,native,entries,None,raw,run.OverallProgress('collect',36),{})
+            fold = folds[0]; rng = np.random.default_rng(2132)
+            draws = [(fold['fit'][int(rng.integers(len(fold['fit'])))],0) for _ in range(256)]
+            draws = [(g,int(rng.integers(len(bank[g]['frame_id'])))) for g,_ in draws]
+            excluded = {draws[0],draws[1],draws[-1]}
+            available = sorted({(g,i) for g in fold['fit'] for i in range(2)}-excluded)
+            self.assertTrue(available)
+            for g in fold['fit']:
+                bank[g]['pair_valid'][:] = False
+            g,i = available[0]; bank[g]['pair_valid'][i] = True
+            support = run.consistency_support(bank,fold,draws)
+            self.assertEqual(support['scheduled_eligible_steps'],[])
+            self.assertGreater(support['drawn_eligible_steps'],0)
+            _,scope,history,_ = run.train(root,plan,native,bank,fold,2132,'stability',run.OverallProgress('train',264),{})
+            self.assertGreater(scope['sensitivity_gradient_probe_max'],0)
+            self.assertTrue(any(r['probe_executed'] and r['step'] not in (1,2,256) for r in history))
+
+    def test_genuinely_zero_gradient_still_stops_and_exports_failure(self):
+        torch = self.torch; native = native_fixture()
+        bank = {'a':dict(frame_id=np.array([1]),pair_valid=np.array([True]))}
+        fold = dict(fold=0,fit=['a'],held=['b'])
+        def objective(torch,model,arm,batch,window):
+            zero = model.corner.weight.sum()*0
+            task = (model.corner.bias-.1).square().mean()
+            return task+zero,dict(task=task,consistency=zero,regression=task,focal=zero,pair_count=1,zero_heatmaps=0)
+        with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()),\
+             patch.object(run,'tensor_batch',return_value={}),patch.object(run.model_code,'objective',side_effect=objective):
+            root = Path(temp); plan = run.old.sealed(dict(design=dict(updates=256)))
+            with self.assertRaisesRegex(ValueError,'every eligible update'):
+                run.train(root,plan,native,bank,fold,2132,'stability',run.OverallProgress('zero',258),{})
+            audit = run.old.read_sealed(root/'probe_diagnostics/f0__s2132__stability.json')
+            self.assertEqual(audit['status'],'NO_EFFECTIVE_GRADIENT_ALL_ELIGIBLE')
+            self.assertEqual(audit['probe_calls'],256)
+            self.assertEqual(audit['gradient_max'],0.)
+            self.assertTrue((root/'probe_diagnostics'/audit['history_file']).exists())
+            self.assertFalse((root/'training/f0__s2132__stability.receipt.json').exists())
+
+    def test_verified_v2_raw_import_repair_resume_and_tamper(self):
+        native = native_fixture(); raw,entries,specs,folds = self.data(native)
+        with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()):
+            parent = Path(temp); source = parent/'v2'; target = parent/'v3'
+            body = dict(schema=run.SCHEMA,source194='fixture194',source223_packet_sha256='fixture223',
+                entries=specs,folds=folds,runtime=dict(device='cpu',uuid='fixture'),design=dict(updates=256),
+                numeric_revision=run.NUMERIC_REVISION,protocol_sha256=run.file_hash(run.PROTOCOL),
+                repair_protocol_sha256=run.file_hash(run.REPAIR_PROTOCOL),
+                code_sha256={n:run.file_hash(REPO/n) for n in run.FILES})
+            prior_body = copy.deepcopy(body); prior_body['code_sha256'].update(run.SOURCE_V2_HASHES)
+            prior = run.old.sealed(prior_body); run.publish_identical(source/'manifest.json',prior)
+            plan = run.old.sealed(dict(body,probe_revision=run.PROBE_REVISION,probe_protocol_sha256=run.file_hash(run.PROBE_PROTOCOL)))
+            fixture,_,_ = run.collect(parent/'fixture',plan,native,entries,None,raw,run.OverallProgress('fixture',36),{})
+            source_hashes = {'manifest.json':run.file_hash(source/'manifest.json')}
+            for spec in specs:
+                g,seq = spec['group'],spec['sequence']; broken = copy.deepcopy(fixture[g])
+                broken['pair_valid'][:] = False; broken['stratum'][:] = 'partial'
+                broken['coverage_fraction'][:] = .99999991; broken['pair_distance'][:] = 999.
+                meta = dict(plan_fingerprint=prior['fingerprint'],group=g,source_arrays_sha256=run.fingerprint({
+                    k:run.fingerprint(np.asarray(raw[g][k]).tolist()) for k in ('frame_id','parent','factor','truth')}))
+                path = source/'features'/(seq+'.npz'); run.old.cache(path,meta,lambda:broken)
+                for file in (path,path.with_suffix('.receipt.json')):
+                    source_hashes[file.relative_to(source).as_posix()] = run.file_hash(file)
+            with patch.object(run,'capture',side_effect=AssertionError('Must not recollect F7')):
+                for _ in range(2):
+                    progress = run.OverallProgress('import',36); artifacts = {}
+                    bank,_,_ = run.collect(target,plan,native,entries,None,raw,progress,artifacts,source)
+                    self.assertEqual(progress.done,36); self.assertEqual(progress.reused,32)
+                    for g in fixture:
+                        for k in fixture[g]:
+                            np.testing.assert_array_equal(bank[g][k],fixture[g][k])
+                        receipt = run.old.read_sealed(target/'feature_imports'/(g+'_1_s.json'))
+                        self.assertEqual(receipt['old_pairs'],0); self.assertEqual(receipt['new_pairs'],2)
+                        self.assertTrue(receipt['raw_arrays_unchanged'])
+            self.assertFalse((target/'training').exists())
+            self.assertTrue(all(run.file_hash(source/name)==sha for name,sha in source_hashes.items()))
+            changed = dict(plan,runtime=dict(device='cpu',uuid='other'))
+            with self.assertRaisesRegex(ValueError,'changed runtime'):
+                run.checked_feature_source(source,parent/'rejected',changed)
+            changed = copy.deepcopy(plan); changed['code_sha256']['tools/stage224_crop_model.py']='other'
+            with self.assertRaisesRegex(ValueError,'known identity-v2'):
+                run.checked_feature_source(source,parent/'rejected',changed)
+            path = source/'features/uav0001_1_s.npz'
+            path.write_bytes(path.read_bytes()+b'tampered')
+            with self.assertRaisesRegex(ValueError,'Changed committed cache'):
+                run.collect(parent/'rejected',plan,native,entries,None,raw,run.OverallProgress('reject',36),{},source)
+
+    def test_no_drawn_support_stops_before_training(self):
+        native = native_fixture(); bank = {'a':dict(frame_id=np.array([1]),pair_valid=np.array([False]))}
+        fold = dict(fold=0,fit=['a'],held=['b'])
+        with tempfile.TemporaryDirectory() as temp,contextlib.redirect_stdout(io.StringIO()),\
+             patch.object(run,'pool_metrics',side_effect=AssertionError('Must preflight support')):
+            root = Path(temp); plan = run.old.sealed(dict(design=dict(updates=256)))
+            with self.assertRaisesRegex(ValueError,'No eligible consistency pairs'):
+                run.train(root,plan,native,bank,fold,2132,'joint',run.OverallProgress('empty',258),{})
+            audit = run.old.read_sealed(root/'probe_diagnostics/f0__s2132__joint.json')
+            self.assertEqual(audit['status'],'NO_ELIGIBLE_DRAWN_PAIRS')
+            self.assertEqual(audit['fit_eligible_pairs'],0)
 
 
 if __name__ == '__main__':

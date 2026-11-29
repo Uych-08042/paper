@@ -42,6 +42,44 @@ def requested_parents(parent, truth, frame, group, search_factor):
     return np.stack((parent, full, shifted, cut))
 
 
+def coverage(truth, parent, factor, search_size, hw):
+    """Classify physical containment before float32 loss-label normalization."""
+    truth = np.asarray(truth,np.float64)
+    side,origin,_ = window_geometry(parent,factor,search_size,hw)
+    start = np.rint(origin)
+    lo = np.maximum(start,0)
+    hi = np.minimum(start+side,np.asarray(hw)[::-1]-1)
+    gtlo,gthi = truth[:2],truth[:2]+truth[2:]
+    if np.all(gtlo>=lo) and np.all(gthi<=hi):
+        return 1.,'full'
+    intersection = np.maximum(np.minimum(gthi,hi)-np.maximum(gtlo,lo),0)
+    fraction = float(np.clip(intersection.prod()/truth[2:].prod(),0,1))
+    return fraction, 'partial' if (intersection>0).all() else 'absent'
+
+
+def pair_distance(origin_a, origin_b):
+    return float(np.linalg.norm(np.rint(origin_a)-np.rint(origin_b)))
+
+
+def repair_support(data, search_size):
+    """Reuse immutable raw tensors; recompute only derived support fields."""
+    result = {k:np.asarray(v).copy() for k,v in data.items()}
+    n = len(data['frame_id'])
+    result['coverage_fraction'] = np.zeros((n,4),np.float64)
+    result['stratum'] = np.empty((n,4),dtype='<U7')
+    result['pair_valid'] = np.zeros(n,bool)
+    result['pair_distance'] = np.ones(n,np.float64)
+    for i in range(n):
+        for j in range(4):
+            fraction,label = coverage(data['truth'][i],data['parent'][i,j],data['factor'][i,j],search_size,data['image_hw'][i,j])
+            result['coverage_fraction'][i,j] = fraction
+            result['stratum'][i,j] = label
+        distance = pair_distance(data['origin'][i,1],data['origin'][i,2])
+        result['pair_distance'][i] = max(distance,1.)
+        result['pair_valid'][i] = result['stratum'][i,1] == result['stratum'][i,2] == 'full' and distance>=1
+    return result
+
+
 def group_readout(rows):
     result = []
     keys = sorted({(r['fold'], r['seed'], r['arm'], r['group'], r['split'], r['view']) for r in rows})

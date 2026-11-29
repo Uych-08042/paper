@@ -2,6 +2,8 @@
 
 更新日期：2026-11-29（Asia/Hong_Kong）
 
+**Stage-224稳定性梯度检查错误已修复为probe_v3，见0.244；真实L20复跑待验证。** 本地复现float32覆盖率0.99999991将完整目标误排除，现按原图GT与实际整数窗口判支持；有效步持续探测至非零，真无支持/全程零梯度仍停止并落盘。新增已知identity_v2原始F7的manifest/逐文件SHA核验导入，只重算四项支持字段，旧模型不导入；默认新probe_v3根。[修复与复用命令](docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md)
+
 **Stage-224零残差控制启动错误已修复，见0.243；真实L20复跑待验证。** 本地复现旧零残差map漂移5.96e−8，并补batch近似并列峰/大裁剪测试；差值重构保持原map、核验与固定读出走batch1和原生解码。0.001px不放宽，8项CPU检查通过（6完整＋2专项），默认独立identity_v2输出；旧manifest/缓存保留。科学设计和20模型/418轨迹不变。[修复与运行](docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md)
 
 **Stage-224已按用户新授权实现裁剪稳定性×截断交集锚点验证，真实GPU待运行。** 四组核心＋边界夹取朴素控制，同容量复制CENTER＋共同零角点残差，冻结原骨干/路由；同四视图数据/初值/256×4，20模型5120更新，418完整OOF。区别训练敏感性约束与部分截断锚点监督，真实fit池前后与22组串/独立spawn对照、14表TXT/总体进度。该具体操作化版本取代未实现的224 Hann排序建议，不改旧冻结实验；不把两个模块预认定为两个创新点。[协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE224_CROP_STABILITY_TRUNCATION.md)
@@ -3805,6 +3807,16 @@ Stage144已经做过冻结候选池/9维特征排序且难例加权损伤，不�
 原224协议与旧输出保留，修复说明单独SHA绑定，新增numeric_revision阻止旧manifest混用；默认新根output/stage224/crop_stability_visible_anchor_identity_v2，重新采集，不导入未经验证的旧缓存。用户若残留STAGE224_ROOT须显式覆盖成新根。
 
 CPU完整6项回归95.263秒通过，新增大裁剪精确解码/诊断落盘/旧绑定拒绝2项8.042秒通过；共8项，不是L20重现或真实收益验证。CLI/Python3.10语法/Bash语法通过；原生GPU需用户Git同步后复跑，不代commit/push。详见[修复协议](docs/experiments/06_sgla_uav_tracking/STAGE224_ZERO_IDENTITY_FIX.md)。
+
+### 0.244 Stage-224原图配对支持与有效梯度探测修复
+
+用户identity_v2已通过零头控制，训练末尾抛No effective consistency gradient on scheduled probes。确定复现实现漏洞：原图完整包含的[60,60,2,6]目标，float32归一化标签的面积比仅0.9999999105930355，低于1−1e−9，被误分partial，阻断稳定性配对。此前方形CPU用例未覆盖；服务器原失败历史未落盘，不能仅凭异常认定唯一触因。
+
+修复为physical_support_adaptive_probe_v3：原图float64角点与sample_target实际整数窗口/非padding范围做直接包含判定，配对距离也改用整数窗口原点。保存fit支持、实际draw有效数及原1/2/256步支持；启用的稳定性组在有效步持续检查直到非零，再保留原固定步检查。无有效draw训练前停；全部有效步探过仍零，保存完整失败history与JSON再停。有效梯度门槛、draws、优化步数和损失权重不变。
+
+默认新根output/stage224/crop_stability_visible_anchor_probe_v3。设置STAGE224_FEATURE_SOURCE为实际identity_v2根，按已知v2代码、同runtime/数据/划分/设计和逐NPZ/receipt SHA导入原始F7，仅重算coverage_fraction/stratum/pair_valid/pair_distance，附导入收据。原始数组逐项相同，旧模型/日志/读出不导入，全部组重训；旧根原样保留。三个v2代码哈希已与Git HEAD原字节核对。执行表区分采集预算与已导入搜索，额外梯度probe反传单列。
+
+完整13项CPU回归185.727秒通过；此前5项专项分别24.931s＋12.859s通过，包含非方形误分类、原固定步漏探、真零梯度退出、F7导入/续用/篡改与runtime/模型变更拒绝、无支持训练前停止。完整流程20模型/5120更新、44合成轨迹、14表、fit隔离/模型续用及诊断审计篡改拒绝均通过。CLI/Python3.10语法/Bash语法和diff检查通过；原协议与identity_v2数值说明、模型文件SHA均保持原值。真实L20/独立spawn/跟踪收益未验证，不代commit/push。详见[修复及服务器命令](docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md)与[核验记录](docs/experiments/06_sgla_uav_tracking/results/stage224_support_probe_fix_validation_20261129.json)。
 
 ## 1. 接手后首先要知道的结论
 

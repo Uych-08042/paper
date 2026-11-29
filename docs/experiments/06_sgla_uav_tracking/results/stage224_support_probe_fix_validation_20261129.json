@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-29",
+  "stage": 224,
+  "probe_revision": "physical_support_adaptive_probe_v3",
+  "status": "CPU_REGRESSIONS_PASSED_L20_REPLAY_PENDING",
+  "full_suite": {
+    "tests": 13,
+    "seconds": 185.727
+  },
+  "targeted_runs": [
+    {
+      "tests": 3,
+      "seconds": 24.931
+    },
+    {
+      "tests": 2,
+      "seconds": 12.859
+    }
+  ],
+  "unique_tests": 13,
+  "old_false_partial_fraction": 0.9999999105930355,
+  "physical_support_and_integer_pair_distance": true,
+  "unscheduled_effective_gradient_detected": true,
+  "true_zero_gradient_256_probes_rejected_with_history": true,
+  "no_drawn_support_rejected_before_training": true,
+  "verified_v2_import_repair_resume_and_source_immutability": true,
+  "raw_feature_tamper_runtime_model_change_rejected": true,
+  "committed_gradient_audit_tamper_rejected": true,
+  "full_fixture": {
+    "training_runs": 20,
+    "updates": 5120,
+    "synthetic_trajectories": 44,
+    "result_tables": 14
+  },
+  "original_protocol_unchanged_sha256": "f7edbfa02aa18ab530d49287268e1f43507500943c8e834a55f5110689b9cc3b",
+  "numeric_addendum_unchanged_sha256": "07972679563d5c07c9ad1203b58add67420cdf6c9a9068c12351625a965ccda4",
+  "known_v2_code_hashes_verified_against_git_head": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "limitations": [
+    "No original server failure history or L20 replay is available; exact server trigger is not confirmed.",
+    "CPU workflow uses synthetic images, small repository CENTER and simulated partition scheduling, not real server spawn or tracking gains.",
+    "All arms retrain with corrected support; no old training/model/readout imports.",
+    "No server login, old manifest rewrite, cache deletion, commit or push."
+  ],
+  "files": {
+    "tools/stage224_crop_model.py": "cda65487f998712abcc07a7381ac7edb3672ca5fbd86079b04e3fdea752aac93",
+    "tools/stage224_crop_common.py": "31a378989d3703cd40221676aa25324aa9453b3f5839273a6466e87ffc6aa622",
+    "tools/stage224_crop_experiment.py": "05ad985f1e275912a20f5461066895700f756d524a227b5a4e941f9a998f941d",
+    "tools/test_stage224_crop_factorial.py": "5275f10ed579d5271b9593b610d0117cc9ca1b3b6372db4e505bf5a77187c664",
+    "tools/run_stage224_crop_factorial.sh": "06e83756324b8abf9d93b336fece33132a0ea4e515570bc5acefb997c83b5685",
+    "docs/experiments/06_sgla_uav_tracking/STAGE224_SUPPORT_PROBE_FIX.md": "55e893e4bd1b3835410b8d28d7b39aa7ec7ee5d447f4f7d3124ad3a6ae617949"
+  }
+}
