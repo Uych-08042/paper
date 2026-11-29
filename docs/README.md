@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-226已实现适配位置单因素对照：原生/pre-F6/post候选块输出，原生状态推进保持。两位置同初值/147456参数/配对支持/draws/256×4在当前卡重训，pre须精确208；8模型2048更新、190完整OOF、10独立spawn对照、15表TXT/总体进度/续用。后置7block/2head，前置8/2；真实fit池前后与逐恢复事件、父进程单模型隔离计时，主post−native，预设对pre非劣.10 AUC百分点。3项完整CPU测试153.937秒通过，含真实独立spawn/同预算训练/前置控制复现，真实GPU待运行。[协议与服务器入口](experiments/06_sgla_uav_tracking/STAGE226_ADAPTER_PLACEMENT.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage226_local_validation_20261129.json)
+
+Stage-225真实结果已复核：主own_nn−native_nn−.02604区间跨零，原生反馈下未建立自身训练增量；mm下来源增益+2.67959，差中差+2.70563名义区间为正，支持反馈条件性。新native_nn AUC65.1365，对原生+.71808、29正9负，但仍丢4条原生恢复记录且增加双路计算。12表与完整统计复算差≤3.55e−15，266历史摘要精确；保留正向参照，尚无最终采用/独立确认，226未实现。[结果与主线修正](experiments/06_sgla_uav_tracking/STAGE225_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage225_review_audit_20261129.json)
+
 Stage-225已按最新授权实现冻结训练状态来源×在线反馈，补齐native_pair适配器＋原生状态推进；优先于224微调排障。8冻结权重，0训练，342新完整OOF/18串与独立spawn对照，原生/两mm/own_nn历史端点精确核验，两nn状态链精确原生；默认同L20首次UUID可变、续跑runtime锁定。12表TXT、总体进度、断点复用；6项CPU测试73.696秒通过，含真实独立spawn合成完整流程，真实GPU待运行。[协议与服务器入口](experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage225_local_validation_20261129.json)
 
 Stage-224真实结果已复核：原生/baseline/stability/truncation/joint/edge AUC64.4185/58.1960/58.1405/58.5575/58.6025/58.4383，主joint−baseline+.4065区间跨零，joint对原生−5.8160且新增五源失败。训练/梯度执行有效，但cut截断IoU未超baseline；固定历史改善没有转化为自身闭环能力。14表、12160组/126汇总/705配对复算差0，原包归档。暂停本版，不认定两个有效贡献；下一步仅建议先核共同微调损伤，未启动新阶段。[结果与建议](experiments/06_sgla_uav_tracking/STAGE224_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage224_review_audit_20261129.json)

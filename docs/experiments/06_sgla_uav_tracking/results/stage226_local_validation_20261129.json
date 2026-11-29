@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "stage": 226,
+  "status": "CPU_PASSED_GPU_PENDING",
+  "tests": 3,
+  "seconds": 153.937,
+  "targeted_subset": {
+    "tests": 2,
+    "seconds": 11.983
+  },
+  "real_cpu_spawn": true,
+  "experiment_models": 8,
+  "experiment_updates": 2048,
+  "independent_legacy_fixture_controls": 4,
+  "synthetic_full_trajectories": 190,
+  "smoke_pairs": 10,
+  "result_tables": 15,
+  "source225_hash_verified": true,
+  "paired_support_and_empty_support_rejection": true,
+  "zero_identity_pre_post": true,
+  "post_adapter_live_gradient_native_frozen": true,
+  "actual_pre_post_blocks": [
+    8,
+    7
+  ],
+  "actual_pre_post_heads": [
+    2,
+    2
+  ],
+  "pre_weights_exact_legacy": true,
+  "initialization_draws_parameters_budget_match": true,
+  "model_trace_resume_and_result_tamper_rejection": true,
+  "exception_hook_cleanup": true,
+  "fit_pool_before_after": true,
+  "isolated_latency_pipeline": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "noninferiority_margin_auc": 0.1,
+  "limitations": [
+    "Actual SGLA192/GPU and physical 194/208/225 data remain on server; no new real AUC or GPU speed claim.",
+    "CPU integration uses real small CENTER, synthetic image tensors and independent spawn workers; small timing fixture verifies pipeline only.",
+    "Empty recovery support exports header only; real recovery events and GPU historical-array identity require server run.",
+    "No server login, GPU launch, old experiment modifications, commit or push."
+  ],
+  "files": {
+    "tools/stage226_adapter_placement.py": "a9e22f064aed94e76cc5df10b4b0f538e9ca1c3c0b53dcd10613a75857d487f9",
+    "tools/test_stage226_adapter_placement.py": "990d8e617c6d81e79505f476f238082f6d548ee7f4c356fb95ee5959f9d3efe5",
+    "tools/run_stage226_adapter_placement.sh": "0d61db7823886128a1f9c28fe3e166478bf3ed32eb53e4a45a3bbe4f02b58b92",
+    "docs/experiments/06_sgla_uav_tracking/STAGE226_ADAPTER_PLACEMENT.md": "ddf979195989861aff109cc998d50e531bc34385a970894c084adb20bbc3baec"
+  }
+}

@@ -346,5 +346,12 @@ tools/stage225_state_feedback_common.py text eol=lf
 tools/test_stage225_state_feedback.py text eol=lf
 tools/run_stage225_state_feedback.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE225_TRAINING_STATE_FEEDBACK.md text eol=lf
+tools/review_stage225_results.py text eol=lf
+tools/stage226_adapter_placement.py text eol=lf
+tools/test_stage226_adapter_placement.py text eol=lf
+tools/run_stage226_adapter_placement.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE226_ADAPTER_PLACEMENT.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE225_RESULTS_REVIEW.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage225_results_20261129T150257Z_1056301.txt -text
 docs/experiments/06_sgla_uav_tracking/STAGE223_SPATIAL_QUALITY_GRADIENT.md text eol=lf
 docs/experiments/06_sgla_uav_tracking/results/stage223_results_20261128T171446Z_524144.txt -text
