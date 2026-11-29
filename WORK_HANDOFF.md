@@ -2,6 +2,10 @@
 
 更新日期：2026-11-30（Asia/Hong_Kong）
 
+**Stage-228按最新授权实现冻结部署成本验证，见0.252；真实GPU待服务器运行。** 原生/pre/post沿226全部8权重与38源OOF，不训练/调参/用确认源。新增无审计函数路径，先190完整轨迹精确桥接，再38源×5组×5轮=950隔离计时；纯跟踪/含热缓存读图median/P95、暖机后峰值allocated/reserved与单适配器参数。主post/pre源等权延迟比CI上界<1才支持加速。4项CPU测试49.329秒通过，含原始公开前向/track与真实小CENTER、6路由、190/950合成全流程、复用/篡改拒绝。离线后台脚本/总体进度/9表TXT齐备；本机无CUDA和226物理树，未执行真实GPU、不代commit/push。[协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE228_DEPLOYMENT_COST.md)
+
+**最新状态：Stage-227真实组外确认已复核，见0.251；以下待运行叙述保留为历史。** 冻结8权重、0训练、28确认源/252完整轨迹，native/pre/post AUC60.1153/61.1422/61.2716。主post−native+1.15628、名义CI[+.70890,+1.61922]、24正4负；post−pre+.12937、CI[+.05401,+.21140]、21正7负，预设非劣通过。四post模型对原生及对应pre均正。13表哈希与84源指标/3汇总/21配对/9模型复算差0。恢复丢失pre3→post5条模型记录，对应两个自然事件，全面保护未过；无新增稳定源失败。本28源已消费，不可再称未见确认；同VisDrone组外，不是跨数据集。保留后置路线为有确认支持的实证核心，新颖性仍待对照，无新增隔离计时/自动228。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE227_RESULTS_REVIEW.md)
+
 **Stage-227已获明确授权并实现离线组外确认入口，真实确认推理待服务器运行。** 冻结226全部8权重，原生/pre/post三组，全28封存源、四模型各自预测后源内平均，252完整轨迹、0训练/新模块。启用记录在读确认内容前创建，之后该清单按已使用处理；旧79清单不改。13表TXT、总体进度、SHA输入与模型校验、18独立spawn对照、原生状态链和恢复事件、断点复用；无需联网或194/208/225物理树。5项CPU测试64.307秒通过，含真实独立spawn/252合成轨迹，实际确认数据尚未在本机使用。[离线运行协议](docs/experiments/06_sgla_uav_tracking/STAGE227_FROZEN_CONFIRMATION.md)
 
 **Stage-226真实结果已复核，见0.249：后置是明确正向候选，保护仍有交换。** post/pre/native AUC65.2741/65.1365/64.4185，主post−native+.85566、名义CI[+.46075,+1.24440]，30正8负；post−pre+.13758、CI[+.03844,+.23217]，预设非劣通过。后置7block/2head，隔离审计计时6.7946ms对pre7.1898少5.50%，仍慢于原生5.4040。原生恢复丢失4→3，补回0307/2133；但丢0237前置恢复双seed，全面保护未过。15表/3汇总/21配对/3计时汇总重算差0，114历史摘要精确。保留单模块正向路线，227未启动。[完整结果](docs/experiments/06_sgla_uav_tracking/STAGE226_RESULTS_REVIEW.md)
@@ -3901,6 +3905,30 @@ post/pre/native AUC65.274115/65.136535/64.418451。主post−native+.855664、�
 逐图片/标注/GT数组SHA固定并检查，8PT/receipt/scope精确绑定226原包与物理run。两固定源零适配恒等，18单worker串/独立spawn双worker精确对照；全252轨迹原生状态链须精确，调用仍pre8block/2head、post7/2、native7/1。13表+decision/manifest自动TXT，总体进度含输入哈希和推理，Ctrl+C已保存单元复用。无新速度主张，pipeline_ms仅描述。
 
 默认STAGE227_ROOT=output/stage227/frozen_confirmation_v1，读取STAGE226_ROOT、CHECKPOINT与VISDRONE_SOT_ROOT（默认原79数据根），不需要旧194/208/225树或七开发来源。入口bash tools/run_stage227_confirmation.sh，支持nohup断网后台、GPU0/workers2；默认exposure记录在run外，保留它。5项CPU完整测试64.307秒通过，先行4专项10.354秒通过（同套子集），含真实小型CENTER/252合成轨迹/独立spawn、分组四模型平均、重叠拒绝、启用记录锁定/续用、PT/像素/标签/结果拒篡改、原子轨迹续用。CLI/Python3.10/Bash语法/diff通过；真实28源AUC/恢复保护待服务器运行，未登录远端、不代commit/push。[协议与后台入口](docs/experiments/06_sgla_uav_tracking/STAGE227_FROZEN_CONFIRMATION.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage227_local_validation_20261130.json)。
+
+### 0.251 Stage-227真实结果：28源组外确认复现后置增益
+
+用户提供stage227_results_20261129T171348Z_1198808.txt（香港11月30日01:13），原字节归档3,863,108字节，SHA256为15d8c7f540f2a189f56a3beadc51c11f02bc65d12fe1684710c71ad1c531dc51。13表哈希/两个JSON指纹/协议/科学commitment/226来源/封存清单与开发源分离/runtime绑定通过，代码56精确8仅EOL。8模型state/文件SHA/fit与held组精确226，0新训练；28原生+112pre+112post共252完整轨迹。
+
+从252摘要复算84源指标、3策略、21配对、9模型汇总，最大差0。native/pre/post AUC60.115333/61.142238/61.271613；主post−native+1.156280，名义CI[+.708902,+1.619220]，24正4负，中位+.868655，最差留一+1.079339。post−pre+.129375、CI[+.054008,+.211402]、21正7负，预设−.10非劣通过；pre−native+1.026905、CI[+.624696,+1.442759]。全部4个post模型均超过原生及对应pre；四模型是源内平均指标，不是预测框融合或112个独立源，不挑最佳，不是全38源新重训模型。
+
+141恢复记录按身份复核，pre丢3条原生恢复模型记录，post丢5条；新增0071第353帧/fold0/2133及0222第505帧/fold1/2132，同时丢相应pre恢复，未补回旧损失。共两个自然源/时刻事件，不能称5个独立失败。原生好帧损失pre.006108/post.006490，后置略差；pre/post无新增原生稳定源失败，post无新增pre稳定源失败。平均定位收益确认，全面能力保护仍未过。
+
+2零适配身份、18独立spawn对照、288原生状态链报告通过；调用pre8/2、post7/2、native7/1，均1crop/selector。full双worker2211.53秒，约36分52秒。本轮pipeline并发计时不作隔离部署速度结论；226两固定源审计少5.50%只保留原范围，post仍慢于原生。579内部文件/21103图像只有哈希引用，本机未获PT/NPZ/逐帧数组或启用账本，不冒充执行重演或独立时间戳证明。
+
+从开发正向候选推进到有组外确认的实证核心：保留原生搜索状态、候选块之后定位适配，定位收益复现并少执行一次候选块。原生总收益与位置增量分开写；不声称自主检测定位偏差、新颖性已确立或压缩成功。同VisDrone源组确认，checkpoint预训练重叠与未记录曝光未核实。**28源已消费，不能按这些案例修改后再次当未见确认。** 下一步建议冻结版本，核具体已有工作、在开发数据单独测部署成本；新模块须开发单因素并另取新确认。没有自动实现228/重训/commit/push。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE227_RESULTS_REVIEW.md) · [机器记录](docs/experiments/06_sgla_uav_tracking/results/stage227_review_audit_20261130.json)。
+
+### 0.252 Stage-228冻结部署成本：无审计路径与服务器入口已实现
+
+用户授权“进行下一步实验”，接续明确的部署成本建议。本轮只测冻结方法，原生/pre/post沿226全部8权重、原19/19两fold双seed的38开发源，不训练、不选择模型、不用已消费28确认源。由Stage227的已核source226加载物理模型/receipt/scope，190历史轨迹绑定原包SHA；需要226树、checkpoint及七开发来源树，无需194/208/225物理树或227确认数据。
+
+新增stage228_deployment_cost.py/test/shell和独立协议。移除NativeObserver/审计forward hook、特征克隆及内部同步，直接沿冻结Runtime prepare/prefix/selector、原候选块、226 head/212 decode；保留功能张量与原MLP/前置candidate必要clone，不换精度/编译/状态/路由/Hann/clip。全190完整轨迹的frame/parent/boxes/reference/next_parent/layer先精确桥接，全部过关才计时。10个计时外hook探针核7/1、8/2、7/2与单selector，之后清空hook。
+
+全38源前200搜索帧、前20暖机（短序列至少留1测量），每源5轮轮换五arm-seed位置，共950独立原子单元。单进程batch1/float32，原生网络与当前至多1个适配器驻GPU、其他在CPU；从首帧自身推进原生状态，不强制历史父框。同一遍记录不含读图pipeline与包含真实read/decode/RGB的io_pipeline，共用CUDA同步起止，SHA/统计/进度/缓存写入在计时外；数据已预读，明确热OS缓存而非冷盘或整机端到端。暖机后reset显存峰值，记录allocated/reserved/基线与真实单模型参数量，不称压缩。
+
+每源先平均重复与适配双seed，再38源等权。主post/pre pipeline median比，20000次源bootstrap/24194，CI上界<1且预测精确才记录加速；其余11支持比较名义区间。报告P95为单元P95平均，不倒推整体FPS。支持Ctrl+C完整轨迹/计时单元复用，未完单元从头；runtime/GPU续跑锁定，session_id与跨会话复用数显式报告。9表+decision/manifest自动TXT、总体进度及nohup离线入口，默认output/stage228/frozen_deployment_cost_v1、GPU0；bash tools/run_stage228_deployment_cost.sh。
+
+4项完整CPU测试49.329秒通过，含实际小CENTER及原始仓库BaseBackbone.forward_test/forward、网络forward与tracker.track/map_box_back函数体，六路由三组精确一致、hook调用与清理、190合成轨迹/950计时单元、9表、复用、篡改拒绝与源级比值统计。先行3专项11.383秒为同套子集；Python3.10/CLI/Bash语法/diff通过。旧226/227冻结实验未改。本机CUDA=False、无226物理权重/轨迹或完整开发树，因此仅完成CPU工作流，真实延迟/显存和加速结论待服务器，不代登录、commit/push。[协议与后台入口](docs/experiments/06_sgla_uav_tracking/STAGE228_DEPLOYMENT_COST.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage228_local_validation_20261130.json)。
 
 ## 1. 接手后首先要知道的结论
 

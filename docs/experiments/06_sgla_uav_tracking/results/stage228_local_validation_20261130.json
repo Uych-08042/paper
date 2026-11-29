@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "stage": 228,
+  "status": "CPU_PASSED_REAL_GPU_DEPLOYMENT_NOT_RUN",
+  "tests": 4,
+  "seconds": 49.329,
+  "targeted_subset": {
+    "tests": 3,
+    "seconds": 11.383
+  },
+  "synthetic_full_trajectories": 190,
+  "synthetic_timing_segments": 950,
+  "result_tables": 9,
+  "frozen_model_scope": 8,
+  "training_updates": 0,
+  "confirmation_sources_opened": 0,
+  "original_public_backbone_and_tracker_method_bodies": true,
+  "real_small_repository_CENTER": true,
+  "all_six_selected_layers_exact": true,
+  "actual_block_head_selector_probe": true,
+  "hook_rejection_and_exception_cleanup": true,
+  "timing_outputs_exact_to_correctness": true,
+  "source_equal_ratio_bootstrap": true,
+  "incomplete_grid_rejected": true,
+  "full_trace_and_complete_timing_unit_resume": true,
+  "input_and_output_tamper_rejected": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "local_cuda_available": false,
+  "limitations": [
+    "CPU fixture uses 8-dimensional tokens, real small CENTER and synthetic RGB; it is not the real 192-dimensional GPU tracker.",
+    "No local Stage226 physical model/trajectory tree or complete development data; no actual GPU latency, GPU memory or speedup claimed.",
+    "No server login, GPU experiment launch, modifications to frozen Stage226/227 experiment code/protocols, commit or push."
+  ],
+  "files": {
+    "tools/stage228_deployment_cost.py": "810a56c0f42af12dbfeec0e9a14918e4b18bf9aeae0f066468f0cc5912add577",
+    "tools/test_stage228_deployment_cost.py": "3b091ea7d01cf7a4a7f1626dbd419a04565dc6487e156bb6e634f10a3699b712",
+    "tools/run_stage228_deployment_cost.sh": "3305ed9963db22f896e93b01c2c5ca3efd402f9ba86f70e87c95dcc561ce5482",
+    "docs/experiments/06_sgla_uav_tracking/STAGE228_DEPLOYMENT_COST.md": "61f9a3e31dc3ae24cb566227bd165e260cc19e83e51fa22e65758b447d735eec"
+  }
+}

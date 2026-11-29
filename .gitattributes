@@ -352,6 +352,13 @@ tools/test_stage226_adapter_placement.py text eol=lf
 tools/run_stage226_adapter_placement.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE226_ADAPTER_PLACEMENT.md text eol=lf
 tools/review_stage226_results.py text eol=lf
+tools/review_stage227_results.py text eol=lf
+tools/stage228_deployment_cost.py text eol=lf
+tools/test_stage228_deployment_cost.py text eol=lf
+tools/run_stage228_deployment_cost.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE228_DEPLOYMENT_COST.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE227_RESULTS_REVIEW.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage227_results_20261129T171348Z_1198808.txt -text
 tools/stage227_confirmation.py text eol=lf
 tools/test_stage227_confirmation.py text eol=lf
 tools/run_stage227_confirmation.sh text eol=lf

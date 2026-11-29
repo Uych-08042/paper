@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-228按最新授权实现冻结部署成本验证：沿226八权重与38源OOF，0训练/确认源；无审计函数路径先190完整轨迹精确桥接，再950隔离计时单元。报告纯跟踪/含热缓存读图median/P95、峰值显存和单模型参数，主post/pre源级延迟比CI上界<1才记录加速。4项CPU完整测试49.329秒通过，含原始公开前向/track、真实小CENTER、6路由/190轨迹/950单元/复用与篡改拒绝；9表TXT、离线后台、总体进度。真实GPU待服务器运行。[协议与入口](experiments/06_sgla_uav_tracking/STAGE228_DEPLOYMENT_COST.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage228_local_validation_20261130.json)
+
+Stage-227真实组外确认已复核：28源、8冻结权重/0训练、252完整轨迹，native/pre/post AUC60.1153/61.1422/61.2716；主增量+1.15628、名义CI[+.70890,+1.61922]、24正4负。post−pre+.12937区间为正、预设非劣通过，四模型方向一致。13表/84源指标/3汇总/21配对/9模型复算差0。恢复丢失pre3→post5条模型记录，全面保护仍有交换；无新增稳定源失败。28源已消费，同VisDrone组外确认；保留后置路线实证核心，新颖性待对照，本轮无新隔离计时。以下待运行描述为历史。[结果与下一步](experiments/06_sgla_uav_tracking/STAGE227_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage227_review_audit_20261130.json)
+
 Stage-227已按用户授权实现无需联网的28源冻结确认：8冻结权重、0训练、252完整轨迹，四模型独立预测后源内平均，不融合/挑选。协议先锁定、读确认内容前记启用状态，之后清单按已使用处理；原79清单不改。输入与模型SHA、原生状态链/恢复事件、18独立spawn对照，13表TXT/总体进度/断点复用。5项CPU测试64.307秒通过，真实服务器确认待运行。[离线与后台入口](experiments/06_sgla_uav_tracking/STAGE227_FROZEN_CONFIRMATION.md) · [核验记录](experiments/06_sgla_uav_tracking/results/stage227_local_validation_20261130.json)
 
 Stage-226真实结果已复核：post/pre/native AUC65.2741/65.1365/64.4185，主增量+.85566名义区间为正、30正8负；post−pre+.13758区间为正，预设非劣通过。后置7block/2head，隔离审计延迟对pre少5.50%，仍慢于原生；补回1条原生恢复seed记录但丢2条前置已有恢复，保护未全过。15表统计复算差0，114历史摘要精确，保留后置单模块正向候选；227未启动。[结果与研究判断](experiments/06_sgla_uav_tracking/STAGE226_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage226_review_audit_20261130.json)
