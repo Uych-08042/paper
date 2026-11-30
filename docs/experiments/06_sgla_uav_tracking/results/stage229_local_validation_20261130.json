@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "stage": 229,
+  "status": "CPU_PASSED_REAL_TRANSFER_NOT_RUN",
+  "tests": 3,
+  "seconds": 38.433,
+  "roster_sequences": 123,
+  "source_path_proxies": 91,
+  "roster_frames": 112578,
+  "synthetic_full_trajectories": 1107,
+  "synthetic_search_frames_per_sequence": 2,
+  "smoke_pairs": 18,
+  "result_tables": 11,
+  "new_training_updates": 0,
+  "original_public_methods_and_real_small_CENTER": true,
+  "shared_path_aggregation_tested": true,
+  "invalid_gt_denominator_tested": true,
+  "incomplete_model_grid_rejected": true,
+  "pixel_label_and_output_tamper_rejection": true,
+  "complete_unit_resume": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "limitations": [
+    "No local CUDA, Stage226 physical tree or real UAV123 images; no real transfer score/GPU launch claimed.",
+    "CPU fixture uses synthetic RGB and 8-dimensional tokens; it exercises orchestration and exact public/deployment endpoints, not actual benchmark accuracy.",
+    "UAV123 previously used for native baseline; pretrained checkpoint overlap and independence between distinct paths unverified.",
+    "No server login, old frozen experiment edits, commit or push."
+  ],
+  "files": {
+    "tools/stage229_uav123_transfer.py": "fcbff5da3ab1f9f369288c5473153aa52697a914ed5d8fbbbff9e72fe52850ec",
+    "tools/test_stage229_uav123_transfer.py": "b12408dfeadae4cbe64f6d2344cd70be489fcc86f94e4c875647abf30450baec",
+    "tools/run_stage229_uav123_transfer.sh": "d33024a99dcd153032a537d163a30e46ed4360167f5d99140c568ee712d0ff83",
+    "docs/experiments/06_sgla_uav_tracking/STAGE229_UAV123_TRANSFER.md": "ec36c6a7218f9eac66d614bfe4855d0446d8ad870a3c275e0a5e9142a4768e80"
+  }
+}

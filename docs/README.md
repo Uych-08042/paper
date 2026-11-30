@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-229已实现完整UAV123冻结迁移：沿226八权重、0训练/选模/调参，123序列按91共享目录来源代理统计，1107完整轨迹。主post−native排初始化AUC源组bootstrap，另报序列等权/含首帧；18原始public track与228路径精确控制、状态链/SHA/续跑、11表TXT与离线后台。UAV123历史已做原生复现，不称未见独立确认，预训练重叠未核。3项真实小CENTER CPU测试38.433秒通过，含123合成序列/1107轨迹/源聚合；真实GPU待服务器。[协议与运行](experiments/06_sgla_uav_tracking/STAGE229_UAV123_TRANSFER.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage229_local_validation_20261130.json)
+
+Stage-228真实部署结果已复核：原生/pre/post纯跟踪4.5399/6.5709/6.2036ms，主post/pre比.944035、名义CI[.940026,.947688]、38源全更快，约降5.60%；含热缓存读图约降2.71%。post仍比原生慢36.77%纯跟踪/13.12%含读图，两位置同147456额外参数，不称压缩或原生加速。190轨迹精确报告绑定226，950单元、9表/114源/3汇总/12配对复算差0，单会话0复用。228完成，建议冻结后跨数据集评价，以下待运行描述为历史。[完整结果](experiments/06_sgla_uav_tracking/STAGE228_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage228_review_audit_20261130.json)
+
 Stage-228按最新授权实现冻结部署成本验证：沿226八权重与38源OOF，0训练/确认源；无审计函数路径先190完整轨迹精确桥接，再950隔离计时单元。报告纯跟踪/含热缓存读图median/P95、峰值显存和单模型参数，主post/pre源级延迟比CI上界<1才记录加速。4项CPU完整测试49.329秒通过，含原始公开前向/track、真实小CENTER、6路由/190轨迹/950单元/复用与篡改拒绝；9表TXT、离线后台、总体进度。真实GPU待服务器运行。[协议与入口](experiments/06_sgla_uav_tracking/STAGE228_DEPLOYMENT_COST.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage228_local_validation_20261130.json)
 
 Stage-227真实组外确认已复核：28源、8冻结权重/0训练、252完整轨迹，native/pre/post AUC60.1153/61.1422/61.2716；主增量+1.15628、名义CI[+.70890,+1.61922]、24正4负。post−pre+.12937区间为正、预设非劣通过，四模型方向一致。13表/84源指标/3汇总/21配对/9模型复算差0。恢复丢失pre3→post5条模型记录，全面保护仍有交换；无新增稳定源失败。28源已消费，同VisDrone组外确认；保留后置路线实证核心，新颖性待对照，本轮无新隔离计时。以下待运行描述为历史。[结果与下一步](experiments/06_sgla_uav_tracking/STAGE227_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage227_review_audit_20261130.json)
