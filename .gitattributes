@@ -376,6 +376,13 @@ docs/experiments/06_sgla_uav_tracking/results/stage230_dev_results_20261130T0723
 docs/experiments/06_sgla_uav_tracking/results/stage230_uav123_results_20261130T103649Z_1632910.txt -text
 tools/test_stage230_adapter_strength.py text eol=lf
 tools/run_stage230_adapter_strength.sh text eol=lf
+tools/review_stage232_results.py text eol=lf
+tools/stage233_loss_protection.py text eol=lf
+tools/test_stage233_loss_protection.py text eol=lf
+tools/run_stage233_loss_protection.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE233_LOSS_PROTECTION.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE232_RESULTS_REVIEW.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage232_results_20261130T152813Z_2092505.txt -text
 docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md text eol=lf
 tools/review_stage229_results.py text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE229_RESULTS_REVIEW.md text eol=lf

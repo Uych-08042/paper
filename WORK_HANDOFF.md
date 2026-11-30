@@ -2,6 +2,10 @@
 
 更新日期：2026-11-30（Asia/Hong_Kong）
 
+**Stage-233已按最新授权实现训练保护单因素，见0.262；真实GPU待服务器。** baseline独立重训226 post、protected仅加mean relu(逐例任务损失−冻结原生逐例损失)，λ1/margin0，不强制好帧零残差；保留原batch任务项，明确GT热图读出代理并非部署IoU保证。相同19/19源、draws/256步/初值，8模型2048更新；baseline最终digest须精确226。默认开发190轨迹→冻结UAV123探索1107，0目标训练、不按分数改方案；原生反馈/双头不变，主要protected−baseline AUC，另预设.10非劣/损伤/恢复。3项CPU测试189.351秒通过，含4独立旧控制、新8模型、两完整合成队列、保护梯度/来源/续用/拒篡改；16表TXT/离线后台齐备。本机未执行真实GPU/服务器启动、commit/push。[协议与运行](docs/experiments/06_sgla_uav_tracking/STAGE233_LOSS_PROTECTION.md)
+
+**最新：Stage-232真实缓存诊断已复核，见0.261；主要held/full乐观偏差未建立。** bias+.004245 IoU、名义区间[−.000158,+.008733]跨零，不能笼统宣称过拟合已证实。oracle−full选择收益开发96.01%/探索96.62%来自原生IoU≥.5帧，但oracle−native收益也约95%来自这些帧；full开发净增益+.85566中的+.80950、UAV123净退化−.09768中的−.10696亦位于好帧。应区分有益/有害修正，不能简单全部关闭好帧适配。开发预测分箱有粗排序，探索full bias+.010691区间正、最高预测箱实际近零。15表/七类汇总和12配对复算差0；四原解重构0差/目标数组精确为服务器报告，本机仅TXT绑定。0新训练/推理/图像，不自动233、commit/push。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE232_RESULTS_REVIEW.md)
+
 **Stage-232已按最新授权实现纯CPU缓存诊断，见0.260；真实结果待服务器缓存。** 分解231 oracle收益按原生IoU严重度与理想动作，核训练内/held/UAV123预测bias、MSE、fit分位箱校准与原始特征z偏移；不加门控/网络、不改α/阈值。重算4份原闭式解核参数（≤1e−12）并逐数组核目标域复制，重放旧动作/AUC；644案例、15表、原子续用/单TXT。0新图像/推理/GPU/适配训练，无checkpoint/Torch要求。3项NumPy CPU测试17.676秒通过，含全合成流程/源NPZ和错误参数拒绝；本机仅TXT无真实物理缓存，不代启动服务器、commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE232_GAIN_DIAGNOSTIC.md)
 
 **最新：Stage-231真实可选择性结果已复核，见0.259；开发探针主增量未建立。** 开发oracle比fit_best/full有+.81029 AUC空间，但probe−fit_best−.01910、名义CI[−.04500,−.00055]，probe−同动作预算打乱+.00310区间跨零；探针触发98.64%，不支持实用省算。UAV123探索probe−full+.02541区间正，但比half−.08128区间负，触发95.70%，对原生无正增益；oracle空间+1.15445。4响应标量+线性探针不足，不否定所有在线信号。两队列9表、570/3567指标五类汇总复算差0，source230固定控制190/1107精确；目标域探针声明与开发来源/阈值等一致，coef数组未本机取得。建议暂停直接落地置信门控，先定位oracle收益和缺失信号，232未启动。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE231_RESULTS_REVIEW.md)
@@ -4057,6 +4061,32 @@ source230 native/half/full190/1107摘要逐项精确，fit_best逐行等full；�
 聚合先源/模型内序列平均，再源内模型、再源等权；fit/held各38源，目标91path仅来源代理、目标全exploratory，支持未多重校正。案例JSON数值原子NPZ缓存绑定GT字节/源文件/探针SHA/fit箱边界，Ctrl+C完整案例复用，仍核来源与原模型。默认output/stage232/cached_gain_diagnostic_v1，bash tools/run_stage232_gain_diagnostic.sh，CPU NumPy/线程1、总体644+4+1进度、nohup离线后台、15表+manifest/decision自动stage232_results_*.txt。0新图像/轨迹/新模型，重构4原闭式解单列。
 
 3项CPU回归17.676秒通过，真实231两原包哈希、小型真实NPZ/receipt及篡改拒绝；644案例内存来源夹具全流程（每序列5搜索帧）、15表、4解重构/目标数组精确、错误参数停止不写decision、可加分解/invalidGT/空箱/fit-only边界、完整案例续用/产物拒篡改。ResourceWarning为错误通过；导入不加载Torch，Python3.10/CLI/Bash语法/diff通过。旧230/231协议与代码保持，未执行真实逐帧诊断或服务器启动，无真实bias/分解结果，未commit/push。[协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE232_GAIN_DIAGNOSTIC.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage232_local_validation_20261130.json)。
+
+### 0.261 Stage-232真实缓存诊断：好帧内部收益/损伤并存，探索校准失配
+
+用户提交stage232_results_20261130T152813Z_2092505.txt，2386550字节按原样归档。主held/full bias+.004245246 IoU，名义95%源bootstrap[−.000158194,+.008732691]跨零、23正15负，预设平均乐观偏差未过。half支持+.002206区间略正；UAV123探索full/half bias+.010691/+.005512区间正。不能以支持held−fit bias区间正替代主检验：同源fit/held为不同fold适配器，fit均值bias≈0还受截距估计约束，不独立证明过拟合原因。
+
+oracle−full开发+.810290、探索+1.154447 AUC中96.01%/96.62%位于原生IoU≥.5帧；oracle−native+1.665954/+1.056764中95.29%/95.43%也位于好帧。由分解相减，full−native的好帧净贡献开发+.809497（总+.855664），探索−.106963（总−.097683）；原生好帧本身占83.06%/81.56%。不是严重失跟恢复为主要收益来源，也不能一律对好帧零残差，否则丢大部有益修正。oracle−full约76.96%/77.90%来自GT选择native，其余half；非可部署动作或最小预算。
+
+held full预测正98.07%、实际正54.28%，探索93.71%/36.49%，不能与231合计触发率混用。held四预测箱实际均值递增.002978/.005263/.012534/.015240，有同域粗排序，非完全无信息；探索各箱实际−.001914/−.000672/+.000318/−.000228，最高预测箱也近零，目标域收益校准失配。原4特征边缘z偏移不能独立判定OOD或退化原因。GT原生质量分层是描述，不是可在线读取的门控信号或漂移因果分类。
+
+15表哈希、两JSON指纹、冻结协议与四来源精确。代码66精确9仅EOL；644案例fit76/held76/探索492，六政策AUC/触发回归231；1288误差、4508分解、2576特征、5152校准重算七类汇总与12源bootstrap差0，每案例比例/贡献可加。服务器四旧解maxerr0，目标逐数组精确；本机核原探针SHA/清单/fit帧数与231一致，但仅TXT，1289内部文件/coef/动作未直接取得。执行24.504秒、0新模型/适配更新/推理/图像，不能当新方法或时延提升。
+
+建议暂停直接落地当前低置信门控与扩大MLP，优先设计“允许好帧有益修正、限制有害修正”的训练保护单因素对照；先落实可微目标和梯度，仅fit源训练GT，同预算独立重训，held AUC与好帧损伤并看，探索不调参。不能把损伤与收益同比缩小称解决。双头开销、未见泛化、新颖性仍未解决。未自动实现233/新训练/commit/push。[复核](docs/experiments/06_sgla_uav_tracking/STAGE232_RESULTS_REVIEW.md) · [机器核验](docs/experiments/06_sgla_uav_tracking/results/stage232_review_audit_20261130.json)。
+
+### 0.262 Stage-233相对原生的单边监督损失保护：GPU入口已实现
+
+用户在232复核后授权下一步实验。新增stage233_loss_protection.py/test/shell及冻结协议，仅改训练目标，不加门控/增强/网络/状态写回或调alpha。保护项固定lambda1、margin0：mean relu(ell_adapt−stopgrad(ell_native))；改善例严格无罚，不把全部原生IoU≥.5帧强制恒等。原226 batch 2GIoU+5L1+focal任务项原样保留；新增逐例损失仅为保护比较，GT热图读出不是部署Hann argmax IoU，不承诺代理下降即精度改善。原生选层与候选特征相同，native头no_grad，梯度只进后置适配器。
+
+用194原生F6缓存+207封存配对掩码，同19fit/19held两fold×双seed、256×4/AdamW lr1e−5 wd1e−4 clip1，最后一步、不选模。baseline与protected均从同零残差初值独立重训，共8模型2048更新；baseline初值/draws/参数量/步数/例数及最终参数digest严格226 post，否则停止。源194/226物理SHA/receipt与207原包绑定，不需要207/208/225/230/231/232物理树。fit池前后按源报告任务/逐例原生与适配损失/保护项/激活比例；2/64/128/256步单独审保护梯度，无激活如实标记，不要求每个探针非零而误中断。全部适配参数任务梯度有效，原生无梯度/权重变化。
+
+默认离线顺序dev→uav123，不根据开发分数改方案。开发38源OOF190完整轨迹，native38+baseline76+protected76；目标123序列/91path代理1107，冻结读开发8模型、逐digest与源PT/receipt/decision绑定，0目标训练/校准/选模。native/baseline完整六字段精确回归226/229，protected parent/reference/next/layer精确原生。前两序列零适配精确原生、实际7块/1或2头/1selector。单worker，无隔离部署计时，双头成本未解决。4模型是独立指标重复，不融合，未训练全开发最终单模型。
+
+唯一主要开发protected−baseline AUC，原20000源bootstrap/24194；另记录CI下界>−.10 AUC的预设非劣、好帧损伤差CI上界<0、protected对原生CI下界>0，不能用非劣/损伤下降改写主要AUC新增成功。逐原生恢复事件保留身份，报告低IoU/最长失败/未恢复/好帧与其他帧净AUC贡献，源与序列/单模型分列。开发反复使用，UAV123已观察均非新确认；不启用28源或新基准，不调lambda。不自动采用；代理下降但轨迹不改善或收益损伤同比缩小，按失败/取舍解释。
+
+3项CPU测试2专项13.939秒+完整175.412秒=189.351秒，通过真实CENTER保护梯度、原任务精确/零残差/改善例无罚、原生冻结、真实226/207清单/源聚合/恢复指标。原训练器4独立legacy控制1024更新，新8模型2048更新baseline digest精确；8通道/每序列2搜索帧的完整开发190与目标1107合成轨迹，16表、真实原公开backbone/tracker方法、fit池/模型物理加载/0目标训练/全部状态与计数/续用/越界与错误身份/表与源模型拒篡改。物理194/226/229来源由合成/内存夹具替代，真实192维/GPU待服务器；不以该回归当研究数据。ResourceWarning为错误，Python3.10/CLI/Bash/diff通过。
+
+入口bash tools/run_stage233_loss_protection.sh，默认output/stage233/native_relative_loss_protection_v1/{dev,uav123}，GPU0/单worker，离线变量与nohup说明、16表+每队列自动TXT/总体进度。完整模型/fit池/轨迹原子续用，未完成模型从初值重跑，runtime/代码/输入变更拒绝。未代服务器启动、commit/push。[冻结协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE233_LOSS_PROTECTION.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage233_local_validation_20261130.json)。
 
 ## 1. 接手后首先要知道的结论
 

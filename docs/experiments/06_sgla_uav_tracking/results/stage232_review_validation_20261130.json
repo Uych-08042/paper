@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "script_sha256": "79c1280d49ada00d75d8abe643db4753eb009826a7a77590f3f651018053be62",
+  "bundle_sha256": "78498005f3aba62bb8bd048c8c31977c818ceaef8bb6fa18f333d93a6b9a1234",
+  "bundle_bytes": 2386550,
+  "archive_byte_exact": true,
+  "python310_ast": true,
+  "table_tamper_rejected": "stage232_execution.csv",
+  "derived_max_abs_errors": {
+    "gain_error_source": 0.0,
+    "gain_error_summary": 0.0,
+    "oracle_source": 0.0,
+    "oracle_summary": 0.0,
+    "feature_summary": 0.0,
+    "calibration_summary": 0.0,
+    "paired": 0.0
+  },
+  "primary": {
+    "contrast": "prediction_bias_vs_zero",
+    "phase": "held",
+    "target": "full",
+    "metric": "bias",
+    "primary": true,
+    "exploratory": false,
+    "videos": 38,
+    "mean_delta": 0.0042452463999883205,
+    "median_delta": 0.00384943623974757,
+    "ci_low": -0.0001581937011417705,
+    "ci_high": 0.008732691275802845,
+    "positive": 23,
+    "negative": 15,
+    "worst_leave_one_video_out": 0.003389018619031385
+  },
+  "elapsed_seconds": 14.875748100021156
+}

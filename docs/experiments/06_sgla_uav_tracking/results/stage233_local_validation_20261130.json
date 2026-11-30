@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "stage": 233,
+  "status": "CPU_TESTS_PASSED_REAL_GPU_EXPERIMENT_NOT_RUN",
+  "tests": 3,
+  "test_batches": [
+    {
+      "tests": 2,
+      "seconds": 13.939
+    },
+    {
+      "tests": 1,
+      "seconds": 175.412
+    }
+  ],
+  "total_test_seconds": 189.351,
+  "formal_training_runs": 8,
+  "formal_training_updates": 2048,
+  "independent_legacy_training_runs": 4,
+  "independent_legacy_updates": 1024,
+  "synthetic_dev_trajectories": 190,
+  "synthetic_uav123_trajectories": 1107,
+  "synthetic_channels": 8,
+  "synthetic_search_frames_per_sequence": 2,
+  "tables_per_cohort": 16,
+  "original_public_backbone_tracker_methods": true,
+  "real_repository_center_head": true,
+  "one_sided_improvement_has_zero_penalty": true,
+  "native_reference_gradient_stopped": true,
+  "actual_protection_gradient_verified": true,
+  "old_batch_task_exactly_preserved": true,
+  "zero_adapter_native_identity": true,
+  "legacy_baseline_parameter_digest_exact": true,
+  "real_stage226_stage207_bundles_parsed": true,
+  "training_fit_bank_restricted": true,
+  "target_frozen_dev_models_physically_loaded": true,
+  "target_new_training_updates": 0,
+  "full_native_state_chain": true,
+  "source_equal_and_sequence_equal_aggregation": true,
+  "recovery_metrics_and_auc_contributions": true,
+  "checkpoint_and_npz_resume": true,
+  "table_and_source_model_tamper_rejected": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "resource_warning_as_error": true,
+  "diff_check": true,
+  "limitations": [
+    "Synthetic feature banks and in-memory historical endpoints in full workflow; no local real Stage194/226/229 physical trees or GPU run.",
+    "CPU baseline matched four independent unchanged old training controls; actual Stage226 digest matching is enforced on server, not yet performed locally.",
+    "Supervised GT-heatmap loss regret is a differentiable surrogate, not a guarantee on deployed Hann-argmax IoU or recovery.",
+    "No latency measurement, new unobserved benchmark, server execution, commit or push."
+  ],
+  "files": {
+    "tools/stage233_loss_protection.py": "123c67124b5ddfd42a18d31b929a6a9d578af5e50c73bd5b5e3a8a332d791200",
+    "tools/test_stage233_loss_protection.py": "b4d325d336fdb0948f54e1f72e95e762be0fa66cb3b4005fa1741638b9a1e340",
+    "tools/run_stage233_loss_protection.sh": "7ce4823253dfade1417344f627a96acff3472b87f35054106ee453d213146262",
+    "docs/experiments/06_sgla_uav_tracking/STAGE233_LOSS_PROTECTION.md": "002a81825ff89862f317e17a3c5f1c3cf29d6ff8074dcf49a6aed265162b7a68"
+  }
+}

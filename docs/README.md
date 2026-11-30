@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-233已实现训练保护单因素：baseline独立重训226 post，protected仅加逐例任务损失相对冻结原生的单边正部，λ1/不扫参；保留旧batch任务、同初始化/draws/256×4、8模型2048更新，baseline权重须精确226。默认开发190→冻结UAV123探索1107，0目标训练，原生反馈/双头不变；主要protected−baseline AUC，损伤/恢复与预设.10保留界值另列，不把GT监督代理当部署IoU保证。16表TXT/离线后台、完整单元续用。3项CPU测试189.351秒通过，含真实CENTER梯度、4独立旧控制、新8模型、两完整合成队列及拒篡改；真实GPU仍待服务器，不代启动/commit/push。[协议与运行](experiments/06_sgla_uav_tracking/STAGE233_LOSS_PROTECTION.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage233_local_validation_20261130.json)
+
+Stage-232真实CPU诊断已复核：主held/full平均乐观偏差+.004245 IoU、名义区间跨零；探索+.010691区间正。oracle−full收益96%左右位于原生好帧，但oracle−native收益也约95%位于好帧，full开发净收益/目标域净损伤均主要发生于此。不能一律关闭好帧适配；应识别有益/有害修正。开发分箱有粗排序，探索收益校准失配；未独立归因过拟合或OOD。15表/七类汇总与12配对复算差0，四旧解重构0差及目标数组精确为服务器报告，本机绑定原SHA，0新训练/推理/图像。未自动233或commit/push；以下待运行叙述为历史。[完整复核](experiments/06_sgla_uav_tracking/STAGE232_RESULTS_REVIEW.md) · [机器核验](experiments/06_sgla_uav_tracking/results/stage232_review_audit_20261130.json)
+
 Stage-232已实现纯CPU缓存诊断：分解oracle收益、核fit/held/UAV123预测偏差与固定fit校准箱/特征偏移，重算4原闭式解和目标参数逐数组核验，旧动作/AUC重放。644案例/15表、原子续用/离线后台，0新图像/推理/GPU/新门控或适配训练，无checkpoint/Torch要求。3项NumPy CPU测试17.676秒通过，含全合成流程、源NPZ、空箱、错误参数拒绝。本机无服务器物理缓存，真实诊断待运行。[协议与入口](experiments/06_sgla_uav_tracking/STAGE232_GAIN_DIAGNOSTIC.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage232_local_validation_20261130.json)
 
 Stage-231真实可选择性已复核：开发oracle−fit_best/full+.8103，但probe−fit_best−.0191名义区间负，probe−同预算打乱+.0031区间跨零，触发98.64%。UAV123探索probe−full+.0254小正，但低于half−.0813、对原生无增益、触发95.70%；oracle空间+1.1544。当前4响应信号+线性探针不足以支持实用门控，不否定所有在线信号。两队列9表/570与3567摘要全部汇总配对复算差0，源230固定控制精确；目标域探针来源/阈值声明一致，原coef数组未取得。232未启动。[完整复核](experiments/06_sgla_uav_tracking/STAGE231_RESULTS_REVIEW.md) · [开发核验](experiments/06_sgla_uav_tracking/results/stage231_dev_review_audit_20261130.json) · [探索核验](experiments/06_sgla_uav_tracking/results/stage231_uav123_review_audit_20261130.json)
