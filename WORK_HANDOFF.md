@@ -2,6 +2,10 @@
 
 更新日期：2026-11-30（Asia/Hong_Kong）
 
+**Stage-232已按最新授权实现纯CPU缓存诊断，见0.260；真实结果待服务器缓存。** 分解231 oracle收益按原生IoU严重度与理想动作，核训练内/held/UAV123预测bias、MSE、fit分位箱校准与原始特征z偏移；不加门控/网络、不改α/阈值。重算4份原闭式解核参数（≤1e−12）并逐数组核目标域复制，重放旧动作/AUC；644案例、15表、原子续用/单TXT。0新图像/推理/GPU/适配训练，无checkpoint/Torch要求。3项NumPy CPU测试17.676秒通过，含全合成流程/源NPZ和错误参数拒绝；本机仅TXT无真实物理缓存，不代启动服务器、commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE232_GAIN_DIAGNOSTIC.md)
+
+**最新：Stage-231真实可选择性结果已复核，见0.259；开发探针主增量未建立。** 开发oracle比fit_best/full有+.81029 AUC空间，但probe−fit_best−.01910、名义CI[−.04500,−.00055]，probe−同动作预算打乱+.00310区间跨零；探针触发98.64%，不支持实用省算。UAV123探索probe−full+.02541区间正，但比half−.08128区间负，触发95.70%，对原生无正增益；oracle空间+1.15445。4响应标量+线性探针不足，不否定所有在线信号。两队列9表、570/3567指标五类汇总复算差0，source230固定控制190/1107精确；目标域探针声明与开发来源/阈值等一致，coef数组未本机取得。建议暂停直接落地置信门控，先定位oracle收益和缺失信号，232未启动。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE231_RESULTS_REVIEW.md)
+
 **Stage-231已按最新授权实现可选择性诊断，见0.258；真实GPU待服务器。** 复用230同原生状态native/half/full，测GT选择上限与原生4响应信号的线性净收益探针。为避免泄漏，每适配器只在其19fit源收集标签/拟合、19held源评价；新增38 native+152fit轨迹，UAV123只补123 native并冻结复用开发探针。适配器0更新、CPU探针4次拟合。8政策含fit最佳常量、低置信、同动作预算离线打乱与不可部署oracle；主probe−fit_best AUC。4项CPU测试40.304秒通过，含两完整合成队列/目标域参数精确复制/GT不改变非oracle动作/来源与续用；9表TXT/队列与离线后台齐备。本机无CUDA/物理树，不代启动GPU或commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md)
 
 **最新：Stage-230两队列真实结果已复核，见0.257；是取舍，开发主提升未通过。** 开发native/half/full AUC64.418451/64.898523/65.274115，half−full−.375592、名义CI[−.577306,−.168938]、9正29负；half−native+.480072、CI[+.287105,+.669459]，保留56.1%原生增益。UAV123探索91path half−full+.106692、CI[+.038868,+.174756]；half−native+.009010、CI[−.057964,+.077182]，未建立跨域正增益/等效。好帧损伤开发/探索约减38.04%/38.84%，不是恢复全保；开销仍7block/2head。两队列各11表、190/1107摘要全部汇总配对复算差0，原生/full114/615历史摘要精确。建议先查可观测信号能否预测选择净收益，不直接门控或扫α；231未启动。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE230_RESULTS_REVIEW.md)
@@ -4023,6 +4027,36 @@ UAV123探索91path native/half/full66.176229/66.185239/66.078547；half−full+.
 每队列9表TXT。开发scope4/replay190/seed_video570/source_model570/group_metrics304/summary8/paired42/sequence_equal8/execution1；探索scope4/replay1107/seed_video3567/source_model2639/group_metrics728/summary8/paired42/sequence_equal8/execution1。探针训练4次明确非完全0训练，但适配器0更新。oracle空间小才说明现候选选择余地小；oracle高probe无增量只限制当前4信号+线性探针，不宣称所有信号不可能。若正也须新数据/实际门控执行验证，不能自动上软写回/门控网络。
 
 4项CPU回归40.304秒通过，真实小CENTER与原始public方法、两完整合成队列（每条2搜索帧），38/123原生特征、152fit轨迹、4探针和目标域参数精确复制；源均衡重复不变/fit-held重叠拒绝、GT改变不影响非oracle动作、oracle平局原生/打乱计数一致、实际230原包及改字节拒绝、hook异常清理/缓存复用/输出拒篡改。ResourceWarning作错误全通过，Python3.10/CLI/Bash语法/diff通过。本机无CUDA/真实树，实际oracle上限及预测增量待服务器，无GPU真实结果/服务器启动/commit/push。[协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage231_local_validation_20261130.json)。
+
+### 0.259 Stage-231结果：oracle有空间，响应线性探针无开发选择增量
+
+用户回传stage231_dev_results_20261130T121204Z_1873284.txt、stage231_uav123_results_20261130T123616Z_1873284.txt，331700/19594944字节原样归档，SHA分别9bd5801d0fe87232ad2973d23deb2c678a0a50fc6b265c73c4744034185830fa、1c619cfc6281d38c244e5ccb0305d47c751f3e693ba299d1d952cc3480e7031b。各9表/两个JSON/协议4特征λ=.001/230清单与fold/runtime绑定通过，代码开发62精确8仅EOL、探索63精确9仅EOL。scope各4，fit/held各19不交，fit_frames为20755/19762（双seed各同fold相同），与训练组帧数对应；标签为冻结适配器训练内目标，评价源隔离声明为True。
+
+4个fit_best_action均2（full），low peak阈值fold0 .6352775693、fold1 .6702774167。UAV123 probe_source绑定开发decision，fit/held清单、帧数、阈值、最佳常量等scope一致、0目标域新拟合；本机未取得NPZ coef/mean/scale，不声称独立逐参数核验。目标域模型NPZ因新封装metadata SHA不同，本身不证明参数改变；来源回执/冻结代码报告复制。
+
+开发AUC native/half/full/fit_best/low_conf/probe/shuffled/oracle=64.418451/64.898523/65.274115/65.274115/64.571139/65.255020/65.251920/66.084406。唯一主要probe−fit_best−.019096，名义CI[−.044999,−.000545]，13正16负9平，未过；probe−shuffled+.003099、CI[−.011716,+.017220]未建立时点选择增量。probe−native+.836568来源于几乎始终适配，不能拿它代替主比较。oracle−fit_best+.810290、CI[+.598069,+1.038120]、38源全正，仍有选择空间。触发low_conf30.3011%、probe/shuffled98.6355%、oracle58.4961%，oracle非可实现/最小预算，probe没足够分支跳过。
+
+UAV123探索91path AUC native/half/full/fit_best/low_conf/probe/shuffled/oracle=66.176229/66.185239/66.078547/66.078547/66.140518/66.103962/66.091885/67.232994。probe−full+.025415、名义CI[+.010054,+.042729]，53正30负8平；probe−half−.081277、CI[−.146185,−.017745]；probe−native−.072268、CI[−.200932,+.055561]；probe−shuffled+.012077、CI[+.000816,+.023719]仅很小探索线索，不说完全无信息。oracle−fit_best+1.154447、CI[+1.039415,+1.270636]、91全正。触发low_conf35.7952%、probe/shuffled95.7032%、oracle43.1145%。123序列等权排初始化probe66.326615，低于half66.436680/native66.455289，同方向。
+
+好帧损失开发full/probe/half=.008327/.008132/.005159，探索=.012688/.011951/.007760，probe保护改善有限，均不及half。oracle损失0是GT择优定义结果，不是保护方法成立。无逐恢复表，不推断恢复损失。未实现门控执行/计时，不从触发率倒推速度或FPS，也不把oracle触发当最低成本。
+
+source230 native/half/full190/1107摘要逐项精确，fit_best逐行等full；政策格点570/3567完整。五类source_model/group_metrics/summary/paired/sequence_equal重算差0，开发/探索各42配对，主布尔False/True。probe与shuffled每视频触发比例一致，半/全动作各自计数仍需实际动作NPZ才能独立核验。开发4次CPU拟合、0适配更新、新38native+152fit轨迹；探索0新拟合、新123native，计划吻合。wall3809.16秒约1时3分29秒、1435.37秒约23分55秒，single worker/offline。542/1240内部文件仅哈希引用，未本机重演GPU、动作、原GT/图像或coefs。
+
+结论限于当前4响应标量+线性探针：有理想选择上限，但未在开发超越最佳固定、亦未超同预算随机打乱；目标域小幅探索增量不够支撑部署，且触发近全帧。暂停直接落地这套置信门控，不自动扩大MLP或目标域扫阈值。若继续选择路线，先分析oracle优势错误类型和fit/held收益偏移，明确一个新可观测输入或训练假设，再单因素验证；或回到适配训练/保护约束。未见数据清点可并行，232未实现、未改冻结方法/协议、无新训练/commit/push。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE231_RESULTS_REVIEW.md) · [开发核验](docs/experiments/06_sgla_uav_tracking/results/stage231_dev_review_audit_20261130.json) · [探索核验](docs/experiments/06_sgla_uav_tracking/results/stage231_uav123_review_audit_20261130.json)。
+
+### 0.260 Stage-232纯缓存收益分解与预测偏差：CPU入口已实现
+
+用户在231结果后授权下一步诊断。新增stage232_gain_common.py/stage232_gain_diagnostic.py/test/shell及协议，只读230/231物理NPZ/receipt和原GT，不新读图像、不新推理、不训练新门控/适配器，不实例化Torch/CUDA/checkpoint。四个原闭式解重新计算只核验，不发布新预测器。需要230/231两队列四根、七开发GT来源（默认231 dev manifest source_paths）与UAV123标签；本机只有TXT，真实诊断必须在持有缓存的服务器CPU运行。
+
+绑定四个已审原包SHA及物理manifest/decision、表/逐文件SHA；native_features来自231，fit半/全fit_trace来自231，held/UAV123半/全来自230。原生frame/parent/reference/next状态严格核验，重建fit x/iou完整pool_sha，原mean/scale/coef/阈值/最佳动作等与重算值float64≤1e−12、离散组精确；UAV123探针所有数组精确等于开发原参数，复制元数据和源文件SHA吻合。held/目标probe/oracle动作重算精确，pred gain≤1e−12，shuffled三动作数精确对应；6政策AUC回归旧231每视频每模型≤1e−10聚合容差，非放宽逐帧框身份。
+
+每模型19fit+19held+123目标序列，共644案例。oracle−full/native的21阈值排首帧AUC贡献按固定原生GT IoU四层（invalid/<.2/.2–.5/≥.5）与oracle动作三层（native/half/full）分别可加分解，分母全部搜索帧，贡献加和严格还原总收益；层无支持贡献0不能说有样本无效，两分区不相加。不判裁剪/中心/尺度因果机制。预测误差half/full目标仍IoU_adapt−IoU_native，输出实际/预测均值、bias/MSE/正预测与真/假/漏阳性比例。
+
+主要诊断held/full源等权bias对0，20000次bootstrap/24194；CI下界>0才记录平均乐观偏差，不当新方法效果。其他相位/目标bias和held−fit actual/pred/bias为支持12配对。相同源fit与held用不同fold适配器，非同模型前后对照，不独立归因过拟合/域移；fit均值残差近0由未惩罚截距估计方程决定，非充分拟合证据。校准箱每模型每目标由19fit源均衡预测收益25/50/75%分位固定，held/目标不重分箱/校准；贡献/比例源等权后相除得到条件均值，空箱留空。原4特征按原μσ报告mean/abs z与|z|>3比例，不作为已验证OOD检测器。
+
+聚合先源/模型内序列平均，再源内模型、再源等权；fit/held各38源，目标91path仅来源代理、目标全exploratory，支持未多重校正。案例JSON数值原子NPZ缓存绑定GT字节/源文件/探针SHA/fit箱边界，Ctrl+C完整案例复用，仍核来源与原模型。默认output/stage232/cached_gain_diagnostic_v1，bash tools/run_stage232_gain_diagnostic.sh，CPU NumPy/线程1、总体644+4+1进度、nohup离线后台、15表+manifest/decision自动stage232_results_*.txt。0新图像/轨迹/新模型，重构4原闭式解单列。
+
+3项CPU回归17.676秒通过，真实231两原包哈希、小型真实NPZ/receipt及篡改拒绝；644案例内存来源夹具全流程（每序列5搜索帧）、15表、4解重构/目标数组精确、错误参数停止不写decision、可加分解/invalidGT/空箱/fit-only边界、完整案例续用/产物拒篡改。ResourceWarning为错误通过；导入不加载Torch，Python3.10/CLI/Bash语法/diff通过。旧230/231协议与代码保持，未执行真实逐帧诊断或服务器启动，无真实bias/分解结果，未commit/push。[协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE232_GAIN_DIAGNOSTIC.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage232_local_validation_20261130.json)。
 
 ## 1. 接手后首先要知道的结论
 

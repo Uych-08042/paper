@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "stage": 232,
+  "status": "CPU_TESTS_PASSED_REAL_CACHE_DIAGNOSTIC_NOT_RUN",
+  "tests": 3,
+  "seconds": 17.676,
+  "synthetic_analysis_cases": 644,
+  "synthetic_search_frames_per_sequence": 5,
+  "tables": 15,
+  "closed_form_reconstructions": 4,
+  "new_predictors": 0,
+  "new_adapter_updates": 0,
+  "new_image_reads": 0,
+  "new_trajectories": 0,
+  "cpu_only": true,
+  "actual_stage231_bundle_parsing": true,
+  "physical_numpy_cache_and_receipt_tamper_rejection": true,
+  "source_loader_in_full_workflow": "in_memory_fixture",
+  "additive_oracle_decomposition": true,
+  "invalid_gt_and_empty_bins": true,
+  "fit_only_quantile_edges": true,
+  "exact_target_parameter_copy_and_mismatch_rejection": true,
+  "complete_case_resume_and_output_tamper_rejection": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "resource_warning_as_error": true,
+  "limitations": [
+    "No local physical Stage230/231 trees or bound GT inputs; actual diagnostic results not computed.",
+    "Full workflow uses synthetic five-frame data and in-memory source readers; physical bound NPZ loading tested separately.",
+    "Closed-form reconstruction audits existing parameters, not a new trained predictor or changed policy.",
+    "No server execution, old experiment edits, commit or push."
+  ],
+  "files": {
+    "tools/stage232_gain_common.py": "b6ed4879e13be76f94fc3dfc50fb6f09dacac1fa4606bdb2348f8b1b3439c127",
+    "tools/stage232_gain_diagnostic.py": "61d486371f6be10771904c229384ad42c5a71a8ff8bc394c9388b3dab67a5ec5",
+    "tools/test_stage232_gain_diagnostic.py": "4b662235820e11907ffca49fa832085c2e775b3bb6bfd72a5d7115cddded9739",
+    "tools/run_stage232_gain_diagnostic.sh": "398d7da8ee4487a6b7f78d193e3664b43de2445144b69c2dff1b15cfa03d9c4b",
+    "docs/experiments/06_sgla_uav_tracking/STAGE232_GAIN_DIAGNOSTIC.md": "2f78503004ad35ba89033c67d5dfca04a688a4c42766a5855818006a4ba41ccb"
+  }
+}
