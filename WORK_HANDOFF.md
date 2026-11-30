@@ -2,6 +2,10 @@
 
 更新日期：2026-11-30（Asia/Hong_Kong）
 
+**Stage-230已按最新授权实现固定半强度对照，见0.256；真实GPU待服务器。** 用户先搁置66.9复现问题，直接检验修正强度。冻结226后置4权重，只新增特征α.5，不训练/选模/扫α；α0直接原特征、α1直接原适配，保持原生状态。开发38源OOF190轨迹、主half−full AUC；UAV123全123序列/91path1107轨迹单列探索，默认依次执行两队列不按开发分数改方案。原生/full精确绑定226/229，0/1端点、状态链、SHA/续跑/11表TXT。3项CPU测试65.462秒通过，含六路由端点和两完整合成队列；本机无CUDA/真实树，不代启动GPU、commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md)
+
+**最新：Stage-229真实UAV123迁移已复核，见0.255；主增益未建立。** 91目录等权native/pre/post AUC66.176229/66.173396/66.078547；主post−native−.097683、名义CI[−.230614,+.036026]、42正49负；post−pre−.094849、CI[−.139279,−.051058]、28正62负1平，四模型对对应pre均负。123序列等权排初始化同方向，原生含首帧66.514288与旧66.5143对齐。11表/1107摘要/六类汇总配对复算差0，8权重来源精确、18控制通过报告。VisDrone收益与228速度事实保留，但不支持普遍跨域定位提升；本轮未设非劣，不以跨零称等效。229完成，230未启动。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE229_RESULTS_REVIEW.md)
+
 **Stage-229已按最新授权实现完整UAV123冻结迁移评价，见0.254；真实GPU待服务器。** 原生/pre/post沿226全部8权重，0训练/选模/调参；123序列、91图像path来源代理，1107独立完整轨迹，四模型只平均指标不融框。UAV123已历史原生复现，不称未见确认，预训练重叠未核实。主post−native排初始化AUC按共享目录分组bootstrap，另报序列等权/含首帧分数；18原始审计与228路径精确控制、原生状态链、输入SHA、续跑、11表TXT/离线后台。3项CPU测试38.433秒通过，含真实CENTER/123合成序列/1107轨迹；本机无CUDA和真实树，不代服务器启动/commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE229_UAV123_TRANSFER.md)
 
 **最新：Stage-228真实部署结果已复核，见0.253；以下待运行文字为历史。** 无审计pure pipeline原生/pre/post 4.5399/6.5709/6.2036ms；主post/pre均比.944035、名义CI[.940026,.947688]、38源全更快，约降5.60%。含热缓存读图比.972878，约降2.71%；post仍比原生慢36.77%纯跟踪/13.12%含读图。190完整轨迹精确报告绑定226、950单元轮换/暖机正确；9表/114源/3汇总/12配对复算差0。两位置同147456额外参数，后置峰值allocated只比pre少.234375MiB，不能称压缩。单会话0复用、0训练/确认源；228完成，229未启动，建议冻结方法后跨数据集评价。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE228_RESULTS_REVIEW.md)
@@ -3959,6 +3963,32 @@ post/native纯跟踪比1.367688、含读图1.131216，仍慢36.7688%/13.1216%，
 默认output/stage229/frozen_uav123_transfer_v1，bash tools/run_stage229_uav123_transfer.sh；支持nohup断网后台、总体进度、原子视频×模型缓存与Ctrl+C完整单元续用，续跑runtime/GPU锁定。11表TXT：roster123/scope8/smoke18/seed_video1107/source_model819/group_metrics273/summary3/paired15/sequence_equal3/model_summary9/execution1。总推理超过100万搜索帧，不承诺CPU估计耗时。
 
 3项CPU回归38.433秒通过，真实小CENTER及原始backbone/track方法体，123合成序列每条2搜索帧/1107轨迹与18原始对照、11表、91path聚合、无效GT分母/缺格点拒绝、SHA/标签与结果篡改拒绝、冻结检查/清hook/完整缓存续用。Python3.10/CLI/Bash语法/diff通过。本机无CUDA/226物理树/UAV123，未真实启动服务器，不声称跨数据集AUC；未commit/push。[协议与后台入口](docs/experiments/06_sgla_uav_tracking/STAGE229_UAV123_TRANSFER.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage229_local_validation_20261130.json)。
+
+### 0.255 Stage-229真实结果：跨数据集正增益未建立，后置弱于对应前置
+
+用户提供stage229_results_20261130T054709Z_1438909.txt（香港11月30日13:47），19018847字节原样归档，SHAe4eb50c647f9b8dcf56605e633b75a83c19ea12a51f154cd461f26fe14123dc0。11表/两JSON/协议与声明commitment/226模型来源/runtime绑定核验通过；代码58精确9仅EOL。全123序列/91不同图像目录path/112578帧、112549唯一图片哈希，重复引用一致，无效GT0。8模型state/源文件SHA/fit与held组精确226，0训练。18原始审计对无审计控制均报告精确；本机未获2216内部NPZ/PT/receipt或像素，不冒充逐帧/GPU重演。
+
+1107摘要重算819源模型/273源策略/3主汇总/15配对/3序列等权/9模型汇总，差全0。主91path等权排初始化native/pre/post AUC66.176229/66.173396/66.078547。post−native−.097683，名义CI[−.230614,+.036026]，42正49负，中位−.028951，最差留一−.116063，正增益检查False；区间跨零不是等效或显著劣于原生。post−pre−.094849，名义CI[−.139279,−.051058]，28正62负1平；四模型对对应pre均负。pre−native−.002834，CI[−.100307,+.097839]。229未预设非劣，不移用226界值或凭均值−.0948接近−.10宣布保留。
+
+123序列等权排初始化native/pre/post66.455289/66.421762/66.300627，post−native−.154662、post−pre−.121135；含首帧66.514288/66.480848/66.359917，原生与旧66.5143四舍五入一致。不能直接比较旧分数和新主91path/排首帧分数。主path下fold0双seed post对原生−.221498/−.182564，fold1+.013099/+.000233，故不说所有模型对原生均负；序列等权四个post均略低原生，但两种口径post对pre全负，不能事后改用fold1/最佳seed。
+
+有效meanIoU native/pre/post .672136/.672160/.671122；post−pre−.001038名义CI[−.001510,−.000572]。低IoU比例15.3563%/15.3550%/15.3559%，差异很小区间跨零。原生好帧损失pre.010238/post.012688，post−pre+.002450、CI[+.002018,+.002905]，84目录更大6更小1平；这不是丢失帧比例或AUC百分点。本轮无逐恢复事件导出，不推算新增恢复数量。单worker/offline，wall11455.18秒约3时10分55秒。
+
+保留226/227 VisDrone增益和228相对pre部署省5.6%的既有范围，同时承认UAV123迁移未建立原生增益、后置位置有负增量；不能写普遍跨域定位改善。结果支持评价域条件性但不单独定位原因，不直接断言过拟合、数据特征或位置本身导致。UAV123历史原生已用、现在新模型结果也已观察，后续使用其结果改方法需明确探索身份、另留新评价，不挑seed/扫目标域阈值或更换数据集直到为正。230未实现、未改旧冻结协议/代码、不代训练/commit/push。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE229_RESULTS_REVIEW.md) · [机器记录](docs/experiments/06_sgla_uav_tracking/results/stage229_review_audit_20261130.json)。
+
+### 0.256 Stage-230冻结后置适配强度：开发主比较与UAV123探索入口已实现
+
+用户询问不管原生复现差距下一步，随后授权执行固定半强度实验。该具体授权取代未实现的Stage230原生复现审计建议，不混用两项任务。无需重新请求权限；不调用完整idea-spark流程、不预称普通收缩为创新。F为候选块后、recover/norm前特征，Fα=F+α(A(F)−F)，只新增α.5的torch.lerp，不做坐标插值、训练或更多α搜索。α0直接返回F、α1直接返回原A(F)，精确端点不重构；原权重保持，原生框继续推进搜索，适配框只输出。半/完整7block/2head，不宣称省成本或压缩。
+
+新增stage230_adapter_strength.py/test/shell及协议。开发主队列38源原OOF双seed，native38/full76/half76=190完整轨迹；原生/full114条逐帧精确桥接226物理NPZ/receipt/hash。探索队列沿已消费UAV123的123序列/91path，native123/full492/half492=1107轨迹，原生/full615条绑定已审229完整原包e4eb50c647f9b8dcf56605e633b75a83c19ea12a51f154cd461f26fe14123dc0及物理run；仅后置4权重参与、原加载器验证全部8权重。主、探索分别固定manifest/runtime/source_receipt，保持全部模型、不融框、不选seed；当前适配器GPU、其余CPU。
+
+首两个固定序列逐模型α0输出精确原生、α1完整轨迹精确历史，半强度检查parent/reference/next_parent/layer/frame_id全原生；模型digest与原网冻结检查。原输入SHA沿开发原来源与229 manifest重核，参数/图像/元数据变更不续用。完整视频×模型×α原子保存、Ctrl+C完整单元复用，未完成从首帧重跑。首次仅允许同GPU型号UUID变更，run内锁runtime。
+
+开发主要half−full排初始化AUC，38源等权、源内双seed，20000次bootstrap/24194，CI下界>0才主要通过。half−native AUC CI>0和half−full原生好帧IoU损失CI上界<0为分开支持布尔，不以损伤减少/靠近原生替代主收益，无新非劣界值。UAV123先同path同模型平均序列、再四模型平均、再91path等权，所有区间明确exploratory，另报序列等权与模型摘要；不根据开发得分改目标域方案，不把目标域探索作为新确认。每队列15配对名义区间，0新训练/VisDrone确认源。
+
+默认STAGE230_ROOT=output/stage230/fixed_post_strength_v1，分dev/uav123；bash tools/run_stage230_adapter_strength.sh默认先开发再探索，可STAGE230_COHORT=dev/uav123分开调度，开发质量负也按计划继续探索，程序控制失败停止。GPU0单进程offline、总体进度、nohup后台，自动分别stage230_dev_results_*.txt与stage230_uav123_results_*.txt。开发需要226与七开发树；探索另需229物理run/原包/UAV123；无需194/208训练缓存或227确认树。
+
+3项完整CPU回归65.462秒通过：真实小CENTER、原始public backbone/track方法体，六选层α0/1端点精确/半强度公式/模板保持/权重不变，非法α拒绝；两队列190+1107合成轨迹（每条2搜索帧）、114+615源桥接、11表/队列、分组统计/缺格点拒绝、229原包SHA、缓存续用/产物篡改拒绝。Python3.10/CLI/Bash语法/diff通过。旧226/229/230建议未被写回成成功实验；本机无CUDA与真实物理树，真实分数待服务器，未登录启动、commit/push。[协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage230_local_validation_20261130.json)。
 
 ## 1. 接手后首先要知道的结论
 

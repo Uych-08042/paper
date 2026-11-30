@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-30",
+  "stage": 230,
+  "status": "CPU_PASSED_REAL_STRENGTH_EXPERIMENT_NOT_RUN",
+  "tests": 3,
+  "seconds": 65.462,
+  "synthetic_trajectories": {
+    "dev": 190,
+    "uav123": 1107
+  },
+  "synthetic_search_frames_per_sequence": 2,
+  "historical_bridges": {
+    "dev": 114,
+    "uav123": 615
+  },
+  "tables_per_cohort": 11,
+  "new_training_updates": 0,
+  "strengths": [
+    0,
+    0.5,
+    1
+  ],
+  "all_six_routes_exact_endpoints": true,
+  "original_public_path_and_real_small_CENTER": true,
+  "feature_half_equation_and_template_tokens": true,
+  "original_weights_unchanged": true,
+  "invalid_strength_rejected": true,
+  "shared_path_aggregation_and_missing_model_grid_rejection": true,
+  "source229_bundle_hash_gate": true,
+  "complete_unit_resume_and_output_tamper_rejection": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "limitations": [
+    "CPU fixtures use synthetic RGB and 8-dimensional token models, not actual benchmark accuracy.",
+    "No local CUDA or real Stage226/229/input trees. No real GPU run, AUC gain, or protection benefit claimed.",
+    "UAV123 cohort is exploratory because its results were already observed. No new confirmation claim or alpha scan.",
+    "No server login, old frozen experiment edits, commit or push."
+  ],
+  "files": {
+    "tools/stage230_adapter_strength.py": "32a9e76ea4e73613959d0f38b5c7cf82cd143c9c67d57f9836572a42b81eba8e",
+    "tools/test_stage230_adapter_strength.py": "59a1dee65bfbc70cafedc5ef21900109f26379b74f9ad35dde6dde36b1ac092f",
+    "tools/run_stage230_adapter_strength.sh": "acd051b0ba25eb9dd067888c06c1e0e1b4350facb7deabeaca2aa8e3350ca7ba",
+    "docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md": "cf14e53be2ea399d00cfbb545bc5993fe6fead53216c602899daa74cd377241b"
+  }
+}

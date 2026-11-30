@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-230已实现固定半强度后置对照，取代未实现的原生复现审计建议：冻结权重/0训练/不扫α，只新增特征α.5，原生状态推进保持。开发38源OOF190轨迹主half−full AUC，UAV123全123序列/91path1107轨迹另列探索；原生/full精确绑定226/229，端点与状态链/SHA/续跑、每队列11表TXT/离线后台。3项CPU回归65.462秒通过，含六路由精确端点、两合成全队列与篡改拒绝；真实GPU待服务器。[协议与入口](experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage230_local_validation_20261130.json)
+
+Stage-229真实UAV123结果已复核：91path等权native/pre/post AUC66.176229/66.173396/66.078547，主post−native−.097683、名义CI[−.230614,+.036026]、42正49负，跨域正增益未建立。post−pre−.094849、CI[−.139279,−.051058]、28正62负1平，四模型对pre均负。序列等权同方向，原生含首帧66.514288对齐旧66.5143。11表与1107摘要全部汇总配对复算差0、8权重来源精确。保留VisDrone收益与228成本事实，不能称通用定位改进；未设非劣，不把跨零解释等效。以下待运行描述为历史。[完整复核](experiments/06_sgla_uav_tracking/STAGE229_RESULTS_REVIEW.md) · [机器记录](experiments/06_sgla_uav_tracking/results/stage229_review_audit_20261130.json)
+
 Stage-229已实现完整UAV123冻结迁移：沿226八权重、0训练/选模/调参，123序列按91共享目录来源代理统计，1107完整轨迹。主post−native排初始化AUC源组bootstrap，另报序列等权/含首帧；18原始public track与228路径精确控制、状态链/SHA/续跑、11表TXT与离线后台。UAV123历史已做原生复现，不称未见独立确认，预训练重叠未核。3项真实小CENTER CPU测试38.433秒通过，含123合成序列/1107轨迹/源聚合；真实GPU待服务器。[协议与运行](experiments/06_sgla_uav_tracking/STAGE229_UAV123_TRANSFER.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage229_local_validation_20261130.json)
 
 Stage-228真实部署结果已复核：原生/pre/post纯跟踪4.5399/6.5709/6.2036ms，主post/pre比.944035、名义CI[.940026,.947688]、38源全更快，约降5.60%；含热缓存读图约降2.71%。post仍比原生慢36.77%纯跟踪/13.12%含读图，两位置同147456额外参数，不称压缩或原生加速。190轨迹精确报告绑定226，950单元、9表/114源/3汇总/12配对复算差0，单会话0复用。228完成，建议冻结后跨数据集评价，以下待运行描述为历史。[完整结果](experiments/06_sgla_uav_tracking/STAGE228_RESULTS_REVIEW.md) · [机器复核](experiments/06_sgla_uav_tracking/results/stage228_review_audit_20261130.json)

@@ -1,0 +1,392 @@
+{
+  "date": "2026-11-30",
+  "schema": "stage229_review_v1",
+  "bundle_sha256": "e4eb50c647f9b8dcf56605e633b75a83c19ea12a51f154cd461f26fe14123dc0",
+  "bundle_bytes": 19018847,
+  "plan": "445fe425d7837f4bb36868e53598cc99251e08304554cf6a943ec079960a7310",
+  "decision": "ca06d629d3ec95146e2cb5641154fab03969245b409d52d63465e0a1974eb7b1",
+  "table_hashes_verified": 11,
+  "protocol_and_commitment_verified": true,
+  "frozen_models_verified": true,
+  "roster_verified": true,
+  "unique_image_hashes": 112549,
+  "invalid_gt_frames": 0,
+  "row_counts": {
+    "roster": 123,
+    "model_scope": 8,
+    "smoke": 18,
+    "seed_video": 1107,
+    "source_model": 819,
+    "group_metrics": 273,
+    "summary": 3,
+    "paired": 15,
+    "sequence_equal": 3,
+    "model_summary": 9,
+    "execution": 1
+  },
+  "code": {
+    "exact": [
+      "tools/stage194_module_ablation.py",
+      "tools/stage194_module_common.py",
+      "tools/stage194_module_model.py",
+      "tools/experiment_progress.py",
+      "tracking/stage18_tracking_loss.py",
+      "tracking/stage18_environment.py",
+      "tracking/stage46_motion_runtime.py",
+      "tools/stage192_development_grid_rescue.py",
+      "tools/stage61_runtime_replay.py",
+      "tools/stage202_regret_routing.py",
+      "tools/stage202_regret_common.py",
+      "tools/stage200_pair_common.py",
+      "tools/stage200_within_video.py",
+      "tools/stage201_score_baseline.py",
+      "tools/stage199_residual_model.py",
+      "tools/stage195_router_objective_audit.py",
+      "tools/stage195_routing_common.py",
+      "tools/stage199_residual_routing.py",
+      "tools/stage198_routing_calibration.py",
+      "tools/stage196_relative_loss.py",
+      "tools/stage203_loss_clipping.py",
+      "tools/stage203_clipping_common.py",
+      "tools/stage204_target_relation.py",
+      "tools/stage204_relation_common.py",
+      "tools/stage204_relation_model.py",
+      "tools/stage205_crossfit_shrinkage.py",
+      "tools/stage205_shrinkage_common.py",
+      "tools/stage206_spatial_adaptation.py",
+      "tools/stage206_spatial_model.py",
+      "tools/stage206_spatial_common.py",
+      "tools/stage207_state_training.py",
+      "tools/stage207_state_common.py",
+      "tools/stage208_state_interaction.py",
+      "tools/stage208_factor_common.py",
+      "tools/run_stage208_state_interaction.sh",
+      "tools/stage209_reference_intervention.py",
+      "tools/stage209_reference_common.py",
+      "tools/run_stage209_reference_intervention.sh",
+      "tools/stage210_recovery_audit.py",
+      "tools/stage210_recovery_common.py",
+      "tools/run_stage210_recovery_audit.sh",
+      "tools/stage211_geometry_audit.py",
+      "tools/stage211_geometry_common.py",
+      "tools/run_stage211_geometry_audit.sh",
+      "tools/stage212_state_experiment.py",
+      "tools/stage212_state_common.py",
+      "tools/run_stage212_state_experiment.sh",
+      "tools/stage225_state_feedback.py",
+      "tools/stage225_state_feedback_common.py",
+      "tools/run_stage225_state_feedback.sh",
+      "tools/stage215_same_model_replay.py",
+      "tools/stage226_adapter_placement.py",
+      "tools/run_stage226_adapter_placement.sh",
+      "tools/stage227_confirmation.py",
+      "tools/stage79_confirmation.py",
+      "tools/stage228_deployment_cost.py",
+      "tools/stage229_uav123_transfer.py",
+      "tools/run_stage229_uav123_transfer.sh"
+    ],
+    "lf_only": [
+      "tracking/stage4_runtime.py",
+      "tracking/stage1_validate.py",
+      "tracking/validation_metrics.py",
+      "lib/models/sglatrack/base_backbone.py",
+      "lib/models/sglatrack/sglatrack.py",
+      "lib/models/layers/head.py",
+      "lib/test/tracker/sglatrack.py",
+      "lib/train/data/processing_utils.py",
+      "lib/test/evaluation/uav123dataset.py"
+    ],
+    "different": []
+  },
+  "derived_max_abs_errors": {
+    "source_model": 0.0,
+    "group_metrics": 0.0,
+    "summary": 0.0,
+    "paired": 0.0,
+    "sequence_equal": 0.0,
+    "model_summary": 0.0
+  },
+  "primary": {
+    "contrast": "post_minus_native",
+    "metric": "auc",
+    "primary": true,
+    "videos": 91,
+    "mean_delta": -0.0976826083907838,
+    "median_delta": -0.028951269223639997,
+    "ci_low": -0.23061384035741084,
+    "ci_high": 0.03602598235223134,
+    "positive": 42,
+    "negative": 49,
+    "worst_leave_one_video_out": -0.11606256415025563
+  },
+  "auc_paired": [
+    {
+      "contrast": "post_minus_native",
+      "metric": "auc",
+      "primary": true,
+      "videos": 91,
+      "mean_delta": -0.0976826083907838,
+      "median_delta": -0.028951269223639997,
+      "ci_low": -0.23061384035741084,
+      "ci_high": 0.03602598235223134,
+      "positive": 42,
+      "negative": 49,
+      "worst_leave_one_video_out": -0.11606256415025563
+    },
+    {
+      "contrast": "post_minus_pre",
+      "metric": "auc",
+      "primary": false,
+      "videos": 91,
+      "mean_delta": -0.0948487324395254,
+      "median_delta": -0.08139723921846098,
+      "ci_low": -0.1392787201367972,
+      "ci_high": -0.05105754225061058,
+      "positive": 28,
+      "negative": 62,
+      "worst_leave_one_video_out": -0.10103591225605937
+    },
+    {
+      "contrast": "pre_minus_native",
+      "metric": "auc",
+      "primary": false,
+      "videos": 91,
+      "mean_delta": -0.0028338759512584093,
+      "median_delta": 0.015031265031268504,
+      "ci_low": -0.10030713379007772,
+      "ci_high": 0.09783871808404476,
+      "positive": 46,
+      "negative": 45,
+      "worst_leave_one_video_out": -0.017878491220053673
+    }
+  ],
+  "summary": [
+    {
+      "arm": "native",
+      "source_groups": 91,
+      "auc": 66.17622942914785,
+      "official_style_auc": 66.2444940179996,
+      "mean_valid_iou": 0.6721364484771735,
+      "valid_low_iou_fraction": 0.15356260823301732,
+      "native_good_frame_loss": 0.0
+    },
+    {
+      "arm": "pre",
+      "source_groups": 91,
+      "auc": 66.1733955531966,
+      "official_style_auc": 66.24174625052424,
+      "mean_valid_iou": 0.6721597849817184,
+      "valid_low_iou_fraction": 0.1535502319516597,
+      "native_good_frame_loss": 0.010237535220420457
+    },
+    {
+      "arm": "post",
+      "source_groups": 91,
+      "auc": 66.07854682075707,
+      "official_style_auc": 66.14710552893769,
+      "mean_valid_iou": 0.671122105930251,
+      "valid_low_iou_fraction": 0.15355896728481333,
+      "native_good_frame_loss": 0.012688012286790711
+    }
+  ],
+  "sequence_equal": [
+    {
+      "arm": "native",
+      "sequences": 123,
+      "auc": 66.45528923416032,
+      "official_style_auc": 66.51428766164749,
+      "mean_valid_iou": 0.675053148889605,
+      "valid_low_iou_fraction": 0.15105323054930617,
+      "native_good_frame_loss": 0.0
+    },
+    {
+      "arm": "pre",
+      "sequences": 123,
+      "auc": 66.42176207446568,
+      "official_style_auc": 66.48084846123008,
+      "mean_valid_iou": 0.6747120254049507,
+      "valid_low_iou_fraction": 0.15102551378309761,
+      "native_good_frame_loss": 0.01036318274887916
+    },
+    {
+      "arm": "post",
+      "sequences": 123,
+      "auc": 66.30062717638094,
+      "official_style_auc": 66.35991739955827,
+      "mean_valid_iou": 0.6734052686127611,
+      "valid_low_iou_fraction": 0.1510972143509161,
+      "native_good_frame_loss": 0.012973094312898954
+    }
+  ],
+  "model_summary": [
+    {
+      "arm": "native",
+      "model_fold": -1,
+      "seed": 0,
+      "sequences": 123,
+      "auc": 66.45528923416032,
+      "official_style_auc": 66.51428766164749,
+      "mean_valid_iou": 0.675053148889605,
+      "valid_low_iou_fraction": 0.15105323054930617,
+      "native_good_frame_loss": 0.0
+    },
+    {
+      "arm": "pre",
+      "model_fold": 0,
+      "seed": 2132,
+      "sequences": 123,
+      "auc": 66.32066053408306,
+      "official_style_auc": 66.37997758287878,
+      "mean_valid_iou": 0.6737130393288692,
+      "valid_low_iou_fraction": 0.1513789964043261,
+      "native_good_frame_loss": 0.01387297111955909
+    },
+    {
+      "arm": "pre",
+      "model_fold": 0,
+      "seed": 2133,
+      "sequences": 123,
+      "auc": 66.37526479773213,
+      "official_style_auc": 66.43445445469177,
+      "mean_valid_iou": 0.6742562587888735,
+      "valid_low_iou_fraction": 0.1512585308019831,
+      "native_good_frame_loss": 0.012232322386165034
+    },
+    {
+      "arm": "pre",
+      "model_fold": 1,
+      "seed": 2132,
+      "sequences": 123,
+      "auc": 66.49327534717644,
+      "official_style_auc": 66.55220782819164,
+      "mean_valid_iou": 0.6754155506847689,
+      "valid_low_iou_fraction": 0.15080427030268853,
+      "native_good_frame_loss": 0.007653385896267708
+    },
+    {
+      "arm": "pre",
+      "model_fold": 1,
+      "seed": 2133,
+      "sequences": 123,
+      "auc": 66.49784761887106,
+      "official_style_auc": 66.55675397915815,
+      "mean_valid_iou": 0.6754632528172908,
+      "valid_low_iou_fraction": 0.1506602576233928,
+      "native_good_frame_loss": 0.007694051593524808
+    },
+    {
+      "arm": "post",
+      "model_fold": 0,
+      "seed": 2132,
+      "sequences": 123,
+      "auc": 66.13807006273714,
+      "official_style_auc": 66.19766780493583,
+      "mean_valid_iou": 0.6716777027787553,
+      "valid_low_iou_fraction": 0.1514243430513948,
+      "native_good_frame_loss": 0.01704440022594723
+    },
+    {
+      "arm": "post",
+      "model_fold": 0,
+      "seed": 2133,
+      "sequences": 123,
+      "auc": 66.19419618077133,
+      "official_style_auc": 66.25368920532236,
+      "mean_valid_iou": 0.672324923014034,
+      "valid_low_iou_fraction": 0.15122637057050192,
+      "native_good_frame_loss": 0.01557988443148829
+    },
+    {
+      "arm": "post",
+      "model_fold": 1,
+      "seed": 2132,
+      "sequences": 123,
+      "auc": 66.43626482710799,
+      "official_style_auc": 66.49529568069474,
+      "mean_valid_iou": 0.6748280818742244,
+      "valid_low_iou_fraction": 0.15086893344649596,
+      "native_good_frame_loss": 0.009787677864819764
+    },
+    {
+      "arm": "post",
+      "model_fold": 1,
+      "seed": 2133,
+      "sequences": 123,
+      "auc": 66.4339776349073,
+      "official_style_auc": 66.49301690728016,
+      "mean_valid_iou": 0.6747903667840315,
+      "valid_low_iou_fraction": 0.1508692103352717,
+      "native_good_frame_loss": 0.00948041472934054
+    }
+  ],
+  "model_deltas": [
+    {
+      "model_fold": 0,
+      "seed": 2132,
+      "path_equal": {
+        "post_minus_native": -0.2214979382881097,
+        "post_minus_pre": -0.15678940403057595
+      },
+      "sequence_equal": {
+        "post_minus_native": -0.3172191714231758,
+        "post_minus_pre": -0.1825904713459181
+      }
+    },
+    {
+      "model_fold": 0,
+      "seed": 2133,
+      "path_equal": {
+        "post_minus_native": -0.18256448374673084,
+        "post_minus_pre": -0.1529163093653949
+      },
+      "sequence_equal": {
+        "post_minus_native": -0.2610930533889899,
+        "post_minus_pre": -0.18106861696080045
+      }
+    },
+    {
+      "model_fold": 1,
+      "seed": 2132,
+      "path_equal": {
+        "post_minus_native": 0.013098853171300107,
+        "post_minus_pre": -0.032187238474435276
+      },
+      "sequence_equal": {
+        "post_minus_native": -0.019024407052327774,
+        "post_minus_pre": -0.0570105200684452
+      }
+    },
+    {
+      "model_fold": 1,
+      "seed": 2133,
+      "path_equal": {
+        "post_minus_native": 0.00023313530046209507,
+        "post_minus_pre": -0.037501977887657745
+      },
+      "sequence_equal": {
+        "post_minus_native": -0.021311599253024838,
+        "post_minus_pre": -0.06386998396376953
+      }
+    }
+  ],
+  "execution": [
+    {
+      "sequences": 123,
+      "source_groups": 91,
+      "full_trajectories": 1107,
+      "new_training_updates": 0,
+      "workers": 1,
+      "offline": true,
+      "wall_seconds": 11455.183708500117,
+      "previous_uav123_native_baseline_seen": true,
+      "pretraining_overlap_verified": false
+    }
+  ],
+  "referenced_internal_files": 2216,
+  "limitations": [
+    "Only TXT supplied: physical pixels/labels/PT/NPZ/receipts and per-frame quality/state identities not independently replayed; declared hashes and summary arithmetic checked.",
+    "91 shared-path source proxies are not proven independent underlying recordings. UAV123 was previously used for native baseline; pretraining overlap unverified.",
+    "No new noninferiority margin was prespecified for Stage229. ACI crossing zero does not establish equivalence/noninferiority or significant inferiority to native.",
+    "All four frozen models evaluated; no ensemble of boxes and no best-model selection."
+  ]
+}
