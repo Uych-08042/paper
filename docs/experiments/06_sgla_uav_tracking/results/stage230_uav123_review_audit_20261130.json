@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-30",
+  "schema": "stage230_review_v1",
+  "cohort": "uav123",
+  "bundle_bytes": 19025948,
+  "bundle_sha256": "24ee4105326c519de84971c6c8417dd30ec259404e507e4388ef243788df3c81",
+  "plan": "6ddaa49ed5755bc3cdb9d064de28913c00d66f6b881196eff175b869f06d0e05",
+  "decision": "fe5280e98ef38c5e7383aeef32539d1401ebf943b2a6a0cf8b7dde59fc96749f",
+  "table_hashes_verified": 11,
+  "code": {
+    "exact": [
+      "tools/stage194_module_ablation.py",
+      "tools/stage194_module_common.py",
+      "tools/stage194_module_model.py",
+      "tools/experiment_progress.py",
+      "tracking/stage18_tracking_loss.py",
+      "tracking/stage18_environment.py",
+      "tracking/stage46_motion_runtime.py",
+      "tools/stage192_development_grid_rescue.py",
+      "tools/stage61_runtime_replay.py",
+      "tools/stage202_regret_routing.py",
+      "tools/stage202_regret_common.py",
+      "tools/stage200_pair_common.py",
+      "tools/stage200_within_video.py",
+      "tools/stage201_score_baseline.py",
+      "tools/stage199_residual_model.py",
+      "tools/stage195_router_objective_audit.py",
+      "tools/stage195_routing_common.py",
+      "tools/stage199_residual_routing.py",
+      "tools/stage198_routing_calibration.py",
+      "tools/stage196_relative_loss.py",
+      "tools/stage203_loss_clipping.py",
+      "tools/stage203_clipping_common.py",
+      "tools/stage204_target_relation.py",
+      "tools/stage204_relation_common.py",
+      "tools/stage204_relation_model.py",
+      "tools/stage205_crossfit_shrinkage.py",
+      "tools/stage205_shrinkage_common.py",
+      "tools/stage206_spatial_adaptation.py",
+      "tools/stage206_spatial_model.py",
+      "tools/stage206_spatial_common.py",
+      "tools/stage207_state_training.py",
+      "tools/stage207_state_common.py",
+      "tools/stage208_state_interaction.py",
+      "tools/stage208_factor_common.py",
+      "tools/run_stage208_state_interaction.sh",
+      "tools/stage209_reference_intervention.py",
+      "tools/stage209_reference_common.py",
+      "tools/run_stage209_reference_intervention.sh",
+      "tools/stage210_recovery_audit.py",
+      "tools/stage210_recovery_common.py",
+      "tools/run_stage210_recovery_audit.sh",
+      "tools/stage211_geometry_audit.py",
+      "tools/stage211_geometry_common.py",
+      "tools/run_stage211_geometry_audit.sh",
+      "tools/stage212_state_experiment.py",
+      "tools/stage212_state_common.py",
+      "tools/run_stage212_state_experiment.sh",
+      "tools/stage225_state_feedback.py",
+      "tools/stage225_state_feedback_common.py",
+      "tools/run_stage225_state_feedback.sh",
+      "tools/stage215_same_model_replay.py",
+      "tools/stage226_adapter_placement.py",
+      "tools/run_stage226_adapter_placement.sh",
+      "tools/stage227_confirmation.py",
+      "tools/stage79_confirmation.py",
+      "tools/stage228_deployment_cost.py",
+      "tools/stage229_uav123_transfer.py",
+      "tools/run_stage229_uav123_transfer.sh",
+      "tools/stage230_adapter_strength.py",
+      "tools/run_stage230_adapter_strength.sh"
+    ],
+    "lf_only": [
+      "tracking/stage4_runtime.py",
+      "tracking/stage1_validate.py",
+      "tracking/validation_metrics.py",
+      "lib/models/sglatrack/base_backbone.py",
+      "lib/models/sglatrack/sglatrack.py",
+      "lib/models/layers/head.py",
+      "lib/test/tracker/sglatrack.py",
+      "lib/train/data/processing_utils.py",
+      "lib/test/evaluation/uav123dataset.py"
+    ],
+    "different": []
+  },
+  "protocol_design_scope_verified": true,
+  "frozen_model_scope_verified": true,
+  "endpoint_and_state_exact_reported": true,
+  "row_counts": {
+    "model_scope": 4,
+    "identity": 8,
+    "source_replay": 615,
+    "seed_video": 1107,
+    "source_model": 819,
+    "group_metrics": 273,
+    "summary": 3,
+    "paired": 15,
+    "sequence_equal": 3,
+    "model_summary": 9,
+    "execution": 1
+  },
+  "historical_metric_rows_exact": 615,
+  "derived_max_abs_errors": {
+    "source_model": 0.0,
+    "group_metrics": 0.0,
+    "summary": 0.0,
+    "paired": 0.0,
+    "sequence_equal": 0.0,
+    "model_summary": 0.0
+  },
+  "primary": {
+    "contrast": "half_minus_full",
+    "metric": "auc",
+    "primary": true,
+    "exploratory": true,
+    "videos": 91,
+    "mean_delta": 0.10669231365747087,
+    "median_delta": 0.06060465690816841,
+    "ci_low": 0.03886790707458564,
+    "ci_high": 0.1747564537547634,
+    "positive": 53,
+    "negative": 38,
+    "worst_leave_one_video_out": 0.09788557143605574
+  },
+  "auc_paired": [
+    {
+      "contrast": "half_minus_full",
+      "metric": "auc",
+      "primary": true,
+      "exploratory": true,
+      "videos": 91,
+      "mean_delta": 0.10669231365747087,
+      "median_delta": 0.06060465690816841,
+      "ci_low": 0.03886790707458564,
+      "ci_high": 0.1747564537547634,
+      "positive": 53,
+      "negative": 38,
+      "worst_leave_one_video_out": 0.09788557143605574
+    },
+    {
+      "contrast": "half_minus_native",
+      "metric": "auc",
+      "primary": false,
+      "exploratory": true,
+      "videos": 91,
+      "mean_delta": 0.009009705266687052,
+      "median_delta": 0.022893772893772812,
+      "ci_low": -0.05796448609102745,
+      "ci_high": 0.07718188248003789,
+      "positive": 49,
+      "negative": 42,
+      "worst_leave_one_video_out": -0.0017040590614632773
+    },
+    {
+      "contrast": "full_minus_native",
+      "metric": "auc",
+      "primary": false,
+      "exploratory": true,
+      "videos": 91,
+      "mean_delta": -0.0976826083907838,
+      "median_delta": -0.028951269223639997,
+      "ci_low": -0.23061384035741084,
+      "ci_high": 0.03602598235223134,
+      "positive": 42,
+      "negative": 49,
+      "worst_leave_one_video_out": -0.11606256415025563
+    }
+  ],
+  "good_frame_loss_paired": {
+    "contrast": "half_minus_full",
+    "metric": "native_good_frame_loss",
+    "primary": false,
+    "exploratory": true,
+    "videos": 91,
+    "mean_delta": -0.0049277904568229775,
+    "median_delta": -0.004410331941802407,
+    "ci_low": -0.005571135943419863,
+    "ci_high": -0.004302888420666167,
+    "positive": 2,
+    "negative": 88,
+    "worst_leave_one_video_out": -0.0049924861945730955
+  },
+  "summary": [
+    {
+      "arm": "native",
+      "source_groups": 91,
+      "auc": 66.17622942914785,
+      "official_style_auc": 66.2444940179996,
+      "mean_valid_iou": 0.6721364484771735,
+      "valid_low_iou_fraction": 0.15356260823301732,
+      "native_good_frame_loss": 0.0
+    },
+    {
+      "arm": "half",
+      "source_groups": 91,
+      "auc": 66.18523913441454,
+      "official_style_auc": 66.25356558961208,
+      "mean_valid_iou": 0.6721920766819154,
+      "valid_low_iou_fraction": 0.15353314044364774,
+      "native_good_frame_loss": 0.0077602218299677355
+    },
+    {
+      "arm": "full",
+      "source_groups": 91,
+      "auc": 66.07854682075707,
+      "official_style_auc": 66.14710552893769,
+      "mean_valid_iou": 0.671122105930251,
+      "valid_low_iou_fraction": 0.15355896728481333,
+      "native_good_frame_loss": 0.012688012286790711
+    }
+  ],
+  "sequence_equal": [
+    {
+      "arm": "native",
+      "sequences": 123,
+      "auc": 66.45528923416032,
+      "official_style_auc": 66.51428766164749,
+      "mean_valid_iou": 0.675053148889605,
+      "valid_low_iou_fraction": 0.15105323054930617,
+      "native_good_frame_loss": 0.0
+    },
+    {
+      "arm": "half",
+      "sequences": 123,
+      "auc": 66.43667977746384,
+      "official_style_auc": 66.49574260631454,
+      "mean_valid_iou": 0.6747988220016602,
+      "valid_low_iou_fraction": 0.15106277681674687,
+      "native_good_frame_loss": 0.007906285976685804
+    },
+    {
+      "arm": "full",
+      "sequences": 123,
+      "auc": 66.30062717638094,
+      "official_style_auc": 66.35991739955827,
+      "mean_valid_iou": 0.6734052686127611,
+      "valid_low_iou_fraction": 0.1510972143509161,
+      "native_good_frame_loss": 0.012973094312898954
+    }
+  ],
+  "model_deltas": [
+    {
+      "model_fold": 0,
+      "seed": 2132,
+      "half_minus_full_auc": 0.24990506704621396,
+      "half_minus_full_good_loss": -0.006709604021507956
+    },
+    {
+      "model_fold": 0,
+      "seed": 2133,
+      "half_minus_full_auc": 0.2102674307800072,
+      "half_minus_full_good_loss": -0.006143302123116413
+    },
+    {
+      "model_fold": 1,
+      "seed": 2132,
+      "half_minus_full_auc": 0.04104336635120376,
+      "half_minus_full_good_loss": -0.003732238150394685
+    },
+    {
+      "model_fold": 1,
+      "seed": 2133,
+      "half_minus_full_auc": 0.042994540154211336,
+      "half_minus_full_good_loss": -0.003682089049833555
+    }
+  ],
+  "gain_retained_fraction": null,
+  "good_frame_loss_reduction_fraction": 0.38838159559107777,
+  "execution": [
+    {
+      "cohort": "uav123",
+      "sequences": 123,
+      "source_groups": 91,
+      "full_trajectories": 1107,
+      "new_training_updates": 0,
+      "strengths": "0|0.5|1",
+      "workers": 1,
+      "offline": true,
+      "exploratory": true,
+      "wall_seconds": 11588.187013112009
+    }
+  ],
+  "referenced_internal_files": 2216,
+  "limitations": [
+    "Only TXT supplied; per-frame tensors/GT/scores/PT/receipts and execution chronology not independently replayed. Reported endpoint/state controls and hashes bound; summary arithmetic recomputed.",
+    "Development sources repeatedly used; UAV123 explicitly exploratory, 91 path proxies not proven independent recordings. No new noninferiority margin or speed measurement.",
+    "Reduced good-frame loss does not establish recovery preservation or an observable rule for choosing strength online."
+  ]
+}

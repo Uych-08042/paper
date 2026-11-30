@@ -1,0 +1,3885 @@
+
+===== stage230_decision.json =====
+{
+  "schema": "stage230_frozen_post_strength_v1",
+  "status": "REVIEW_FIXED_POST_STRENGTH",
+  "plan_fingerprint": "5d8ecadb57dad953c2c844d8666262a0033e8d3844db809c023c155b8197b16c",
+  "cohort": "dev",
+  "full_trajectories": 190,
+  "new_training_updates": 0,
+  "primary": {
+    "contrast": "half_minus_full",
+    "metric": "auc",
+    "primary": true,
+    "exploratory": false,
+    "videos": 38,
+    "mean_delta": -0.3755920962655156,
+    "median_delta": -0.3125874817243872,
+    "ci_low": -0.5773062844481517,
+    "ci_high": -0.1689381360851065,
+    "positive": 9,
+    "negative": 29,
+    "worst_leave_one_video_out": -0.40819872520791234
+  },
+  "half_beats_full_nominal_ci": false,
+  "half_beats_native_nominal_ci": true,
+  "half_reduces_good_frame_loss_nominal_ci": true,
+  "exploratory": false,
+  "table_sha256": {
+    "stage230_model_scope.csv": "10d747fda11cc4c585c1855edc4bf6f2f120f7da6c73af77be5af1eb0618501d",
+    "stage230_identity.csv": "37b1a4994ea281637b71b6bb5f3b126b8854414cef4c125e0f22d9dbefd5e63d",
+    "stage230_source_replay.csv": "8cd76a9059ac36070deac6c4d5e324fa72d14ff5fa537cff3a92a5e4955fa9d1",
+    "stage230_seed_video.csv": "cca2395304e5d25c0749d4a293880f1ff1bc6ed68e999a0db9045ec4c0ef4247",
+    "stage230_source_model.csv": "10c4368053219fafb33bf6d8b6ef0ab9f47a67e4766e0461d02b832b3961b8ab",
+    "stage230_group_metrics.csv": "ed592a66e6539c5c77272d35358b3527b11ec8db7c99fdf61ae2969be258bb2f",
+    "stage230_summary.csv": "d7f6d6932fe875c5a4af02404de1230f9d584610c5f634d3a8deb95280db0aa7",
+    "stage230_paired.csv": "4b575649769568402dfbf6f4e1928f2dcc9bae2631c53cc3f10a80b504246429",
+    "stage230_sequence_equal.csv": "32e893b3f56d25394b1104fe1354c626a555a64bf1e4e2217447fcca21a319ca",
+    "stage230_model_summary.csv": "0d7341a935a2cc53c43de180d51a2ae46c76475e031e52425480cfc9111c9ac0",
+    "stage230_execution.csv": "05ff0e3ebf48533f405194cc7073a09fc7769a0843b0ef9a46e140723c355768"
+  },
+  "artifact_sha256": {
+    "model_receipt.json": "973af7d6212c3faf5d90bcb7334ac23f1d2538ed8aeeb68a2d429de43ce06184",
+    "evaluation/uav0000003_00000_s__f-1__s0__native.npz": "2e39a2154122285fdaf418e882f08bf80339cee9af6302c5cd7757e7b7108f04",
+    "evaluation/uav0000003_00000_s__f-1__s0__native.receipt.json": "be99e1c12ca7be9d80ecea3c1683bd16a5b7e6fda7a73dc78b909413220fb25e",
+    "evaluation/uav0000003_00000_s__f1__s2132__full.npz": "3dedfab19b85b3df48bdf0d072386461aa3a330de850c3fe549d22f6a20d5a69",
+    "evaluation/uav0000003_00000_s__f1__s2132__full.receipt.json": "96418cd4a3ef9389327882f29f0265d8eb288a55007df3fef37bf32a1886f860",
+    "evaluation/uav0000003_00000_s__f1__s2133__full.npz": "d76374ec93c68f1b489e89b681cfe00c365fc0ff249e06450af51e15c97e56d8",
+    "evaluation/uav0000003_00000_s__f1__s2133__full.receipt.json": "0b6bd8bc96a755c4d6bef24cb8383270ededf5fdf2620fa63a7dcdbbea7be290",
+    "evaluation/uav0000003_00000_s__f1__s2132__half.npz": "3ce06a9bbc31eac852a9b8cece3f89c2cfd6b286430876dffb18ee063ab8e70f",
+    "evaluation/uav0000003_00000_s__f1__s2132__half.receipt.json": "7138e1976cf6b8e03c54624dd43d1f2fc9f347088d96624a411241c310c06c44",
+    "evaluation/uav0000003_00000_s__f1__s2133__half.npz": "b8b6277983badafabc810f55ed5b0b09086984e4940fb4968af33a5ffa991681",
+    "evaluation/uav0000003_00000_s__f1__s2133__half.receipt.json": "a62f767284e10d4b199c20d5db1ee6bea52b1ffb7723731f53bbac4a7ecbc19d",
+    "evaluation/uav0000016_00000_s__f-1__s0__native.npz": "aff2cf956de385a21a829e3079f1c5d98c2e630c4b6b8f5befa54b1d84f3091e",
+    "evaluation/uav0000016_00000_s__f-1__s0__native.receipt.json": "d041e522e347837194cf598d86bb81fb8f02852c75b67cb7d48b4fc5ae95c16d",
+    "evaluation/uav0000016_00000_s__f0__s2132__full.npz": "7bd5e5f3c1fb92656d9f4af15f8627a793397cdedac3d791dce5dcc6fe47d0d9",
+    "evaluation/uav0000016_00000_s__f0__s2132__full.receipt.json": "4f499530747d372f1597651a1ccded8d7271e5b422cb3dbc840161ce243fdb40",
+    "evaluation/uav0000016_00000_s__f0__s2133__full.npz": "2ffd2675fdc187c5e7fdbf4a09c0fd8b992e451fa0e0e28ab03d2d9e5d6a6c9a",
+    "evaluation/uav0000016_00000_s__f0__s2133__full.receipt.json": "b7c754fad50aec3855a0401979f1cacf9386ef006ae39b4f326ac788e81f9aed",
+    "evaluation/uav0000016_00000_s__f0__s2132__half.npz": "4c4424aa2972203c49277988228927961cbcda26fce3c82fe044cd1f72fa3bc0",
+    "evaluation/uav0000016_00000_s__f0__s2132__half.receipt.json": "0a80390a333d798aea5de668d6863561820ab254427faccbd9353e075c1a0b6a",
+    "evaluation/uav0000016_00000_s__f0__s2133__half.npz": "0f1dd3714e73e2ca4ce1f673e454dff07a71182752312fc5e0c7943fabba1224",
+    "evaluation/uav0000016_00000_s__f0__s2133__half.receipt.json": "e7bf884242eb3f8ed18ba45e4195dd9c7680b84d67ffb26a3d0700f5620508a8",
+    "evaluation/uav0000070_01344_s__f-1__s0__native.npz": "0b2f3b77fc04ec34c03ef9fa3534021ccf46694592e40f49153e096239f90a47",
+    "evaluation/uav0000070_01344_s__f-1__s0__native.receipt.json": "837347c5d77923cd9eaab07e7db44419273573e90bf44dfcaa5a7f3fb6df4944",
+    "evaluation/uav0000070_01344_s__f0__s2132__full.npz": "ed846cf43e9b8b15c0a99cb13c9ee05307d493e4da314117ab2d7744ab0b6cc5",
+    "evaluation/uav0000070_01344_s__f0__s2132__full.receipt.json": "7e9773e80b32d5c9b2a36c66305487dc2ffd8fa20fb057ec128b60dc1e228615",
+    "evaluation/uav0000070_01344_s__f0__s2133__full.npz": "63ab660fa7148458e267c94c1bb4fb3941cf8960693076cdf77baec1773a622b",
+    "evaluation/uav0000070_01344_s__f0__s2133__full.receipt.json": "6ed6dc5b849625828235fe465e0aca7e1a13a168489851389bcca8973e166b74",
+    "evaluation/uav0000070_01344_s__f0__s2132__half.npz": "f99cbe14c888edc35bfe3719c950e74f5851bdc90c62be3e13f38dfe58f60500",
+    "evaluation/uav0000070_01344_s__f0__s2132__half.receipt.json": "3fda611cbbc65aa00edf1e7ab899e826884a9b62e12f2e71bae712b87a471a30",
+    "evaluation/uav0000070_01344_s__f0__s2133__half.npz": "51b9f446b84ae177a43c61ce5934bc1d8ec49fce9a35b4d034e05a5304021d08",
+    "evaluation/uav0000070_01344_s__f0__s2133__half.receipt.json": "09ef6c49342d52afd1c62a3c21701fd2de458949bac6ffbf7940107f43ae280a",
+    "evaluation/uav0000076_00241_s__f-1__s0__native.npz": "35e504242c26c5be3fb345e4afbf58e5a0901b1a43a0091688a5ce975982f621",
+    "evaluation/uav0000076_00241_s__f-1__s0__native.receipt.json": "e156e1d49a22755de5f5bdf9d214e3c7db7b619f6a9c7898032ba9fd2054c7d9",
+    "evaluation/uav0000076_00241_s__f1__s2132__full.npz": "c47c3f1f98ff8616bc56868d5685dfcc1a108849253c23e9719273c9254462c6",
+    "evaluation/uav0000076_00241_s__f1__s2132__full.receipt.json": "33312fd58475291c7d64d2c39c5e96feda769cc674d4ab8aa9edc3094ee4ed08",
+    "evaluation/uav0000076_00241_s__f1__s2133__full.npz": "b8cb91ab30f85b19fd725cb0c03f460ed13f09b33a6216b0ec1c29835d587438",
+    "evaluation/uav0000076_00241_s__f1__s2133__full.receipt.json": "874d2a2051e3ab0a8b5f8822a2fe90920e66d1901c5b0d7bf91e9bee8e99f51d",
+    "evaluation/uav0000076_00241_s__f1__s2132__half.npz": "bc2187adc084c3fd220992ba35801f72e84fe80b9fc7f7e72832f568cf965105",
+    "evaluation/uav0000076_00241_s__f1__s2132__half.receipt.json": "3e7d7e289824064365a4019600b8f2d797bd0190ed396aeb4ba75166cadd4ce9",
+    "evaluation/uav0000076_00241_s__f1__s2133__half.npz": "12aa3cc3fc30e7dd4ee1d02c8a843b23a2ff74b150b83bd74e17159cab120def",
+    "evaluation/uav0000076_00241_s__f1__s2133__half.receipt.json": "82de01816050275c44cdeaedf4c37f539f43dafaf2f4446becef8634bd154022",
+    "evaluation/uav0000080_01680_s__f-1__s0__native.npz": "da248d071b19233744dd23750e14e7502bd6ac8f052946c0b2e7531e1638bdb8",
+    "evaluation/uav0000080_01680_s__f-1__s0__native.receipt.json": "c7c4289dc820a0550a8f98a31b08c12b5af24084d7819252c2678289a4cea2de",
+    "evaluation/uav0000080_01680_s__f1__s2132__full.npz": "308a92c7f3720bc66700df4533630a551b0cdfd01d12834d4d8b2ed55ae89487",
+    "evaluation/uav0000080_01680_s__f1__s2132__full.receipt.json": "b8ccdf1454be840f645136331333f4d1b6fe9fc869c65da42bea35c8babf254e",
+    "evaluation/uav0000080_01680_s__f1__s2133__full.npz": "a856a67494f54651148bda9b9edb9e45488d0ad215a598ea1bd75d2c88e0ab98",
+    "evaluation/uav0000080_01680_s__f1__s2133__full.receipt.json": "2d602729db345805e4791ec828d76f32c8767730960f35a3499c29b864324753",
+    "evaluation/uav0000080_01680_s__f1__s2132__half.npz": "64d9ed973d7dd9b9d25ee41442884f6b65b34b90db8f4c6203ea74cd0e592e33",
+    "evaluation/uav0000080_01680_s__f1__s2132__half.receipt.json": "7a443316eb6a2063690074dda8704d898f2b6a957b45263cad0f088c0a91c572",
+    "evaluation/uav0000080_01680_s__f1__s2133__half.npz": "272bdd113fd4d582ff9d16287df90249b60a387df7544bd54f6efeb18165c3fd",
+    "evaluation/uav0000080_01680_s__f1__s2133__half.receipt.json": "8749b6f91c627c88857b16a66a1f1e34515d826db53bd52997863bba543a7e79",
+    "evaluation/uav0000085_00000_s__f-1__s0__native.npz": "24519c23cd2fd5251199257020e3fcb2c0775d8edee5b31f54f6e221a0636674",
+    "evaluation/uav0000085_00000_s__f-1__s0__native.receipt.json": "19f777c4548df834be0d20cc514157e6b25ea9ecb41acf598b34469d2e6aa71b",
+    "evaluation/uav0000085_00000_s__f0__s2132__full.npz": "03bc3867555241ddf911a0d8c82c78f3e55b517dcd8ee60d3766e4f524ebc2f7",
+    "evaluation/uav0000085_00000_s__f0__s2132__full.receipt.json": "59dbf8cbde4817016eaf571c859e4eb28f8944163631a8882fd89df4b6e69ea9",
+    "evaluation/uav0000085_00000_s__f0__s2133__full.npz": "e40ffe8c8cd8bca93f3904e20d4aad75c98af1dbf3d343669006be205a7881cb",
+    "evaluation/uav0000085_00000_s__f0__s2133__full.receipt.json": "56fd3e39cec79f7a405273c714ba3823d5fee9150acc6f9da8660fd13f1c7a6d",
+    "evaluation/uav0000085_00000_s__f0__s2132__half.npz": "5cbf46082d0916dfd1572a45226bff507a8564dca60defc978ef471b87a23638",
+    "evaluation/uav0000085_00000_s__f0__s2132__half.receipt.json": "a46ad24b33eb44e1dd9ba01f70bd1190d659396d88ca7065f98eaabfce285006",
+    "evaluation/uav0000085_00000_s__f0__s2133__half.npz": "2fa22d02a690ebb5de8dc068548fe69b7a584d5f31db3a7c60244c559b716a12",
+    "evaluation/uav0000085_00000_s__f0__s2133__half.receipt.json": "ef3105b1c675b5966a713bec1de610e8cd774c0ecf69128efbd0ad5bb0953538",
+    "evaluation/uav0000089_00920_s__f-1__s0__native.npz": "24d23c6c2af5018c03f77c90f9082f4a77844ff6c0f074236c7f3dcfbaa2cb13",
+    "evaluation/uav0000089_00920_s__f-1__s0__native.receipt.json": "6225018c535d6fae778ba77eb26a0bd5199d9137a41892e350b32865b79dfb4d",
+    "evaluation/uav0000089_00920_s__f1__s2132__full.npz": "4563c7311051903d39cc74ab52f64488a955ceecb043a058589f098cada61449",
+    "evaluation/uav0000089_00920_s__f1__s2132__full.receipt.json": "d258065860fc9848aa67e5b79a8f88012dd75da516b933c4e9522e21b54ab00c",
+    "evaluation/uav0000089_00920_s__f1__s2133__full.npz": "1023f7b88dae9cedd55f16700e491a520288cb97f76f151360611107aeb6ce7c",
+    "evaluation/uav0000089_00920_s__f1__s2133__full.receipt.json": "72586b531ed239f0594aa361042e00108a2b06de0dfd86a59aa2c8cb22d64f64",
+    "evaluation/uav0000089_00920_s__f1__s2132__half.npz": "95eb401911f3d2d5bda2263e732873ce867eb5829879b457298c4c58c1688564",
+    "evaluation/uav0000089_00920_s__f1__s2132__half.receipt.json": "f3a291513f182f0ebf7fde9635fcff4e0f7ccb0fa66a9aaa6d82b5e9f996d1f4",
+    "evaluation/uav0000089_00920_s__f1__s2133__half.npz": "145c148160c4c2518ab7f35e36592dcca41cb748faea0b3aa1da988e2107dee6",
+    "evaluation/uav0000089_00920_s__f1__s2133__half.receipt.json": "5e8aa3f7d1d096fb25c3e3436dfe6ef6d5f42e5230d871769b0479070804c18a",
+    "evaluation/uav0000090_01104_s__f-1__s0__native.npz": "a097eac4a9f44fba394ec3c570014e5b9beab09880a618b76169455e03e5220e",
+    "evaluation/uav0000090_01104_s__f-1__s0__native.receipt.json": "0fc6674cfeaa82f0bea5a74a3c2c04d8f57e2a884e0dcad24f70fb5a7e6ab8db",
+    "evaluation/uav0000090_01104_s__f1__s2132__full.npz": "cfcb7cb116d38d79fd637833d3a1730b2350b9073960d0b46b0ee38faadd4588",
+    "evaluation/uav0000090_01104_s__f1__s2132__full.receipt.json": "75c0194fbc784624bcdcb795bb2c5f6cb1af8f620259e988ca35470095541b98",
+    "evaluation/uav0000090_01104_s__f1__s2133__full.npz": "45149a124776ba263d6055fdc6a704338e624edc55ca75d300a217b919ea56e9",
+    "evaluation/uav0000090_01104_s__f1__s2133__full.receipt.json": "3c0c3ac09d87194bd705f2d0d7414908ce45a3a2fcd8100f07b6a552dc5a9805",
+    "evaluation/uav0000090_01104_s__f1__s2132__half.npz": "ee48df9deb44adca7c5877e830dbd6e9579b03e2899d08614cd6783faf97c346",
+    "evaluation/uav0000090_01104_s__f1__s2132__half.receipt.json": "d0d73573b1849ed9ddbd0026605eb09e4e4798798de5e628136cf9815acd2546",
+    "evaluation/uav0000090_01104_s__f1__s2133__half.npz": "cad922f27e7ce0560a1d2f4e7f39bb7b1c3a6243daf78aadf22c55f6765e4d4e",
+    "evaluation/uav0000090_01104_s__f1__s2133__half.receipt.json": "7f86b3d4d68d95da73f49b4c558bfd37213e930c395588bf36002ae0a9231396",
+    "evaluation/uav0000091_00460_s__f-1__s0__native.npz": "8d8d9f5e4c407b845622c1a9eca7342c04e69a22217db5b50b6a18d584cf3b72",
+    "evaluation/uav0000091_00460_s__f-1__s0__native.receipt.json": "dd13fb43a61a34ca2b72cd849da21db153ffa07a355ca49adb0f0dd1dc28ec14",
+    "evaluation/uav0000091_00460_s__f1__s2132__full.npz": "4eb3ed9aa920e202b9aebee02154607887a6b571550ab82996ddd94b69b3246c",
+    "evaluation/uav0000091_00460_s__f1__s2132__full.receipt.json": "7535be4b2cdbddc17400fc9b056527792676e9263d7efae34fd4a07648cdd4b4",
+    "evaluation/uav0000091_00460_s__f1__s2133__full.npz": "bad7e37301ef702014bf28279a39c33adb27c698a05aea59ed78376fcfb70577",
+    "evaluation/uav0000091_00460_s__f1__s2133__full.receipt.json": "20460b57ebfd28335d22d30fa07d303f7b87f76ac3bbdbc9f4bfa4f0f62fdd8e",
+    "evaluation/uav0000091_00460_s__f1__s2132__half.npz": "d1ce543c702daed55888ce0a22fc13cce2e80b57a807b460940253d3e83efd93",
+    "evaluation/uav0000091_00460_s__f1__s2132__half.receipt.json": "1a5cf83669a27a5d156956e7d1f49b3951fdb6a82b36eef55959a9fc60f07198",
+    "evaluation/uav0000091_00460_s__f1__s2133__half.npz": "fd134a28fc703e9ca746439048139b18128dfb2f20b9184c24a41a68b730fbd1",
+    "evaluation/uav0000091_00460_s__f1__s2133__half.receipt.json": "16f3f334269b3fdd6abf00821f43d2d8da4cd7be1f41040b3248e3564e969c1c",
+    "evaluation/uav0000107_01763_s__f-1__s0__native.npz": "1ff2d71f2e8f984053a690642596da27718a523b4ddccefc0d8a1f0283565ba5",
+    "evaluation/uav0000107_01763_s__f-1__s0__native.receipt.json": "c931a88f0ff224cbe1ca832358b1736d37ad5c834bc3af80d853add0de4f59ba",
+    "evaluation/uav0000107_01763_s__f0__s2132__full.npz": "4a235694075589eb45a4b4d91bcbcbbc631fee15be08137c044722eb5060d70d",
+    "evaluation/uav0000107_01763_s__f0__s2132__full.receipt.json": "3e9645024c3713ce069126c5d2c84520ddad9d73ba34eda8677029a035289b2b",
+    "evaluation/uav0000107_01763_s__f0__s2133__full.npz": "d05cc0e34b5e50ae7f3e37f8c0d878d426b9006cf53a3d6ad1fdd84d77a058bc",
+    "evaluation/uav0000107_01763_s__f0__s2133__full.receipt.json": "4de68b1be0022dbdbe7aa295792a547c8c431b0a7f40b62c45401961fb85877a",
+    "evaluation/uav0000107_01763_s__f0__s2132__half.npz": "158c40ec9075833f6ef83b5f4ce6babfa0633acf9fd8d026ce11b7d7eff03ead",
+    "evaluation/uav0000107_01763_s__f0__s2132__half.receipt.json": "50797608b48109115d40f7817282094f7d2b83cb99dcc53cdca1ec1ff8503911",
+    "evaluation/uav0000107_01763_s__f0__s2133__half.npz": "263fc383049fb257a793339ecb3632d8f3f7c02ed3bf7da356802ad962744926",
+    "evaluation/uav0000107_01763_s__f0__s2133__half.receipt.json": "e580ae9baaec78d4cf98ae6747aa26c0976690bea3f97f40c47d3d5a2d39e912",
+    "evaluation/uav0000126_07915_s__f-1__s0__native.npz": "597fd69a243d410396215e904d63cce5730ab4e78a2aa4dc51e13ccf40e30763",
+    "evaluation/uav0000126_07915_s__f-1__s0__native.receipt.json": "15bb98c5b048c0b9e41ddf4a7aab948650ef3532060062f3ddaf48f990ead360",
+    "evaluation/uav0000126_07915_s__f1__s2132__full.npz": "6c2b16bb5aa5ba949735ad273060a8e0c2be881a3d89f63006b780063c1a9750",
+    "evaluation/uav0000126_07915_s__f1__s2132__full.receipt.json": "f509e53e6470bd8db6752f2d2d12a235f5fd68068b08cb4db1ba44f2354c3463",
+    "evaluation/uav0000126_07915_s__f1__s2133__full.npz": "d22bbf107c638b574700911d62be6aa14451c129448927b34179da57fb17dbb5",
+    "evaluation/uav0000126_07915_s__f1__s2133__full.receipt.json": "f27bd6afedebce26bf4259c3887c43183c68dc17d5b87ffd18ae3d46ded1b9ad",
+    "evaluation/uav0000126_07915_s__f1__s2132__half.npz": "38daf95045b1d63fede956e87005f81670100669f31d3ee4ca76a90710cd0bab",
+    "evaluation/uav0000126_07915_s__f1__s2132__half.receipt.json": "344fce64e0c3b8c531db94ab4c64440b76775651352fd22ee79f367fc8e8d1eb",
+    "evaluation/uav0000126_07915_s__f1__s2133__half.npz": "562b79814ea7a21627b8fd099c0560955e3105bcffc6bfcb555239edb9ccacaa",
+    "evaluation/uav0000126_07915_s__f1__s2133__half.receipt.json": "ab942397ced9df9713517c27630d91506c846bbde727458270063fe63f86d89e",
+    "evaluation/uav0000147_00000_s__f-1__s0__native.npz": "ca3d0e0b716defe377ebc9da0e7bcc1513931ac5116c01da1840989cb9fd248b",
+    "evaluation/uav0000147_00000_s__f-1__s0__native.receipt.json": "f0097289cfcdb4117b7ae447728c1f18390b0c35421d854ffbd1ab05edc8c8f4",
+    "evaluation/uav0000147_00000_s__f1__s2132__full.npz": "f35cc804cd4a644b1fdf58c3348247bdbb93debfb0b65022b49050c2a846ac7a",
+    "evaluation/uav0000147_00000_s__f1__s2132__full.receipt.json": "38bf2dd04ca3913d77ee6f43655377f5592898b529c3f1c8c2e5b910664a76a3",
+    "evaluation/uav0000147_00000_s__f1__s2133__full.npz": "e554cc5db56cde67075548d231aba5903883e293d655cbbaf6063b836d19c36d",
+    "evaluation/uav0000147_00000_s__f1__s2133__full.receipt.json": "98b409b8be3d341f99c7473683c45f7d0ea4837f720c0dec29c2d65388d12f01",
+    "evaluation/uav0000147_00000_s__f1__s2132__half.npz": "56ab18eee9450b78561a498d34dbdba576ca7fb9c7eb179ffb310301e4effaca",
+    "evaluation/uav0000147_00000_s__f1__s2132__half.receipt.json": "29208d20e133d05ffa183f1ef8d1a419bd8104efd353a360ab62f170d3745cfd",
+    "evaluation/uav0000147_00000_s__f1__s2133__half.npz": "67a62a7f1989201ddf9662b95204769422ac55e92d82f8621d3e9b5a057a69e1",
+    "evaluation/uav0000147_00000_s__f1__s2133__half.receipt.json": "b8a389cbdb6d74fdf6f5317fe526f8767e8dd49a1833a323dca4c412fef9bb4f",
+    "evaluation/uav0000148_00840_s__f-1__s0__native.npz": "75cf3ca4606f112fd01a6aa324d9285b0268cbd86010dc26c353fa767c2f6a1f",
+    "evaluation/uav0000148_00840_s__f-1__s0__native.receipt.json": "69bffadf8fe3e0b1520c2aa8f72439be414f0170b18a0ef722d4c2cf4d0176a9",
+    "evaluation/uav0000148_00840_s__f0__s2132__full.npz": "fb0c3939a81eea391fdd1e167f279eb2a5d5be18c9665c2f944bf7a171c5d595",
+    "evaluation/uav0000148_00840_s__f0__s2132__full.receipt.json": "d31c75454389e84357ef502d7c7f8133d9ad2adf57613991ea2e38a079d22fa1",
+    "evaluation/uav0000148_00840_s__f0__s2133__full.npz": "6faef4a83a7d83e02e5727890daa7d8e376890403359c57577a6a10c83f784aa",
+    "evaluation/uav0000148_00840_s__f0__s2133__full.receipt.json": "5444253f1a57432779430de20f6e0fc52013c0442ab01d75c2931e95d5f0eab5",
+    "evaluation/uav0000148_00840_s__f0__s2132__half.npz": "b4f4e0b1216382e64085d83023734c2930696cfc6d76978f9c35ae4c1bc88f23",
+    "evaluation/uav0000148_00840_s__f0__s2132__half.receipt.json": "e934316571fd6747f683307542d7e8b7e41b312db7cd4afe21f5a1bd7b4057f3",
+    "evaluation/uav0000148_00840_s__f0__s2133__half.npz": "483701c3c02518150a1b0ce960765d953b5273a8b6921c86cabf486a0248d013",
+    "evaluation/uav0000148_00840_s__f0__s2133__half.receipt.json": "84d8cb004f3e6c4f13910a403ab1d0ddb7cbb2d1a0fe057fa495942e70d8cbb8",
+    "evaluation/uav0000149_00317_s__f-1__s0__native.npz": "49f3cf9a723a05b55d6946e3b561a4a88daadfb1caa9edc70478b3c6e0855df0",
+    "evaluation/uav0000149_00317_s__f-1__s0__native.receipt.json": "621da4c168211bcdac10649074f7acfb1eb1e98a7bb95119711913a932c3b3b3",
+    "evaluation/uav0000149_00317_s__f0__s2132__full.npz": "6c8c3b4d5563709f776921b2f9635c4b3e805e94a8e76f0a5e99c2e3470356b4",
+    "evaluation/uav0000149_00317_s__f0__s2132__full.receipt.json": "6c83f8bcacbb206026b8661a9f1755c189c0b60ae11d481ef4b78b67ac1c9b5a",
+    "evaluation/uav0000149_00317_s__f0__s2133__full.npz": "050ca838504029f57fc30887c68a347dd99dbf73cf48a69aa9b063207e325b27",
+    "evaluation/uav0000149_00317_s__f0__s2133__full.receipt.json": "45eade826bcd7672dd9dc92b07bb36269d9fc91a7b9b853f957b60eed1914824",
+    "evaluation/uav0000149_00317_s__f0__s2132__half.npz": "38a7645bc981f21c3dac7ce2448bdd63c2100562b3d90e81c3b9fd82ac050df2",
+    "evaluation/uav0000149_00317_s__f0__s2132__half.receipt.json": "ff34ee56833f3103c16fbb3395d321b7c8aa3a88a1c82bcb156e30ba23f82748",
+    "evaluation/uav0000149_00317_s__f0__s2133__half.npz": "d76f68d97ff31006ea09183568d79e49e71ca2f449351f5b569e0e2ffb68cfb9",
+    "evaluation/uav0000149_00317_s__f0__s2133__half.receipt.json": "41f995f94439f0ad6f0adfcecf3d8b6ec4f16c7ab82959b6bd75901c0606648e",
+    "evaluation/uav0000169_00000_s__f-1__s0__native.npz": "55d8c22a55552efac21fcc23fd05920895917d7ed0711ab7f35fa114af69aa41",
+    "evaluation/uav0000169_00000_s__f-1__s0__native.receipt.json": "00e5c075cb0e92560fbdd57f28fd4ceac4e57657fa6bf9624ef610d3f8fd61c4",
+    "evaluation/uav0000169_00000_s__f1__s2132__full.npz": "1e99f7a53f0fe5463c55a2ffcdff15c3bab3133b3c1bca4963f9062dfc461df9",
+    "evaluation/uav0000169_00000_s__f1__s2132__full.receipt.json": "d762916a08068604e7b4073cdaa61fbb5c48d5f882c3cbf7427b9f917d0d3abc",
+    "evaluation/uav0000169_00000_s__f1__s2133__full.npz": "b62c31f0fd83a4c026bcc979dc48104c302442894db2deca893a375af052ffca",
+    "evaluation/uav0000169_00000_s__f1__s2133__full.receipt.json": "18e4e3a5054c321e33c57119270f45240c278053b293de5d59a0dfd9ccd7524b",
+    "evaluation/uav0000169_00000_s__f1__s2132__half.npz": "0f5b1d39d3b2e3eb38c127d5696377276427f10769d8eb2fabd6cc89070092cd",
+    "evaluation/uav0000169_00000_s__f1__s2132__half.receipt.json": "f30dc05f826d44dda6f34f95a945fe386add60ac15527ba6dcb6f5f3b282bd98",
+    "evaluation/uav0000169_00000_s__f1__s2133__half.npz": "ad5725dd47584f908ae50b64f5370e2df243daa5b7a25222a1b355092f253126",
+    "evaluation/uav0000169_00000_s__f1__s2133__half.receipt.json": "4490d0b459e56266446894f824e872305bad1458931fd48c01525259c90a0eb7",
+    "evaluation/uav0000170_00000_s__f-1__s0__native.npz": "ddc6c8a65e32f46af846b8db560296f93a90042662a68ccead1ce48bd533952f",
+    "evaluation/uav0000170_00000_s__f-1__s0__native.receipt.json": "b96899529f9ce6ed9545294ef229c3bc39b62fd4054100bbe752cbca82f83826",
+    "evaluation/uav0000170_00000_s__f1__s2132__full.npz": "8f656e79f1e847c68f5bbf98d43f4d589e54b8d845b8c48f0a5b8513154a82a3",
+    "evaluation/uav0000170_00000_s__f1__s2132__full.receipt.json": "3f360de1916715b7be591a32c6aa041e090f93650f43e4bc2e8c23587db650a9",
+    "evaluation/uav0000170_00000_s__f1__s2133__full.npz": "581bb8f95b8861f571dbde5c1ad88af81a3de66d840892386460f5780564dbcf",
+    "evaluation/uav0000170_00000_s__f1__s2133__full.receipt.json": "e4e068b7edcbc449ec1f6beccd1ccae02f102d466b1ad67d043c50ad4986a7c9",
+    "evaluation/uav0000170_00000_s__f1__s2132__half.npz": "67c4c138a5eab17adca5d9e5a920f9398842f45885afb9dbc7ac8a2153915a3d",
+    "evaluation/uav0000170_00000_s__f1__s2132__half.receipt.json": "f06e903415859e179e6c26161bf00cb47cfb5e77fe3bec6bdccec114c640c940",
+    "evaluation/uav0000170_00000_s__f1__s2133__half.npz": "fabb0dc76878a42363362e0b988a77e4a4a9bc9c97195e42174fad265f84ed54",
+    "evaluation/uav0000170_00000_s__f1__s2133__half.receipt.json": "da43586ce0d9f1e1c18b2ddb3203b00af31da53950c8140464b95b86ae4ff680",
+    "evaluation/uav0000173_00781_s__f-1__s0__native.npz": "c42da1e091d723977ee3df14adaa22e2b69f13c1153f8bdb87687bf8a717cbf7",
+    "evaluation/uav0000173_00781_s__f-1__s0__native.receipt.json": "b8d7489e02f12ee2b9337998951b64aa69b157dfbbe0aed237fcb07e0f9e5c83",
+    "evaluation/uav0000173_00781_s__f1__s2132__full.npz": "68074f49372c04a9317673f44a3bda1f542495b37fbefa0c19fc48f5797feafb",
+    "evaluation/uav0000173_00781_s__f1__s2132__full.receipt.json": "c92e58509cfe9e20c8a6b57c7950a2e58cc5e9fba9d18b04927cb92bdcfc83f2",
+    "evaluation/uav0000173_00781_s__f1__s2133__full.npz": "a6270c5c92ad7775e259acc6bc1a6149552cc5d0a7245632bd1f3e1a35422d03",
+    "evaluation/uav0000173_00781_s__f1__s2133__full.receipt.json": "a5e811062af893d52b2a3a7b414ca4540790e1f95a386532c2db7f872b9f06e9",
+    "evaluation/uav0000173_00781_s__f1__s2132__half.npz": "47b3043be046dcbae9d7cbdf5b46be5743420bb1c4f935bfde58844718f8b286",
+    "evaluation/uav0000173_00781_s__f1__s2132__half.receipt.json": "015eb92db34966e7f4f380972386f7af9390937db6b9b7923ea715b0d61c40de",
+    "evaluation/uav0000173_00781_s__f1__s2133__half.npz": "b7b33769662b94db5f33287d88b7ea7aba82402fc63c1c24fa039cef395a01f0",
+    "evaluation/uav0000173_00781_s__f1__s2133__half.receipt.json": "8e37fdb057f52f1ec6a16400bfd3f271398777cd90f01d5a64fbea4ea8ab6b9b",
+    "evaluation/uav0000174_00000_s__f-1__s0__native.npz": "3f5533a8ed909db7539c088d7ba91f7d8c9683dff6898261f87d6ecce24c509a",
+    "evaluation/uav0000174_00000_s__f-1__s0__native.receipt.json": "b31de46de7806efe94c888c6d5e87d8d44a670f3f58b8a52542f974a50fdd67d",
+    "evaluation/uav0000174_00000_s__f0__s2132__full.npz": "2f520a7514e0211590dd963d15432e1be845d8dbd91d426f7169ca0ba95c8636",
+    "evaluation/uav0000174_00000_s__f0__s2132__full.receipt.json": "65eb59a465059e10e0a7bdab325360a32b79658fce0473c1701e944f8345249e",
+    "evaluation/uav0000174_00000_s__f0__s2133__full.npz": "adec7fea2e909c924a2d2a1c96272337e23e0ca1199b20f5a6b5c12eb7419125",
+    "evaluation/uav0000174_00000_s__f0__s2133__full.receipt.json": "c3095189ec7cd7603ef5aa7ab5cac59ab5a3461c8a2e6a5bf3b97c52662231e6",
+    "evaluation/uav0000174_00000_s__f0__s2132__half.npz": "b3129982456df9973d5fcbb7af410d7178c11256b7b41ef171221781bb4e6ee3",
+    "evaluation/uav0000174_00000_s__f0__s2132__half.receipt.json": "30a7f1264dd53fab87a8028a028e182e4afc6cbed25ba5b5417cdbb00482d967",
+    "evaluation/uav0000174_00000_s__f0__s2133__half.npz": "a0c6f6f695c0a0543b9372a0241ee15f3920c4bcd9dc40579648a32f6b59fbe2",
+    "evaluation/uav0000174_00000_s__f0__s2133__half.receipt.json": "fa9602d41bdb600dbb74e6c01babf1424fa7a0a695583879aa96b1d49e18c987",
+    "evaluation/uav0000176_00000_s__f-1__s0__native.npz": "ea0c3bddd26386947349d14ecdf17a6139e551f8a1edbcaf515d27bea1d5cee8",
+    "evaluation/uav0000176_00000_s__f-1__s0__native.receipt.json": "b6361f8bb290e54e5f0b28fedd0510deb4a2655b9cc9fbbea840b6f31d89b630",
+    "evaluation/uav0000176_00000_s__f0__s2132__full.npz": "bc28a86483d0b220675532c4745d5fb8822986290ba59940f4b6a8db78f6ea22",
+    "evaluation/uav0000176_00000_s__f0__s2132__full.receipt.json": "44219c2e30cb70c4aa1602bd85c99b1566b7363ad66f226806fd211384a4393f",
+    "evaluation/uav0000176_00000_s__f0__s2133__full.npz": "58e542b1372a89ca23b6b4eaf9e859b80978fb90b18514a6342ac788f1f16396",
+    "evaluation/uav0000176_00000_s__f0__s2133__full.receipt.json": "b417c11abea724e256973ea484a07f455babd93cb53ce4b964734d5d531d242e",
+    "evaluation/uav0000176_00000_s__f0__s2132__half.npz": "0df28e9aa619df608c57f90a36ee1dee62ff96357ba58e36ebb2a6ca85ea90b1",
+    "evaluation/uav0000176_00000_s__f0__s2132__half.receipt.json": "9674f9afe8d02ec136cb92eead988c0aa229d50c4ec79cb3c6502af7c3f174cc",
+    "evaluation/uav0000176_00000_s__f0__s2133__half.npz": "afb32f6486763b4563ad986f44e507faa34cd7c7e5cb5017e43ce1e0d6ff21b3",
+    "evaluation/uav0000176_00000_s__f0__s2133__half.receipt.json": "034ef6676ad8f215c7cd498f4bd292c1de7d7fb4bcde1ecb333f351766330f74",
+    "evaluation/uav0000199_00000_s__f-1__s0__native.npz": "291e42453e9425eefe13ccfc836687badc1adf8fd55d994afb2be6ce5c2ac4f3",
+    "evaluation/uav0000199_00000_s__f-1__s0__native.receipt.json": "e3118d57649e0686f5a8ede2b44bc1bc96406e1a53735f409780157459aa9e0a",
+    "evaluation/uav0000199_00000_s__f1__s2132__full.npz": "8467585ffda14e8b731fdedcfc89ccaa5c61c575bec33c0187f9fe23a78c4574",
+    "evaluation/uav0000199_00000_s__f1__s2132__full.receipt.json": "b434e9dc208ec0999268e0a976c8652c25ad399441eeb822752078085da9a3de",
+    "evaluation/uav0000199_00000_s__f1__s2133__full.npz": "c5622d5bf15055e6d4f8e7c41a25fc0db56043e2b41329f7af638aedd813f7af",
+    "evaluation/uav0000199_00000_s__f1__s2133__full.receipt.json": "f87d6c2cae034abf15a53d4b3ace294e7e326bc3200c18d740863c6de756e23a",
+    "evaluation/uav0000199_00000_s__f1__s2132__half.npz": "64762841ebe14054aaa3c9634d5c99244de7e26c3bdeefa85d01cf0d377d0479",
+    "evaluation/uav0000199_00000_s__f1__s2132__half.receipt.json": "a60bc39eea6161de315df567204263d17bb33e5a96f4b72bf26fa95b3fb3f353",
+    "evaluation/uav0000199_00000_s__f1__s2133__half.npz": "2ceafdda01ce3d9427d7f2664fee0a07f44b181bd9b62b361f49baca25a07a97",
+    "evaluation/uav0000199_00000_s__f1__s2133__half.receipt.json": "9dde3d8adb81ce768639eee277c577b35e01c61709fa1f00719aaeaec510f2a0",
+    "evaluation/uav0000200_00000_s__f-1__s0__native.npz": "ebfe9aec888f9e73f386dfdd732ba0dfed285a27a65886ce042cc4cd63cfd90e",
+    "evaluation/uav0000200_00000_s__f-1__s0__native.receipt.json": "24f62b07ebd90d2ff1361c031eee6a58ab6d813b8c2d6368808b90a554f77c82",
+    "evaluation/uav0000200_00000_s__f0__s2132__full.npz": "6c62e069b7d137ea7f9d0b93dae579f68514eb8745efcc88314f8c02f9da467d",
+    "evaluation/uav0000200_00000_s__f0__s2132__full.receipt.json": "db5c10c13285c5f820e88e3cc8aef81d4a8e47d88e1761959fc389dc2f906ed7",
+    "evaluation/uav0000200_00000_s__f0__s2133__full.npz": "acb21c0fbb4e76049741510f3d57e1d8a05227f4c66990a2e7205a16ffe609d5",
+    "evaluation/uav0000200_00000_s__f0__s2133__full.receipt.json": "4180e2b4771cae91ae63245f3ee4a207f94c47334f3e07084f87eec276412e40",
+    "evaluation/uav0000200_00000_s__f0__s2132__half.npz": "ae0e8ef07ba3783001e7506570b033f98ebfc2c5c12ddc2149ad34fb3faca131",
+    "evaluation/uav0000200_00000_s__f0__s2132__half.receipt.json": "3eadd04b5f5649755ffd39df34f4a7b2e445255be7f51a2b52a2054cfaa240f5",
+    "evaluation/uav0000200_00000_s__f0__s2133__half.npz": "9faa4b7d9d3bce6aa9ea2e474db4a8239ad5f2d61026ee8850b107bea8306489",
+    "evaluation/uav0000200_00000_s__f0__s2133__half.receipt.json": "8888b9dfeea6123a76fa191a5c14e2f17204bd069a591d927bf75307d332766d",
+    "evaluation/uav0000204_00000_s__f-1__s0__native.npz": "12dea736ab29665637d2a07f8cb6afc21bfcc3c2db5a333aa0c427f34a023cef",
+    "evaluation/uav0000204_00000_s__f-1__s0__native.receipt.json": "f559b9ebfbdd2c841ba6d4a4204341573699e3e808f85a1179d6beeb875e6700",
+    "evaluation/uav0000204_00000_s__f0__s2132__full.npz": "da158d050ef0da7bc15b87348c5467059d96c6644eeab6791323edef345eba37",
+    "evaluation/uav0000204_00000_s__f0__s2132__full.receipt.json": "53e558d9e867adb7a33a7ffb005634e5fe2e9bc5cd636d176862866b12993586",
+    "evaluation/uav0000204_00000_s__f0__s2133__full.npz": "32f0e3f96e1e0fd52801f50a11370627e62e63e676cef942ee316aaf520dd881",
+    "evaluation/uav0000204_00000_s__f0__s2133__full.receipt.json": "44d661cf4ae89e4471a8cf7b721cfe98d7f668748c26b33b93738ddbdb11eb1b",
+    "evaluation/uav0000204_00000_s__f0__s2132__half.npz": "a48161be9bdff0b7e33e98a2ec9dad645c5cae88a4cc49393535e01829312311",
+    "evaluation/uav0000204_00000_s__f0__s2132__half.receipt.json": "810af6e2bbd3c173eacac8ce76ef92808d4fefb1d85948bfd7c374ad1f6b6b54",
+    "evaluation/uav0000204_00000_s__f0__s2133__half.npz": "af1b2ddd0da4b218a092506ffd7b616882ef636c48e7b08a21b1c0e4ab5e86c8",
+    "evaluation/uav0000204_00000_s__f0__s2133__half.receipt.json": "9edd8efe5ed1221435ceb11b9b95db378148fb68e035380fab709a86f275d275",
+    "evaluation/uav0000205_00000_s__f-1__s0__native.npz": "d3abddfffbf362d0abf6b049f25ecf8b3d51e1921a215f62feb47c8febe7467b",
+    "evaluation/uav0000205_00000_s__f-1__s0__native.receipt.json": "91869a0413be0db3d42e9e7ccba02394d0e7d1bacc0209640f2561e2dd5c3a38",
+    "evaluation/uav0000205_00000_s__f0__s2132__full.npz": "34f7515ce5d3c1509a7680d56dd96ef540ecb08001be58a4e889f15efa24b112",
+    "evaluation/uav0000205_00000_s__f0__s2132__full.receipt.json": "7b4c695493bf65047839e494dd7e4aae2e2821b7d8add4a4840ac56e38834687",
+    "evaluation/uav0000205_00000_s__f0__s2133__full.npz": "85901481ef3ba920e70d1a1419da430fd291efeee97d94cab16cdf99bc5aa92b",
+    "evaluation/uav0000205_00000_s__f0__s2133__full.receipt.json": "447529f2ac7cb0fb5d3b8e50a127722729f96be133deb7eef9e1e6edf84baae0",
+    "evaluation/uav0000205_00000_s__f0__s2132__half.npz": "3e4372cd388d7bad196e6c678ebbc5bbd191677d80c5d028beeee8b5b4210e87",
+    "evaluation/uav0000205_00000_s__f0__s2132__half.receipt.json": "e3a889b1fc8bdaffd199e0acd06260228d82df2c677c3c3a611b0fe2ab72d46b",
+    "evaluation/uav0000205_00000_s__f0__s2133__half.npz": "47fd3ca230e3679076e93205056e184b0f7be5edcb12a9496ddd621eb8b8de4b",
+    "evaluation/uav0000205_00000_s__f0__s2133__half.receipt.json": "13b0217475e787e5a4c56860591ea64f03f02dd8a75ae0cac2c43279adfe82d5",
+    "evaluation/uav0000226_05370_s__f-1__s0__native.npz": "1fcf212b45b55f92ebfb09508761e6526a2a2c85e7b19086228f614d000034ee",
+    "evaluation/uav0000226_05370_s__f-1__s0__native.receipt.json": "d382e8e0889716948325b17c064bc484e928e79a803563850a07cb4f3775a560",
+    "evaluation/uav0000226_05370_s__f0__s2132__full.npz": "7683ab3ef5b6f9ee8e3e2336148982c7b7ff32b75d1838dd74038e9e80fce881",
+    "evaluation/uav0000226_05370_s__f0__s2132__full.receipt.json": "7baec3423695f8d1d434c6ca983a3b2dc16ecedae2cb7475c9595914cc879bbb",
+    "evaluation/uav0000226_05370_s__f0__s2133__full.npz": "7a7f88c38e16feeefd95dafa127c42b2832b90d4340b62d07e83c3298b920d4f",
+    "evaluation/uav0000226_05370_s__f0__s2133__full.receipt.json": "2ec533c00bc032b4b092e442fbcbf225d70257b1fce4fd9ba22178a741499b49",
+    "evaluation/uav0000226_05370_s__f0__s2132__half.npz": "a95b94198128cc22452f8144f8962a9d01b5a7d87628443a74a84881f0173f10",
+    "evaluation/uav0000226_05370_s__f0__s2132__half.receipt.json": "55fd9f4bb828f16bce69ab1ff1e01db2c9d055ab8333fc481baa999b73e29209",
+    "evaluation/uav0000226_05370_s__f0__s2133__half.npz": "5d036660fa09b046112efbcba4fad809ce3a67342d980687b92e4d3c88377879",
+    "evaluation/uav0000226_05370_s__f0__s2133__half.receipt.json": "561534819568af1e7f2086766bdd606a918671b961734e86f4ac2300e775cad3",
+    "evaluation/uav0000235_00001_s__f-1__s0__native.npz": "3fe7021090eb0182f137722a970e9eee2ef492379a310492260da990a15092b8",
+    "evaluation/uav0000235_00001_s__f-1__s0__native.receipt.json": "0a98329e0169fbfe7374b4309eeb8fb38c1988e4e0c715f100ed9ecee34229ec",
+    "evaluation/uav0000235_00001_s__f1__s2132__full.npz": "4243f5b8d5794ee4c382a95255cb9b1a9abab299051d70aaa1a5a588160185b6",
+    "evaluation/uav0000235_00001_s__f1__s2132__full.receipt.json": "e0a5a26c228beaec2ef85c4ebbef5401814338f6a327d19af8567a1b44dd347b",
+    "evaluation/uav0000235_00001_s__f1__s2133__full.npz": "6da798b3ad5e6fd1ef90e6fa004d9d7182caa6e3b3f18cecd16e25b5c6609cdd",
+    "evaluation/uav0000235_00001_s__f1__s2133__full.receipt.json": "c8e096e5c93287cec6f19dd38ac5c7c6b38a9c914e079ce2368d67eaade1f4e2",
+    "evaluation/uav0000235_00001_s__f1__s2132__half.npz": "21ecbfbef3af936a8e790c90f3056456db1c8ae805eed41961fdb9c3a2413c79",
+    "evaluation/uav0000235_00001_s__f1__s2132__half.receipt.json": "6c8ae0227382a14c562c0f29bcbad471d3813c767f82aa69ec5de776d4f31f67",
+    "evaluation/uav0000235_00001_s__f1__s2133__half.npz": "51b2f3c7cf4b3895fbe65ae5570d607e417bcec6466526e4993080f1b5d9a881",
+    "evaluation/uav0000235_00001_s__f1__s2133__half.receipt.json": "f0a01b81032c995d3391177e7c59904de8b1d2569daae3e597e6cb0330c4cda6",
+    "evaluation/uav0000236_00001_s__f-1__s0__native.npz": "7f1b6d4c82124d5bc5230d840b4358b3669fe6f656032c2d557b475cdb191c2a",
+    "evaluation/uav0000236_00001_s__f-1__s0__native.receipt.json": "a5a844b6dcaa8290191d7dd91950ab8dd16b25494ce524133787f77e0954f533",
+    "evaluation/uav0000236_00001_s__f0__s2132__full.npz": "ecba2a7852ef641967502eb638f50f7c491596a4a7e4b017c6258392052b5908",
+    "evaluation/uav0000236_00001_s__f0__s2132__full.receipt.json": "d4138a420385fac73754e32e44f9b90c45e76ff5b55046e90e422107181d98d3",
+    "evaluation/uav0000236_00001_s__f0__s2133__full.npz": "1991e66ff56f2853e521868008a6c7bdd43422ef2982b523173fac8504af1c03",
+    "evaluation/uav0000236_00001_s__f0__s2133__full.receipt.json": "73223207dd63072a33dd2f1c8683ca87a5245abfabd74c215d68a3726e3e4b24",
+    "evaluation/uav0000236_00001_s__f0__s2132__half.npz": "bd6be90ba162981b50957c55ffd77a20046f2a19236c49f717f4133f2eeeda5d",
+    "evaluation/uav0000236_00001_s__f0__s2132__half.receipt.json": "d0537d2097dae587ca8fc0386e805fd8a7ddc1e6cce3f92fdeeee74ffea09c35",
+    "evaluation/uav0000236_00001_s__f0__s2133__half.npz": "8115de2ed48d9b04ef6974de1041065986864ec20f2b77741f6a63bfa4587321",
+    "evaluation/uav0000236_00001_s__f0__s2133__half.receipt.json": "a2a5180ebee51841e235c4d53695a0f94151d832c7ad84e93162b2e919ae6a71",
+    "evaluation/uav0000237_00001_s__f-1__s0__native.npz": "e1f775dc6eaaaddc913d5069cc8a34746c6483c7084aef47154639ed1c920d17",
+    "evaluation/uav0000237_00001_s__f-1__s0__native.receipt.json": "3362c4b02f414deeb16962ddb9e4bf0539d4bdee665fed793ca7e7f3b2ed87b1",
+    "evaluation/uav0000237_00001_s__f0__s2132__full.npz": "9a19cb6bb036eb6a04cf94aa6575e90d0da35980c2320c4e6f5ad6bf6ea7068f",
+    "evaluation/uav0000237_00001_s__f0__s2132__full.receipt.json": "18600585c1beac77ba3de7922206b623f1ff64acac34b652d7045032586ef7b6",
+    "evaluation/uav0000237_00001_s__f0__s2133__full.npz": "d6e7fc28193b82005ec6c1b7e242112a34ae0fa83e25342ce9dbd445949f65ac",
+    "evaluation/uav0000237_00001_s__f0__s2133__full.receipt.json": "6a816e5f0e02dfb3ac0eb4ba741fffc6cec20bdc65358d994d68633fca59015d",
+    "evaluation/uav0000237_00001_s__f0__s2132__half.npz": "319d30da3f0b36d4e6a0df44ceeb25860750ae5e9fb47e84768211b2b397df03",
+    "evaluation/uav0000237_00001_s__f0__s2132__half.receipt.json": "94f4110811bbf351a81d7324c7a5c9343c364d3272a25144e8de696fae2f5db7",
+    "evaluation/uav0000237_00001_s__f0__s2133__half.npz": "45b3425ffa304313bdcdaec89acc01982523946c9d27cbd377f50f86c1155ea7",
+    "evaluation/uav0000237_00001_s__f0__s2133__half.receipt.json": "ca1d4c05f242f4f522dbd91745d29bd6526ac6bf241ec5dfa73250ce69e30c55",
+    "evaluation/uav0000238_00001_s__f-1__s0__native.npz": "90447089317757a329bc0f87784041eadba30e9f6a533f621ab929853a533a22",
+    "evaluation/uav0000238_00001_s__f-1__s0__native.receipt.json": "521b253ae4dfbf8af504aa666b4258139320092de8bdaf795fcd51468702d155",
+    "evaluation/uav0000238_00001_s__f0__s2132__full.npz": "84ad64982f02814d41df2badf8fdc24513e6fb04863eaa4f4db7d483284572af",
+    "evaluation/uav0000238_00001_s__f0__s2132__full.receipt.json": "9d5ca0311d5ff0cde7fcde656c70d0942b91b740c28850c327ac7a99346efa48",
+    "evaluation/uav0000238_00001_s__f0__s2133__full.npz": "def3016452e73dac44ceff9b0de45b5c1eb1acf1531ac82184ebd31e07fd649c",
+    "evaluation/uav0000238_00001_s__f0__s2133__full.receipt.json": "67c80bf4a88d8dc1ede032286bf7ddeebe854359911e533b179c8691ed1dda2a",
+    "evaluation/uav0000238_00001_s__f0__s2132__half.npz": "4472f535c2be687ff0acb169bf8f6956e697fafb5f9aa84e468980e41516968a",
+    "evaluation/uav0000238_00001_s__f0__s2132__half.receipt.json": "150f31bf164785e7e946c48cc74d85b3579c0f14954a805768f0f7b112e02035",
+    "evaluation/uav0000238_00001_s__f0__s2133__half.npz": "f52ef809dafae630459f756ce0764b4db3a1794368590ec0668d6f260e063b5a",
+    "evaluation/uav0000238_00001_s__f0__s2133__half.receipt.json": "2b00d5d55c5c388b9012487ad52717792a1e9dd4305e42bca610c85efd114629",
+    "evaluation/uav0000239_11136_s__f-1__s0__native.npz": "2a7adb0164ce592e061ae21ef5170315211634a1ac36af7b73317da4a36bf7b9",
+    "evaluation/uav0000239_11136_s__f-1__s0__native.receipt.json": "9de77bf5ab80d05c7e4e7024e775be16662ebf29d0d679e1b5272b8840ac00c7",
+    "evaluation/uav0000239_11136_s__f0__s2132__full.npz": "9bcdeb2317129d41ce2bab448c2ffdc2da3e4d38e8c3fd9baa8f974d4a09e12e",
+    "evaluation/uav0000239_11136_s__f0__s2132__full.receipt.json": "532403475253f57c8f71ad8f4ae7d8ad572b4f4f62df3248b6068759ac009d1c",
+    "evaluation/uav0000239_11136_s__f0__s2133__full.npz": "0dccae41902cc5c0f04401e509a5f4faf311cd1fac34d2f0c10f0e932a2c212a",
+    "evaluation/uav0000239_11136_s__f0__s2133__full.receipt.json": "d99343f27bf6f054d78868e9befe766b0964ed4473c4acc68c56d22a9ade9aa7",
+    "evaluation/uav0000239_11136_s__f0__s2132__half.npz": "99b66c54cfd5a7af61b35b305fe52208c56f04ea5cee7780c108b41df7fa066a",
+    "evaluation/uav0000239_11136_s__f0__s2132__half.receipt.json": "28d05d678508e3868076b5e28d0383ad60debe4e95b743fc7f9aa154fb88166e",
+    "evaluation/uav0000239_11136_s__f0__s2133__half.npz": "ec898cb3d84099acc92e12f67ca50ee367d5aa6ea2f79c5e75fb537a324b4989",
+    "evaluation/uav0000239_11136_s__f0__s2133__half.receipt.json": "30b023e719953465fcebe4ff06682025ad173a421de5b810310da892dfb1b0fc",
+    "evaluation/uav0000303_01250_s__f-1__s0__native.npz": "bcc880ac380fe8caad46dda1f88c4d87860361216aa41df94b8ac6afbd189e4c",
+    "evaluation/uav0000303_01250_s__f-1__s0__native.receipt.json": "6c1ff018e6a29608ff6eb99206032574575a07e421eefffdaaacd00903f399a1",
+    "evaluation/uav0000303_01250_s__f0__s2132__full.npz": "07094479f18db09b7f16b32c170437817142d9d9c0e91cb878d53d44edad83cd",
+    "evaluation/uav0000303_01250_s__f0__s2132__full.receipt.json": "bd76d312e6bed00432a55ed06e45346b7aacb926768bc2985d40a57acf5e5714",
+    "evaluation/uav0000303_01250_s__f0__s2133__full.npz": "09d1577def9b53db91ab5c22279f7358989323e1a64d8acb7671bf3ab0ee89a5",
+    "evaluation/uav0000303_01250_s__f0__s2133__full.receipt.json": "deadc764094094f30a526e16b5c7a6dcbc00948d442d788810ef0cbe0a054e05",
+    "evaluation/uav0000303_01250_s__f0__s2132__half.npz": "211de8947162a888edbf9f84c05c38b0bbf5cc3456ba153e689e7481822ac24e",
+    "evaluation/uav0000303_01250_s__f0__s2132__half.receipt.json": "4aa63d8460495e63548c32fecdf21095580ed07010a18632b64d0efe9646a785",
+    "evaluation/uav0000303_01250_s__f0__s2133__half.npz": "f5c74f0b4e9134009dc776210d2f370e8e90e0564d1fcf5787360811751e1aad",
+    "evaluation/uav0000303_01250_s__f0__s2133__half.receipt.json": "9b9a445a75477700d9033122be0d945c73df200c916b9381fb99d8ae32143d5b",
+    "evaluation/uav0000304_00253_s__f-1__s0__native.npz": "d17bd595a373b461376c6f5076dceb18e7e017d21bc3dd39ee17083c2eab7621",
+    "evaluation/uav0000304_00253_s__f-1__s0__native.receipt.json": "5932a5fe7b87568099af58c29493252add3e92c1019dbd138457010c3368b25e",
+    "evaluation/uav0000304_00253_s__f1__s2132__full.npz": "0ebab01abf4abdb14605fdad502c7ddbef49e62d855ea09f6877059711497232",
+    "evaluation/uav0000304_00253_s__f1__s2132__full.receipt.json": "23234786ade27495f3edd30ae1e480d46762671f4da80bb424dad2c69500b2cc",
+    "evaluation/uav0000304_00253_s__f1__s2133__full.npz": "0a3d20da32bb26627710a0475c435f1439325b1be2ec637be875189a5e7aeedb",
+    "evaluation/uav0000304_00253_s__f1__s2133__full.receipt.json": "255ed76e7b66447b3c0b8ca6b0b66ea141c37f2cb5f3da091f374ff0a0db3f70",
+    "evaluation/uav0000304_00253_s__f1__s2132__half.npz": "7db6b8bbf0a11dcf1e3b187929f3284114b534853db63e6acca3ecb364f0a32a",
+    "evaluation/uav0000304_00253_s__f1__s2132__half.receipt.json": "855858c26e888bab4a5340bfa6bafc6ef599d71460519b8c9c4ac649af84ed48",
+    "evaluation/uav0000304_00253_s__f1__s2133__half.npz": "a2767dd75313eea4593b895c2791453684ecc38c0f40cf15a65a6562722194bf",
+    "evaluation/uav0000304_00253_s__f1__s2133__half.receipt.json": "d2cf5e3e89a10eb69cb744dce120fe9ed54c106a7184e697d92e4366f3604515",
+    "evaluation/uav0000307_04531_s__f-1__s0__native.npz": "7aa60a432127ae8ff9d34a1c548637223edeb2b1a014cab0c1877b23d60419c7",
+    "evaluation/uav0000307_04531_s__f-1__s0__native.receipt.json": "fe9b691dae5eadf84ac736a3bcf01e48652d96f9cb0ae1e221530b9716f1da5b",
+    "evaluation/uav0000307_04531_s__f0__s2132__full.npz": "b6f9e4f5fc5dd29fd1475e1e1511a2693a71b634604ae04acd8cb0739b58a5f7",
+    "evaluation/uav0000307_04531_s__f0__s2132__full.receipt.json": "e0184d233cff676aa3ca90fb59697c104a61744b030ff6798aae26fd1d896c05",
+    "evaluation/uav0000307_04531_s__f0__s2133__full.npz": "0b48adde08feba70c81fb9843c19238a475aa42ce51c43527e8e8b32490cfcf7",
+    "evaluation/uav0000307_04531_s__f0__s2133__full.receipt.json": "dca3164554fb552b88ac9a7496f52579619e8a70772345626e669ca0298d1cc3",
+    "evaluation/uav0000307_04531_s__f0__s2132__half.npz": "fbe32ee25fb9e214a272db01988c686ad474b7a1ef7f363e07310a350803405b",
+    "evaluation/uav0000307_04531_s__f0__s2132__half.receipt.json": "121c888dd11c690ab4c30d294bdb8e922da59426486fbd3b6ab67a962cbb733b",
+    "evaluation/uav0000307_04531_s__f0__s2133__half.npz": "a3eddc7f293e8babefbb6e9d9ed42be6ff39f2397e280ad43e7014a47572e227",
+    "evaluation/uav0000307_04531_s__f0__s2133__half.receipt.json": "27e37695b8068796ecc856a21ba867d8d6ba11d84ca172f67fb0d812c8ca9e00",
+    "evaluation/uav0000308_04600_s__f-1__s0__native.npz": "4720b5aaf6f5d9bb2009febb09bd71dca6ef7a684d9d5f78344ee76793f23449",
+    "evaluation/uav0000308_04600_s__f-1__s0__native.receipt.json": "41dc203660981c695f219d475eab9d68b066cda6a3221ed7f66778928fba147b",
+    "evaluation/uav0000308_04600_s__f1__s2132__full.npz": "a4677b76ffe115a6d20d003d2e4be04ef08ddf6d647c67713c09361c35d275e3",
+    "evaluation/uav0000308_04600_s__f1__s2132__full.receipt.json": "32de8fea8efb87e2a2c6253566e3f39ecf785215a6ca96f26decb5f3b100e1f7",
+    "evaluation/uav0000308_04600_s__f1__s2133__full.npz": "a737d6e50b2c2106d8fccfad13d46a2c607bfcc6b147fae8c4580800dceef54a",
+    "evaluation/uav0000308_04600_s__f1__s2133__full.receipt.json": "686c61a97530889b61ab6f7c9981ec169a4e2b36fde22574834795c351feca6a",
+    "evaluation/uav0000308_04600_s__f1__s2132__half.npz": "cef5eb498a2459ca1e6a93161ecbf52dbbeb119ca73c38026d3ca5a704afbbd2",
+    "evaluation/uav0000308_04600_s__f1__s2132__half.receipt.json": "3780eeea16566d4e6c484d50048aa0236d24160ce7ef7d5e0d20ea017dffae62",
+    "evaluation/uav0000308_04600_s__f1__s2133__half.npz": "c86bccd7dc245a14986e2c08801d7e36a605566b3b20320af3909d7c1b703d40",
+    "evaluation/uav0000308_04600_s__f1__s2133__half.receipt.json": "3dec9993fbc20cae157a052aee1ca2f4e52c1a924cb7d31527eaec1416214cf2",
+    "evaluation/uav0000329_00276_s__f-1__s0__native.npz": "507bcb6bc728c13a9db396e6aafc429f317d7cc6f570fc486fe177400afea786",
+    "evaluation/uav0000329_00276_s__f-1__s0__native.receipt.json": "f58852496cb8b1b626c8ea4350cbb96f133d140ded5d452f55baaafc62d33404",
+    "evaluation/uav0000329_00276_s__f1__s2132__full.npz": "5ffe204f6d3938b6804318e28c5f09f8ed4f4a77f8bfb58209ff5cda3d0ac307",
+    "evaluation/uav0000329_00276_s__f1__s2132__full.receipt.json": "f7c966fb7ee6dbaa5dbee1402eca696c476d608894a4743e0e53bb9273a3f4d0",
+    "evaluation/uav0000329_00276_s__f1__s2133__full.npz": "f8d50c66bb8a970bae13389fd91069d98fb49509ce7132c89c288eca1c3194d7",
+    "evaluation/uav0000329_00276_s__f1__s2133__full.receipt.json": "ea8ee1015ce72ed3bb279bd732779b2fa2a0fe7915ad9c8f1600d3d698b3bf96",
+    "evaluation/uav0000329_00276_s__f1__s2132__half.npz": "7535784fa260e1c29812c84dcf69ddb7aadff4f45c5418e9991512ebb8dc915a",
+    "evaluation/uav0000329_00276_s__f1__s2132__half.receipt.json": "742de691b158cf8e1955200c4ccf3c00a3e22597cf25b6a4703d81b1a1548616",
+    "evaluation/uav0000329_00276_s__f1__s2133__half.npz": "6c7df0ff5b9bfe0864b0e2c17180e8d18698138ecdefb8d9434bcd74669e14e7",
+    "evaluation/uav0000329_00276_s__f1__s2133__half.receipt.json": "2cafa905aad30bb471d60750bd41b359bd5cc22ba276e7177e42d145ae404ea7",
+    "evaluation/uav0000331_02691_s__f-1__s0__native.npz": "f5c0279a02e4de28ba6824ebaaf56f88b050d4a3f324e877dd48c78d4d100d09",
+    "evaluation/uav0000331_02691_s__f-1__s0__native.receipt.json": "be029d2efb2a796038d7e575a43d7d7353b24341c12aae94eefaf0e722c1538b",
+    "evaluation/uav0000331_02691_s__f1__s2132__full.npz": "a733bae0025413d2f01504cef403e207ac6650ab7ab3a5a2b3ed701545484078",
+    "evaluation/uav0000331_02691_s__f1__s2132__full.receipt.json": "dc10060a9cf6fb2a09baa6068cac37bc9d7cf3cd3ec585d436b588f84d0946e3",
+    "evaluation/uav0000331_02691_s__f1__s2133__full.npz": "affaa896811f2f5439de2635d2774f067235500e81a97ee587f1fb7aaa8aed2a",
+    "evaluation/uav0000331_02691_s__f1__s2133__full.receipt.json": "dcee091e31ff517a4d18e4b1d9ac25d7541eb371798e4581e7693dad550a730d",
+    "evaluation/uav0000331_02691_s__f1__s2132__half.npz": "590a10544a3af1ea0daca91500e32aefdac5d7cc243096ed1b73f6c79056ec46",
+    "evaluation/uav0000331_02691_s__f1__s2132__half.receipt.json": "a2498d1bae0751c395c485b40ccc9019b8f6cf7834bb8cf813df27782fbba3e2",
+    "evaluation/uav0000331_02691_s__f1__s2133__half.npz": "c23384403e4982fb9abea2755294af3a41832f6621a984c99175bf715f2bc390",
+    "evaluation/uav0000331_02691_s__f1__s2133__half.receipt.json": "d83df3e9b8af630d1155f7cf1441a0232f4759de6c2d2daed6c889ab1e1bd282",
+    "evaluation/uav0000342_01518_s__f-1__s0__native.npz": "2cc9080928b1924f707e2118cd0a104e86f8b706f37724304b9ade82e2187a64",
+    "evaluation/uav0000342_01518_s__f-1__s0__native.receipt.json": "bbf4ee23fb156a7d890931ba43e816f0ca8f05789d9504d0c5e0beae68f86f0c",
+    "evaluation/uav0000342_01518_s__f1__s2132__full.npz": "7cd834b7b8487c07c2c46fcd32ca7303f9f8af860818afcfe68c7ede3724b63d",
+    "evaluation/uav0000342_01518_s__f1__s2132__full.receipt.json": "2f7987436040e7424192e6d94db1714a8b0e25401bde1a25b2c64fed0c9549fa",
+    "evaluation/uav0000342_01518_s__f1__s2133__full.npz": "2ed94de38e114add1f8bf2510dd00f0e30f79a9231411451f25b7a6549fbcb38",
+    "evaluation/uav0000342_01518_s__f1__s2133__full.receipt.json": "d94b0139d7964487993440f2217abc386267482a4309c0ec0bb97bf3b71c2823",
+    "evaluation/uav0000342_01518_s__f1__s2132__half.npz": "0c26a9be4c17474e0e55b0a28db0d0581eb77b66ed3498262723c2ce76ed79fe",
+    "evaluation/uav0000342_01518_s__f1__s2132__half.receipt.json": "85f613918bb16382ae9bbac9123fdff0051325569c98eb641df4ba897e536107",
+    "evaluation/uav0000342_01518_s__f1__s2133__half.npz": "208e9b23a4501d905c933650927a4076f31b73d946c83c1449cdcd48e620351e",
+    "evaluation/uav0000342_01518_s__f1__s2133__half.receipt.json": "2d164e17b4d572063c11c96406611e442128b90b14fc8bf90e0465d29085a8ec",
+    "evaluation/uav0000348_02415_s__f-1__s0__native.npz": "5396cfa8f5a14286a7934b0d046cd164ca66207883f7fc0f99c3f3da43c91ee6",
+    "evaluation/uav0000348_02415_s__f-1__s0__native.receipt.json": "d17436b01fe420c5431cf70d18d51995221cd7540840d00777d47ac1057809cd",
+    "evaluation/uav0000348_02415_s__f0__s2132__full.npz": "c89d00524293faf75375fe1ef37188fe2dc149dd3782b0d112066f2e567f1f30",
+    "evaluation/uav0000348_02415_s__f0__s2132__full.receipt.json": "0d8b3d5034ceafbfdf6d494ad3cc294378fc2304b9c4d677e2dec1754537bb06",
+    "evaluation/uav0000348_02415_s__f0__s2133__full.npz": "64f47810d856f0b8126971361c178572ac8c45119e30dee2913d8810cb55ca2f",
+    "evaluation/uav0000348_02415_s__f0__s2133__full.receipt.json": "24a2beabf126f3617e8e1eeea99efc8708b01be66cd2811954a0b97460a4051f",
+    "evaluation/uav0000348_02415_s__f0__s2132__half.npz": "a2c6404585e6406a56a5fc37ea89e6ed4ecfe27a21af4661d8ae51e4f5f207ec",
+    "evaluation/uav0000348_02415_s__f0__s2132__half.receipt.json": "478f1b75df7a2e52a2ef93d4c16a98e387f87a18019e4bbfcc63c56a98636718",
+    "evaluation/uav0000348_02415_s__f0__s2133__half.npz": "864c80e70733a6c38e6395c4044a8d45ef5669bc0703eda4ed6c1d59f686b1d3",
+    "evaluation/uav0000348_02415_s__f0__s2133__half.receipt.json": "ded0a0fb858a685b8a96fecbbb41195d02906738a620543af367c8aada4db889",
+    "evaluation/uav0000349_02668_s__f-1__s0__native.npz": "2622fbbf33c2d710571ce106cbfa9323d16fe2fd0be367cce42640849bb62275",
+    "evaluation/uav0000349_02668_s__f-1__s0__native.receipt.json": "9deb6160295f7426cdf9a1965a79fbe817837a572695d113b62135426b44f935",
+    "evaluation/uav0000349_02668_s__f1__s2132__full.npz": "072932671dec1ea7aa77c495b3b427583ed52037b14df9ca2c09e1c58e5f2090",
+    "evaluation/uav0000349_02668_s__f1__s2132__full.receipt.json": "689290caae0c81f713bf559f5161ac659aa12fe496eb439f8d521543e362b765",
+    "evaluation/uav0000349_02668_s__f1__s2133__full.npz": "c5815de60f11ed5bb9f8f945aa359f10f4e0ab3c7aa4a0b9a036a4dcdf10191d",
+    "evaluation/uav0000349_02668_s__f1__s2133__full.receipt.json": "dd74854887a7d0b3209e80bedcd5ef0948ab6c47db3fdaa332405ffbc6983034",
+    "evaluation/uav0000349_02668_s__f1__s2132__half.npz": "3ccd5ba259bd407b60e22edba5c70419c16085319d8f1917dafe7cd944e6b6bb",
+    "evaluation/uav0000349_02668_s__f1__s2132__half.receipt.json": "d59d0ab9c0e5dd664cc48dd981faf5764732531a5e76440d142ba21e8abd1574",
+    "evaluation/uav0000349_02668_s__f1__s2133__half.npz": "12752ab19eb51ddc046936a06867db557fe05d6bf7036f55557e23a4d2b16a61",
+    "evaluation/uav0000349_02668_s__f1__s2133__half.receipt.json": "43c14c574c7be100d552ac36c4b328c68c35820532cdcef0503d02624de3d870",
+    "source_receipt.json": "0e6b8e08f1fd92fcb9de4cb41374ca24d2e1c91d3a9bdbe0dfcd1a84e0464ea1"
+  },
+  "fingerprint": "5971935f0f322bdff771029b10d82aed77158aadcbd4c9ee65abc0605d6d1f6b"
+}
+
+===== manifest.json =====
+{
+  "schema": "stage230_frozen_post_strength_v1",
+  "cohort": "dev",
+  "entries": [
+    {
+      "sequence": "uav0000003_00000_s",
+      "group": "uav0000003",
+      "cohort": "recent_development",
+      "tracked_frames": 144,
+      "sample_frames": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34,
+        38,
+        41,
+        44,
+        47,
+        50,
+        53,
+        56,
+        59,
+        62,
+        65,
+        68,
+        71,
+        74,
+        77,
+        80,
+        83,
+        86,
+        89,
+        92,
+        95,
+        98,
+        101,
+        104,
+        107,
+        111,
+        114,
+        117,
+        120,
+        123,
+        126,
+        129,
+        132,
+        135,
+        138,
+        141,
+        144
+      ],
+      "truth_sha256": "2eead9a3d1d5af9ad0df56de2ae50203cfab52a043533c7784ef26c9cd07aa2f",
+      "frames_sha256": "84cdc167097570bd5f9755b13501f0a7a89f0a9ba606cadd4689063179937ab1"
+    },
+    {
+      "sequence": "uav0000016_00000_s",
+      "group": "uav0000016",
+      "cohort": "recent_development",
+      "tracked_frames": 638,
+      "sample_frames": [
+        1,
+        15,
+        28,
+        42,
+        55,
+        69,
+        82,
+        96,
+        109,
+        123,
+        137,
+        150,
+        164,
+        177,
+        191,
+        204,
+        218,
+        231,
+        245,
+        259,
+        272,
+        286,
+        299,
+        313,
+        326,
+        340,
+        353,
+        367,
+        380,
+        394,
+        408,
+        421,
+        435,
+        448,
+        462,
+        475,
+        489,
+        502,
+        516,
+        530,
+        543,
+        557,
+        570,
+        584,
+        597,
+        611,
+        624,
+        638
+      ],
+      "truth_sha256": "206d8563f206056d880826aeef3ad5acdd6fac71c9c176e4f547ff3216ad0652",
+      "frames_sha256": "591c07fba405858abd97ca68912feea8113667f6adeacacfb5e1b7418a588127"
+    },
+    {
+      "sequence": "uav0000070_01344_s",
+      "group": "uav0000070",
+      "cohort": "recent_development",
+      "tracked_frames": 192,
+      "sample_frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        34,
+        38,
+        42,
+        46,
+        50,
+        54,
+        58,
+        62,
+        66,
+        70,
+        74,
+        78,
+        82,
+        86,
+        90,
+        94,
+        99,
+        103,
+        107,
+        111,
+        115,
+        119,
+        123,
+        127,
+        131,
+        135,
+        139,
+        143,
+        147,
+        151,
+        155,
+        159,
+        164,
+        168,
+        172,
+        176,
+        180,
+        184,
+        188,
+        192
+      ],
+      "truth_sha256": "7c4f8e892bd3ee634307384625e70ea2c03010d50944f1820fd3934211cfc7c7",
+      "frames_sha256": "672f1acdc5b24cebef44be06c9b1c1f7b559874c9be02c20b76affc6152770cb"
+    },
+    {
+      "sequence": "uav0000076_00241_s",
+      "group": "uav0000076",
+      "cohort": "recent_development",
+      "tracked_frames": 1559,
+      "sample_frames": [
+        1,
+        34,
+        67,
+        100,
+        134,
+        167,
+        200,
+        233,
+        266,
+        299,
+        332,
+        366,
+        399,
+        432,
+        465,
+        498,
+        531,
+        565,
+        598,
+        631,
+        664,
+        697,
+        730,
+        763,
+        797,
+        830,
+        863,
+        896,
+        929,
+        962,
+        995,
+        1029,
+        1062,
+        1095,
+        1128,
+        1161,
+        1194,
+        1228,
+        1261,
+        1294,
+        1327,
+        1360,
+        1393,
+        1426,
+        1460,
+        1493,
+        1526,
+        1559
+      ],
+      "truth_sha256": "0936e868e852c0d8f92d1215ec7eb96c4102a252b54a278e958be6362df1e890",
+      "frames_sha256": "cf3979ac4bad5b1facd75ab026797f49f8303c27bc5a1deb4087e4dad198703f"
+    },
+    {
+      "sequence": "uav0000080_01680_s",
+      "group": "uav0000080",
+      "cohort": "recent_development",
+      "tracked_frames": 1200,
+      "sample_frames": [
+        1,
+        27,
+        52,
+        78,
+        103,
+        129,
+        154,
+        180,
+        205,
+        231,
+        256,
+        282,
+        307,
+        333,
+        358,
+        384,
+        409,
+        435,
+        460,
+        486,
+        511,
+        537,
+        562,
+        588,
+        613,
+        639,
+        664,
+        690,
+        715,
+        741,
+        766,
+        792,
+        817,
+        843,
+        868,
+        894,
+        919,
+        945,
+        970,
+        996,
+        1021,
+        1047,
+        1072,
+        1098,
+        1123,
+        1149,
+        1174,
+        1200
+      ],
+      "truth_sha256": "4bb76554af06b47671548131620a218e959090ca595c8ae03ea8dbb3762e0a50",
+      "frames_sha256": "a147e8a1c31db6fd0a0f48b85ce16c735ec801d12e3d818eb72b9e2d5a34d9b2"
+    },
+    {
+      "sequence": "uav0000085_00000_s",
+      "group": "uav0000085",
+      "cohort": "recent_development",
+      "tracked_frames": 1644,
+      "sample_frames": [
+        1,
+        36,
+        71,
+        106,
+        141,
+        176,
+        211,
+        246,
+        281,
+        316,
+        351,
+        386,
+        420,
+        455,
+        490,
+        525,
+        560,
+        595,
+        630,
+        665,
+        700,
+        735,
+        770,
+        805,
+        840,
+        875,
+        910,
+        945,
+        980,
+        1015,
+        1050,
+        1085,
+        1120,
+        1155,
+        1190,
+        1225,
+        1259,
+        1294,
+        1329,
+        1364,
+        1399,
+        1434,
+        1469,
+        1504,
+        1539,
+        1574,
+        1609,
+        1644
+      ],
+      "truth_sha256": "2c0d02be91567ce4bd7190c9200c41217cbe834b0a1975973376d05b08f6bacd",
+      "frames_sha256": "817f6ebd8e1ac1b26f4fc7153c956e19cb1c4dd735afdc60ba6bde6d98703958"
+    },
+    {
+      "sequence": "uav0000089_00920_s",
+      "group": "uav0000089",
+      "cohort": "recent_development",
+      "tracked_frames": 1380,
+      "sample_frames": [
+        1,
+        30,
+        60,
+        89,
+        118,
+        148,
+        177,
+        206,
+        236,
+        265,
+        294,
+        324,
+        353,
+        382,
+        412,
+        441,
+        470,
+        500,
+        529,
+        558,
+        588,
+        617,
+        646,
+        676,
+        705,
+        735,
+        764,
+        793,
+        823,
+        852,
+        881,
+        911,
+        940,
+        969,
+        999,
+        1028,
+        1057,
+        1087,
+        1116,
+        1145,
+        1175,
+        1204,
+        1233,
+        1263,
+        1292,
+        1321,
+        1351,
+        1380
+      ],
+      "truth_sha256": "e417c854d0cc25f01f38e66f4754fac202eca6b68618bf47f21f2a32e68d7879",
+      "frames_sha256": "456b2783b97bbfc8013932b941e107c137888c434650a6b4d53d09b26ab9f64d"
+    },
+    {
+      "sequence": "uav0000090_01104_s",
+      "group": "uav0000090",
+      "cohort": "additional_development",
+      "tracked_frames": 736,
+      "sample_frames": [
+        1,
+        17,
+        32,
+        48,
+        64,
+        79,
+        95,
+        110,
+        126,
+        142,
+        157,
+        173,
+        189,
+        204,
+        220,
+        236,
+        251,
+        267,
+        282,
+        298,
+        314,
+        329,
+        345,
+        361,
+        376,
+        392,
+        408,
+        423,
+        439,
+        455,
+        470,
+        486,
+        501,
+        517,
+        533,
+        548,
+        564,
+        580,
+        595,
+        611,
+        627,
+        642,
+        658,
+        673,
+        689,
+        705,
+        720,
+        736
+      ],
+      "truth_sha256": "3caf77f6f9646614d1814e14be90eb1e49efcba67c3df84743bb47883f6ac9ed",
+      "frames_sha256": "8db3722e6073b83a7dbeb7b2e4722dd132e9b34032e639ea3f517657e34d0950"
+    },
+    {
+      "sequence": "uav0000091_00460_s",
+      "group": "uav0000091",
+      "cohort": "recent_development",
+      "tracked_frames": 230,
+      "sample_frames": [
+        1,
+        6,
+        11,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        98,
+        103,
+        108,
+        113,
+        118,
+        123,
+        128,
+        133,
+        137,
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        176,
+        181,
+        186,
+        191,
+        196,
+        201,
+        206,
+        211,
+        215,
+        220,
+        225,
+        230
+      ],
+      "truth_sha256": "a64c91aa1cedde5edbe379b10445b6ca46c8634f2ab02f77fc33553e30443ff9",
+      "frames_sha256": "00f7da98e2e807c630034765c31c3fa6f3acba108ffd24893e5c3ba782fa128b"
+    },
+    {
+      "sequence": "uav0000107_01763_s",
+      "group": "uav0000107",
+      "cohort": "additional_development",
+      "tracked_frames": 304,
+      "sample_frames": [
+        1,
+        7,
+        14,
+        20,
+        27,
+        33,
+        40,
+        46,
+        53,
+        59,
+        65,
+        72,
+        78,
+        85,
+        91,
+        98,
+        104,
+        111,
+        117,
+        123,
+        130,
+        136,
+        143,
+        149,
+        156,
+        162,
+        169,
+        175,
+        182,
+        188,
+        194,
+        201,
+        207,
+        214,
+        220,
+        227,
+        233,
+        240,
+        246,
+        252,
+        259,
+        265,
+        272,
+        278,
+        285,
+        291,
+        298,
+        304
+      ],
+      "truth_sha256": "4ed2fbe14ca9d7164434abe3baff04db3250a6372f6c1e83c1c11f33db73e774",
+      "frames_sha256": "69e21b9b0bae38c9d7a73739ea23698504db4ef93d5ed33d3029eb3b50910f2c"
+    },
+    {
+      "sequence": "uav0000126_07915_s",
+      "group": "uav0000126",
+      "cohort": "recent_development",
+      "tracked_frames": 629,
+      "sample_frames": [
+        1,
+        14,
+        28,
+        41,
+        54,
+        68,
+        81,
+        95,
+        108,
+        121,
+        135,
+        148,
+        161,
+        175,
+        188,
+        201,
+        215,
+        228,
+        242,
+        255,
+        268,
+        282,
+        295,
+        308,
+        322,
+        335,
+        348,
+        362,
+        375,
+        388,
+        402,
+        415,
+        429,
+        442,
+        455,
+        469,
+        482,
+        495,
+        509,
+        522,
+        535,
+        549,
+        562,
+        576,
+        589,
+        602,
+        616,
+        629
+      ],
+      "truth_sha256": "637a14c7bd1b423c3410fe53c356f056974535c1181af95e5770b044d9ff42d7",
+      "frames_sha256": "d11d23c9f7961841fade045e4f3bf4eed66bebcadae83da03df2c3aa6da365af"
+    },
+    {
+      "sequence": "uav0000147_00000_s",
+      "group": "uav0000147",
+      "cohort": "recent_development",
+      "tracked_frames": 2220,
+      "sample_frames": [
+        1,
+        48,
+        95,
+        143,
+        190,
+        237,
+        284,
+        331,
+        379,
+        426,
+        473,
+        520,
+        568,
+        615,
+        662,
+        709,
+        756,
+        804,
+        851,
+        898,
+        945,
+        992,
+        1040,
+        1087,
+        1134,
+        1181,
+        1229,
+        1276,
+        1323,
+        1370,
+        1417,
+        1465,
+        1512,
+        1559,
+        1606,
+        1653,
+        1701,
+        1748,
+        1795,
+        1842,
+        1890,
+        1937,
+        1984,
+        2031,
+        2078,
+        2126,
+        2173,
+        2220
+      ],
+      "truth_sha256": "b5be5ceada31bb00b590051de4a01c1fa8051e9f41628b3fb7b222f57de774cd",
+      "frames_sha256": "ffd7e1d4fae2890c4e1654304e51c64dae763e26607e96712eec7f23303ef23d"
+    },
+    {
+      "sequence": "uav0000148_00840_s",
+      "group": "uav0000148",
+      "cohort": "additional_development",
+      "tracked_frames": 806,
+      "sample_frames": [
+        1,
+        18,
+        35,
+        52,
+        70,
+        87,
+        104,
+        121,
+        138,
+        155,
+        172,
+        189,
+        207,
+        224,
+        241,
+        258,
+        275,
+        292,
+        309,
+        326,
+        344,
+        361,
+        378,
+        395,
+        412,
+        429,
+        446,
+        463,
+        481,
+        498,
+        515,
+        532,
+        549,
+        566,
+        583,
+        600,
+        618,
+        635,
+        652,
+        669,
+        686,
+        703,
+        720,
+        737,
+        755,
+        772,
+        789,
+        806
+      ],
+      "truth_sha256": "8a5a3fbef97ae77ed6ad03e618c6faeae5b1c2595a927daef2f6aab7e4f90cc1",
+      "frames_sha256": "cce151728f8c8d4a75cebdf3238e8dad010bc00b0a7abeab465442b220ece219"
+    },
+    {
+      "sequence": "uav0000149_00317_s",
+      "group": "uav0000149",
+      "cohort": "additional_development",
+      "tracked_frames": 2340,
+      "sample_frames": [
+        1,
+        51,
+        101,
+        150,
+        200,
+        250,
+        300,
+        349,
+        399,
+        449,
+        499,
+        548,
+        598,
+        648,
+        698,
+        747,
+        797,
+        847,
+        897,
+        947,
+        996,
+        1046,
+        1096,
+        1146,
+        1195,
+        1245,
+        1295,
+        1345,
+        1394,
+        1444,
+        1494,
+        1544,
+        1594,
+        1643,
+        1693,
+        1743,
+        1793,
+        1842,
+        1892,
+        1942,
+        1992,
+        2041,
+        2091,
+        2141,
+        2191,
+        2240,
+        2290,
+        2340
+      ],
+      "truth_sha256": "ac9c4cb7cc1a8828081b947e804a2211fe889c5ac41c6c1d677dac3154fa6cc0",
+      "frames_sha256": "6c233aaa3d5a75e73d0cb5e8236ab42c70c954edee3266d41a7c20f31be526b8"
+    },
+    {
+      "sequence": "uav0000169_00000_s",
+      "group": "uav0000169",
+      "cohort": "recent_development",
+      "tracked_frames": 1112,
+      "sample_frames": [
+        1,
+        25,
+        48,
+        72,
+        96,
+        119,
+        143,
+        166,
+        190,
+        214,
+        237,
+        261,
+        285,
+        308,
+        332,
+        356,
+        379,
+        403,
+        426,
+        450,
+        474,
+        497,
+        521,
+        545,
+        568,
+        592,
+        616,
+        639,
+        663,
+        687,
+        710,
+        734,
+        757,
+        781,
+        805,
+        828,
+        852,
+        876,
+        899,
+        923,
+        947,
+        970,
+        994,
+        1017,
+        1041,
+        1065,
+        1088,
+        1112
+      ],
+      "truth_sha256": "4ac808ae857baac2499ee3016840928c43b94b52882a44864f5724cb368bf6d0",
+      "frames_sha256": "ab0fb5a204cf854718ea38cc4675840107e5c85f570696568c0cebd369afa176"
+    },
+    {
+      "sequence": "uav0000170_00000_s",
+      "group": "uav0000170",
+      "cohort": "recent_development",
+      "tracked_frames": 1410,
+      "sample_frames": [
+        1,
+        31,
+        61,
+        91,
+        121,
+        151,
+        181,
+        211,
+        241,
+        271,
+        301,
+        331,
+        361,
+        391,
+        421,
+        451,
+        481,
+        511,
+        541,
+        571,
+        601,
+        631,
+        661,
+        691,
+        720,
+        750,
+        780,
+        810,
+        840,
+        870,
+        900,
+        930,
+        960,
+        990,
+        1020,
+        1050,
+        1080,
+        1110,
+        1140,
+        1170,
+        1200,
+        1230,
+        1260,
+        1290,
+        1320,
+        1350,
+        1380,
+        1410
+      ],
+      "truth_sha256": "7dc120839339777d05cd44eed4e3ab403d8ed92291761c30a78f9c5616a2bde5",
+      "frames_sha256": "cd1c707b575cda346158e4e8ca5b58eaa424aba06c932ae2a277034056dfc2fd"
+    },
+    {
+      "sequence": "uav0000173_00781_s",
+      "group": "uav0000173",
+      "cohort": "additional_development",
+      "tracked_frames": 1909,
+      "sample_frames": [
+        1,
+        42,
+        82,
+        123,
+        163,
+        204,
+        245,
+        285,
+        326,
+        366,
+        407,
+        448,
+        488,
+        529,
+        569,
+        610,
+        651,
+        691,
+        732,
+        772,
+        813,
+        854,
+        894,
+        935,
+        975,
+        1016,
+        1056,
+        1097,
+        1138,
+        1178,
+        1219,
+        1259,
+        1300,
+        1341,
+        1381,
+        1422,
+        1462,
+        1503,
+        1544,
+        1584,
+        1625,
+        1665,
+        1706,
+        1747,
+        1787,
+        1828,
+        1868,
+        1909
+      ],
+      "truth_sha256": "77c5f8e6b643615a524a67c4214ab785cd10d484bece9f9b9333831ecf5b2a68",
+      "frames_sha256": "f54ba5e60a63d44233746c32d99bd96a3189dadd27f300c15774516340a311ce"
+    },
+    {
+      "sequence": "uav0000174_00000_s",
+      "group": "uav0000174",
+      "cohort": "recent_development",
+      "tracked_frames": 2175,
+      "sample_frames": [
+        1,
+        47,
+        94,
+        140,
+        186,
+        232,
+        279,
+        325,
+        371,
+        417,
+        464,
+        510,
+        556,
+        602,
+        649,
+        695,
+        741,
+        787,
+        834,
+        880,
+        926,
+        972,
+        1019,
+        1065,
+        1111,
+        1157,
+        1204,
+        1250,
+        1296,
+        1342,
+        1389,
+        1435,
+        1481,
+        1527,
+        1574,
+        1620,
+        1666,
+        1712,
+        1759,
+        1805,
+        1851,
+        1897,
+        1944,
+        1990,
+        2036,
+        2082,
+        2129,
+        2175
+      ],
+      "truth_sha256": "806581afe5fb8a900d9e51f23e0af76e9b92c42b13517471af2e296b72ae77f9",
+      "frames_sha256": "df5044ebf827b8b9b5d8f389d5fa62c2a5014bb3d08b6dc9f6ee66b199ebdfa7"
+    },
+    {
+      "sequence": "uav0000176_00000_s",
+      "group": "uav0000176",
+      "cohort": "recent_development",
+      "tracked_frames": 775,
+      "sample_frames": [
+        1,
+        17,
+        34,
+        50,
+        67,
+        83,
+        100,
+        116,
+        133,
+        149,
+        166,
+        182,
+        199,
+        215,
+        232,
+        248,
+        264,
+        281,
+        297,
+        314,
+        330,
+        347,
+        363,
+        380,
+        396,
+        413,
+        429,
+        446,
+        462,
+        479,
+        495,
+        512,
+        528,
+        544,
+        561,
+        577,
+        594,
+        610,
+        627,
+        643,
+        660,
+        676,
+        693,
+        709,
+        726,
+        742,
+        759,
+        775
+      ],
+      "truth_sha256": "e623100c71197e7ca81ddbf1cd4e6f5db8e386797174fef9cc8e3c31a86346fb",
+      "frames_sha256": "47046df9b88d4c49f1aa51b943c0d54997c1b44a17e2a6bddee79975818ae68e"
+    },
+    {
+      "sequence": "uav0000199_00000_s",
+      "group": "uav0000199",
+      "cohort": "additional_development",
+      "tracked_frames": 1607,
+      "sample_frames": [
+        1,
+        35,
+        69,
+        104,
+        138,
+        172,
+        206,
+        240,
+        274,
+        309,
+        343,
+        377,
+        411,
+        445,
+        479,
+        514,
+        548,
+        582,
+        616,
+        650,
+        684,
+        719,
+        753,
+        787,
+        821,
+        855,
+        889,
+        924,
+        958,
+        992,
+        1026,
+        1060,
+        1094,
+        1129,
+        1163,
+        1197,
+        1231,
+        1265,
+        1299,
+        1334,
+        1368,
+        1402,
+        1436,
+        1470,
+        1504,
+        1539,
+        1573,
+        1607
+      ],
+      "truth_sha256": "66d44da866f9b9ae433909f4cf8266f90c39a35fbdef1d9b588243610a8a1c4a",
+      "frames_sha256": "95899623c5375e9b616e5ca257d5f25a688f7f17ab986d9bb6d16b51213fddf7"
+    },
+    {
+      "sequence": "uav0000200_00000_s",
+      "group": "uav0000200",
+      "cohort": "recent_development",
+      "tracked_frames": 570,
+      "sample_frames": [
+        1,
+        13,
+        25,
+        37,
+        49,
+        62,
+        74,
+        86,
+        98,
+        110,
+        122,
+        134,
+        146,
+        158,
+        170,
+        183,
+        195,
+        207,
+        219,
+        231,
+        243,
+        255,
+        267,
+        279,
+        292,
+        304,
+        316,
+        328,
+        340,
+        352,
+        364,
+        376,
+        388,
+        401,
+        413,
+        425,
+        437,
+        449,
+        461,
+        473,
+        485,
+        497,
+        509,
+        522,
+        534,
+        546,
+        558,
+        570
+      ],
+      "truth_sha256": "a796dcd83beb6498c9436a2b2710592ad4d585c73d629268db0ddf22d0e1c09d",
+      "frames_sha256": "7c60957383838cd550d7de05c4a8139a59666c1d8190225399076d86b7e358e6"
+    },
+    {
+      "sequence": "uav0000204_00000_s",
+      "group": "uav0000204",
+      "cohort": "recent_development",
+      "tracked_frames": 921,
+      "sample_frames": [
+        1,
+        21,
+        40,
+        60,
+        79,
+        99,
+        118,
+        138,
+        158,
+        177,
+        197,
+        216,
+        236,
+        255,
+        275,
+        295,
+        314,
+        334,
+        353,
+        373,
+        392,
+        412,
+        432,
+        451,
+        471,
+        490,
+        510,
+        530,
+        549,
+        569,
+        588,
+        608,
+        627,
+        647,
+        667,
+        686,
+        706,
+        725,
+        745,
+        764,
+        784,
+        804,
+        823,
+        843,
+        862,
+        882,
+        901,
+        921
+      ],
+      "truth_sha256": "075aa18af5e68a0f357982e542441466b67462224df7c32b056165f5e93ca962",
+      "frames_sha256": "5e519bbec1a217d35a2f842b8fec86be4348aefef826d70de695409075b1ed8a"
+    },
+    {
+      "sequence": "uav0000205_00000_s",
+      "group": "uav0000205",
+      "cohort": "additional_development",
+      "tracked_frames": 1175,
+      "sample_frames": [
+        1,
+        26,
+        51,
+        76,
+        101,
+        126,
+        151,
+        176,
+        201,
+        226,
+        251,
+        276,
+        301,
+        326,
+        351,
+        376,
+        401,
+        426,
+        451,
+        476,
+        501,
+        526,
+        551,
+        576,
+        600,
+        625,
+        650,
+        675,
+        700,
+        725,
+        750,
+        775,
+        800,
+        825,
+        850,
+        875,
+        900,
+        925,
+        950,
+        975,
+        1000,
+        1025,
+        1050,
+        1075,
+        1100,
+        1125,
+        1150,
+        1175
+      ],
+      "truth_sha256": "e6738bdc4e50a937b1bd4bd5aa30b67abbbb0444b71123d347b3c150944984c0",
+      "frames_sha256": "0d26ff66a3e6280fb404fcfacb5e6cbec56698bcb19ee8523ff0fead68ef9b47"
+    },
+    {
+      "sequence": "uav0000226_05370_s",
+      "group": "uav0000226",
+      "cohort": "recent_development",
+      "tracked_frames": 1860,
+      "sample_frames": [
+        1,
+        41,
+        80,
+        120,
+        159,
+        199,
+        238,
+        278,
+        317,
+        357,
+        397,
+        436,
+        476,
+        515,
+        555,
+        594,
+        634,
+        673,
+        713,
+        753,
+        792,
+        832,
+        871,
+        911,
+        950,
+        990,
+        1029,
+        1069,
+        1108,
+        1148,
+        1188,
+        1227,
+        1267,
+        1306,
+        1346,
+        1385,
+        1425,
+        1464,
+        1504,
+        1544,
+        1583,
+        1623,
+        1662,
+        1702,
+        1741,
+        1781,
+        1820,
+        1860
+      ],
+      "truth_sha256": "d87a04d6fe12b2028788b7646dae05efad2166eb389b7872262e75b2ec522e2c",
+      "frames_sha256": "8be77d36217e3bf61c0f0d278ea389d76f2eb23be3f29a92df8caf9ef8d83fd5"
+    },
+    {
+      "sequence": "uav0000235_00001_s",
+      "group": "uav0000235",
+      "cohort": "recent_development",
+      "tracked_frames": 1007,
+      "sample_frames": [
+        1,
+        22,
+        44,
+        65,
+        87,
+        108,
+        129,
+        151,
+        172,
+        194,
+        215,
+        236,
+        258,
+        279,
+        301,
+        322,
+        343,
+        365,
+        386,
+        408,
+        429,
+        450,
+        472,
+        493,
+        515,
+        536,
+        558,
+        579,
+        600,
+        622,
+        643,
+        665,
+        686,
+        707,
+        729,
+        750,
+        772,
+        793,
+        814,
+        836,
+        857,
+        879,
+        900,
+        921,
+        943,
+        964,
+        986,
+        1007
+      ],
+      "truth_sha256": "2b9270a55c504a1ce6f0dd5de8707da1bf66408e102f2da611a7266e16ff0eb1",
+      "frames_sha256": "84aecd9beb3d71c3fb529533652e171b5e9994d556251d3b1a728afca1770858"
+    },
+    {
+      "sequence": "uav0000236_00001_s",
+      "group": "uav0000236",
+      "cohort": "additional_development",
+      "tracked_frames": 575,
+      "sample_frames": [
+        1,
+        13,
+        25,
+        38,
+        50,
+        62,
+        74,
+        86,
+        99,
+        111,
+        123,
+        135,
+        148,
+        160,
+        172,
+        184,
+        196,
+        209,
+        221,
+        233,
+        245,
+        257,
+        270,
+        282,
+        294,
+        306,
+        319,
+        331,
+        343,
+        355,
+        367,
+        380,
+        392,
+        404,
+        416,
+        428,
+        441,
+        453,
+        465,
+        477,
+        490,
+        502,
+        514,
+        526,
+        538,
+        551,
+        563,
+        575
+      ],
+      "truth_sha256": "0701ec8cd0cfe41be28d7b26bcd24f3c66cb64c50a9bce66b191ae639f68df6d",
+      "frames_sha256": "31e2937b3938ab1dea01aecdc550ceadf020fad5bf586058a641a095a7937fb9"
+    },
+    {
+      "sequence": "uav0000237_00001_s",
+      "group": "uav0000237",
+      "cohort": "recent_development",
+      "tracked_frames": 598,
+      "sample_frames": [
+        1,
+        14,
+        26,
+        39,
+        52,
+        65,
+        77,
+        90,
+        103,
+        115,
+        128,
+        141,
+        153,
+        166,
+        179,
+        192,
+        204,
+        217,
+        230,
+        242,
+        255,
+        268,
+        280,
+        293,
+        306,
+        319,
+        331,
+        344,
+        357,
+        369,
+        382,
+        395,
+        407,
+        420,
+        433,
+        446,
+        458,
+        471,
+        484,
+        496,
+        509,
+        522,
+        534,
+        547,
+        560,
+        573,
+        585,
+        598
+      ],
+      "truth_sha256": "074de8de46cdee08dc187cf5bbac9dc9e423d605d988e4cdcfbd867baef0d4fa",
+      "frames_sha256": "2e93f93f7a774ac5c8c58b97d6cb6fdaf0271475bc2587e8595d78aee80aaf34"
+    },
+    {
+      "sequence": "uav0000238_00001_s",
+      "group": "uav0000238",
+      "cohort": "recent_development",
+      "tracked_frames": 1199,
+      "sample_frames": [
+        1,
+        26,
+        52,
+        77,
+        103,
+        128,
+        154,
+        179,
+        205,
+        230,
+        256,
+        281,
+        307,
+        332,
+        358,
+        383,
+        409,
+        434,
+        460,
+        485,
+        511,
+        536,
+        562,
+        587,
+        613,
+        638,
+        664,
+        689,
+        715,
+        740,
+        766,
+        791,
+        817,
+        842,
+        868,
+        893,
+        919,
+        944,
+        970,
+        995,
+        1021,
+        1046,
+        1072,
+        1097,
+        1123,
+        1148,
+        1174,
+        1199
+      ],
+      "truth_sha256": "3a37c916db3c511627224886258737a8fbc43c3607591e2a8ba147ee3bc728d5",
+      "frames_sha256": "ecf2bd1789825e3c0fc48c93e074c6f2b164ebbd0617106f3c57e9e2ef00904b"
+    },
+    {
+      "sequence": "uav0000239_11136_s",
+      "group": "uav0000239",
+      "cohort": "recent_development",
+      "tracked_frames": 960,
+      "sample_frames": [
+        1,
+        21,
+        42,
+        62,
+        83,
+        103,
+        123,
+        144,
+        164,
+        185,
+        205,
+        225,
+        246,
+        266,
+        287,
+        307,
+        327,
+        348,
+        368,
+        389,
+        409,
+        429,
+        450,
+        470,
+        491,
+        511,
+        532,
+        552,
+        572,
+        593,
+        613,
+        634,
+        654,
+        674,
+        695,
+        715,
+        736,
+        756,
+        776,
+        797,
+        817,
+        838,
+        858,
+        878,
+        899,
+        919,
+        940,
+        960
+      ],
+      "truth_sha256": "dbd84149a80febab50ee9bc9a1c11985e60efb086b5661df32711aad3b22a485",
+      "frames_sha256": "0fdfc52efc96ee7b35ac899281788644468dcbb1dfa1cbe67420c277354b937a"
+    },
+    {
+      "sequence": "uav0000303_01250_s",
+      "group": "uav0000303",
+      "cohort": "additional_development",
+      "tracked_frames": 1627,
+      "sample_frames": [
+        1,
+        36,
+        70,
+        105,
+        139,
+        174,
+        209,
+        243,
+        278,
+        312,
+        347,
+        382,
+        416,
+        451,
+        485,
+        520,
+        555,
+        589,
+        624,
+        658,
+        693,
+        728,
+        762,
+        797,
+        831,
+        866,
+        900,
+        935,
+        970,
+        1004,
+        1039,
+        1073,
+        1108,
+        1143,
+        1177,
+        1212,
+        1246,
+        1281,
+        1316,
+        1350,
+        1385,
+        1419,
+        1454,
+        1489,
+        1523,
+        1558,
+        1592,
+        1627
+      ],
+      "truth_sha256": "e452b94ba4873dc8157f8562ca5bb3f09c19d45ae981b29a5c19a97781ff6d9b",
+      "frames_sha256": "acec60cdebfe5d828e2fb640230dd1fc119d9ca23919399256e4ea4b9a9d1746"
+    },
+    {
+      "sequence": "uav0000304_00253_s",
+      "group": "uav0000304",
+      "cohort": "recent_development",
+      "tracked_frames": 1725,
+      "sample_frames": [
+        1,
+        38,
+        74,
+        111,
+        148,
+        184,
+        221,
+        258,
+        294,
+        331,
+        368,
+        404,
+        441,
+        478,
+        515,
+        551,
+        588,
+        625,
+        661,
+        698,
+        735,
+        771,
+        808,
+        845,
+        881,
+        918,
+        955,
+        991,
+        1028,
+        1065,
+        1101,
+        1138,
+        1175,
+        1211,
+        1248,
+        1285,
+        1322,
+        1358,
+        1395,
+        1432,
+        1468,
+        1505,
+        1542,
+        1578,
+        1615,
+        1652,
+        1688,
+        1725
+      ],
+      "truth_sha256": "bad5b99d9cd1fe0baf41e8360f53baa003647b28a3fc779fe2e121238ce91c5f",
+      "frames_sha256": "a2e1f2b789f213173a648e237677cc38c7e8fca3900c77938d1cad5dce8fc765"
+    },
+    {
+      "sequence": "uav0000307_04531_s",
+      "group": "uav0000307",
+      "cohort": "recent_development",
+      "tracked_frames": 759,
+      "sample_frames": [
+        1,
+        17,
+        33,
+        49,
+        66,
+        82,
+        98,
+        114,
+        130,
+        146,
+        162,
+        178,
+        195,
+        211,
+        227,
+        243,
+        259,
+        275,
+        291,
+        307,
+        324,
+        340,
+        356,
+        372,
+        388,
+        404,
+        420,
+        436,
+        453,
+        469,
+        485,
+        501,
+        517,
+        533,
+        549,
+        565,
+        582,
+        598,
+        614,
+        630,
+        646,
+        662,
+        678,
+        694,
+        711,
+        727,
+        743,
+        759
+      ],
+      "truth_sha256": "29e75c410713c5f821942019246cf784c8fbac17c376df119ef1717af9790589",
+      "frames_sha256": "a1aad93bbcfde13736e32e8daf383120739c29cabfb7e19ac9e8162aa555fc1d"
+    },
+    {
+      "sequence": "uav0000308_04600_s",
+      "group": "uav0000308",
+      "cohort": "recent_development",
+      "tracked_frames": 460,
+      "sample_frames": [
+        1,
+        11,
+        21,
+        30,
+        40,
+        50,
+        60,
+        69,
+        79,
+        89,
+        99,
+        108,
+        118,
+        128,
+        138,
+        147,
+        157,
+        167,
+        177,
+        187,
+        196,
+        206,
+        216,
+        226,
+        235,
+        245,
+        255,
+        265,
+        274,
+        284,
+        294,
+        304,
+        314,
+        323,
+        333,
+        343,
+        353,
+        362,
+        372,
+        382,
+        392,
+        401,
+        411,
+        421,
+        431,
+        440,
+        450,
+        460
+      ],
+      "truth_sha256": "9110261ce14e51fc83e103e5027c8285324f86e1f6f7eb2b4900c80d6a3ad195",
+      "frames_sha256": "ee04e6f2556722e60807dad5d794b265780894c826d0cc6c715f28363d5c7c1c"
+    },
+    {
+      "sequence": "uav0000329_00276_s",
+      "group": "uav0000329",
+      "cohort": "recent_development",
+      "tracked_frames": 598,
+      "sample_frames": [
+        1,
+        14,
+        26,
+        39,
+        52,
+        65,
+        77,
+        90,
+        103,
+        115,
+        128,
+        141,
+        153,
+        166,
+        179,
+        192,
+        204,
+        217,
+        230,
+        242,
+        255,
+        268,
+        280,
+        293,
+        306,
+        319,
+        331,
+        344,
+        357,
+        369,
+        382,
+        395,
+        407,
+        420,
+        433,
+        446,
+        458,
+        471,
+        484,
+        496,
+        509,
+        522,
+        534,
+        547,
+        560,
+        573,
+        585,
+        598
+      ],
+      "truth_sha256": "90f6f2a8414f93d93946a74093b2c147d74c29282ceac09bdf1d4e0d537a239e",
+      "frames_sha256": "69f5b9040396af499fe4a11a39a32192a721356654405f84e0bb74bd58aff10e"
+    },
+    {
+      "sequence": "uav0000331_02691_s",
+      "group": "uav0000331",
+      "cohort": "additional_development",
+      "tracked_frames": 391,
+      "sample_frames": [
+        1,
+        9,
+        18,
+        26,
+        34,
+        42,
+        51,
+        59,
+        67,
+        76,
+        84,
+        92,
+        101,
+        109,
+        117,
+        125,
+        134,
+        142,
+        150,
+        159,
+        167,
+        175,
+        184,
+        192,
+        200,
+        208,
+        217,
+        225,
+        233,
+        242,
+        250,
+        258,
+        267,
+        275,
+        283,
+        291,
+        300,
+        308,
+        316,
+        325,
+        333,
+        341,
+        350,
+        358,
+        366,
+        374,
+        383,
+        391
+      ],
+      "truth_sha256": "3040fedc37adafa082a714bc49817b61d8a5a145e4d1538efd40afef5945331a",
+      "frames_sha256": "02459560b08c6820c8514a3e4c55aa9cf6f1a92bf0ffeb5c3b7b4231385c20a6"
+    },
+    {
+      "sequence": "uav0000342_01518_s",
+      "group": "uav0000342",
+      "cohort": "recent_development",
+      "tracked_frames": 1886,
+      "sample_frames": [
+        1,
+        41,
+        81,
+        121,
+        161,
+        202,
+        242,
+        282,
+        322,
+        362,
+        402,
+        442,
+        482,
+        522,
+        562,
+        603,
+        643,
+        683,
+        723,
+        763,
+        803,
+        843,
+        883,
+        923,
+        964,
+        1004,
+        1044,
+        1084,
+        1124,
+        1164,
+        1204,
+        1244,
+        1284,
+        1325,
+        1365,
+        1405,
+        1445,
+        1485,
+        1525,
+        1565,
+        1605,
+        1645,
+        1685,
+        1726,
+        1766,
+        1806,
+        1846,
+        1886
+      ],
+      "truth_sha256": "ec69de88a85d41e4771ed7e995020fd405ef1b4d7d1000ce0af304d1359359fb",
+      "frames_sha256": "5dc9aabd4ad8987f720aff9b548c7fdf6836e9c8f6aa94c525369db345a0a78e"
+    },
+    {
+      "sequence": "uav0000348_02415_s",
+      "group": "uav0000348",
+      "cohort": "recent_development",
+      "tracked_frames": 644,
+      "sample_frames": [
+        1,
+        15,
+        28,
+        42,
+        56,
+        69,
+        83,
+        97,
+        110,
+        124,
+        138,
+        151,
+        165,
+        179,
+        193,
+        206,
+        220,
+        234,
+        247,
+        261,
+        275,
+        288,
+        302,
+        316,
+        329,
+        343,
+        357,
+        370,
+        384,
+        398,
+        411,
+        425,
+        439,
+        452,
+        466,
+        480,
+        494,
+        507,
+        521,
+        535,
+        548,
+        562,
+        576,
+        589,
+        603,
+        617,
+        630,
+        644
+      ],
+      "truth_sha256": "5de33d2a7497d15cd923210042f19fb6bb53d34b4421853cd59e7b71eb16cf7a",
+      "frames_sha256": "b9b53d01fb51c60a8582868efa195578966eeef2d04bbd5eaa77d7c4c6bd90f0"
+    },
+    {
+      "sequence": "uav0000349_02668_s",
+      "group": "uav0000349",
+      "cohort": "recent_development",
+      "tracked_frames": 552,
+      "sample_frames": [
+        1,
+        13,
+        24,
+        36,
+        48,
+        60,
+        71,
+        83,
+        95,
+        107,
+        118,
+        130,
+        142,
+        153,
+        165,
+        177,
+        189,
+        200,
+        212,
+        224,
+        235,
+        247,
+        259,
+        271,
+        282,
+        294,
+        306,
+        318,
+        329,
+        341,
+        353,
+        364,
+        376,
+        388,
+        400,
+        411,
+        423,
+        435,
+        446,
+        458,
+        470,
+        482,
+        493,
+        505,
+        517,
+        529,
+        540,
+        552
+      ],
+      "truth_sha256": "3aaac8ebf307aead01163f1f43ce1979fc8fea2921793dc5249822b7bf1a6fd0",
+      "frames_sha256": "c959d2e7fb1f25174718937633d1744bb7cb79f1e24e3d3a5a4e753bbe18c25e"
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        "uav0000003",
+        "uav0000076",
+        "uav0000080",
+        "uav0000089",
+        "uav0000090",
+        "uav0000091",
+        "uav0000126",
+        "uav0000147",
+        "uav0000169",
+        "uav0000170",
+        "uav0000173",
+        "uav0000199",
+        "uav0000235",
+        "uav0000304",
+        "uav0000308",
+        "uav0000329",
+        "uav0000331",
+        "uav0000342",
+        "uav0000349"
+      ],
+      "held": [
+        "uav0000016",
+        "uav0000070",
+        "uav0000085",
+        "uav0000107",
+        "uav0000148",
+        "uav0000149",
+        "uav0000174",
+        "uav0000176",
+        "uav0000200",
+        "uav0000204",
+        "uav0000205",
+        "uav0000226",
+        "uav0000236",
+        "uav0000237",
+        "uav0000238",
+        "uav0000239",
+        "uav0000303",
+        "uav0000307",
+        "uav0000348"
+      ]
+    },
+    {
+      "fold": 1,
+      "fit": [
+        "uav0000016",
+        "uav0000070",
+        "uav0000085",
+        "uav0000107",
+        "uav0000148",
+        "uav0000149",
+        "uav0000174",
+        "uav0000176",
+        "uav0000200",
+        "uav0000204",
+        "uav0000205",
+        "uav0000226",
+        "uav0000236",
+        "uav0000237",
+        "uav0000238",
+        "uav0000239",
+        "uav0000303",
+        "uav0000307",
+        "uav0000348"
+      ],
+      "held": [
+        "uav0000003",
+        "uav0000076",
+        "uav0000080",
+        "uav0000089",
+        "uav0000090",
+        "uav0000091",
+        "uav0000126",
+        "uav0000147",
+        "uav0000169",
+        "uav0000170",
+        "uav0000173",
+        "uav0000199",
+        "uav0000235",
+        "uav0000304",
+        "uav0000308",
+        "uav0000329",
+        "uav0000331",
+        "uav0000342",
+        "uav0000349"
+      ]
+    }
+  ],
+  "runtime": {
+    "tracker": {
+      "parameter": "deit_distilled",
+      "checkpoint_sha256": "88447c7724704edaf03488f519d3e300385fef05c2f1fac02fe22f7941cf334e",
+      "config": {
+        "MODEL": {
+          "PRETRAIN_FILE": "deit_tiny_distilled_patch16_224.pth",
+          "EXTRA_MERGER": false,
+          "RETURN_INTER": false,
+          "RETURN_STAGES": [],
+          "BACKBONE": {
+            "TYPE": "deit_tiny_distilled_patch16",
+            "STRIDE": 16,
+            "MID_PE": false,
+            "SEP_SEG": false,
+            "CAT_MODE": "direct",
+            "MERGE_LAYER": 0,
+            "ADD_CLS_TOKEN": false,
+            "CLS_TOKEN_USE_MODE": "ignore",
+            "CE_LOC": [],
+            "CE_KEEP_RATIO": [],
+            "CE_TEMPLATE_RANGE": "ALL"
+          },
+          "HEAD": {
+            "TYPE": "CENTER",
+            "NUM_CHANNELS": 256
+          }
+        },
+        "TRAIN": {
+          "LR": 0.0004,
+          "WEIGHT_DECAY": 0.0001,
+          "EPOCH": 300,
+          "LR_DROP_EPOCH": 240,
+          "BATCH_SIZE": 32,
+          "NUM_WORKER": 4,
+          "OPTIMIZER": "ADAMW",
+          "BACKBONE_MULTIPLIER": 0.1,
+          "GIOU_WEIGHT": 2.0,
+          "L1_WEIGHT": 5.0,
+          "FREEZE_LAYERS": [
+            0
+          ],
+          "PRINT_INTERVAL": 50,
+          "VAL_EPOCH_INTERVAL": 999,
+          "GRAD_CLIP_NORM": 0.1,
+          "AMP": false,
+          "CE_START_EPOCH": 20,
+          "CE_WARM_EPOCH": 80,
+          "DROP_PATH_RATE": 0.1,
+          "SCHEDULER": {
+            "TYPE": "step",
+            "DECAY_RATE": 0.1
+          }
+        },
+        "DATA": {
+          "SAMPLER_MODE": "causal",
+          "MEAN": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "STD": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "MAX_SAMPLE_INTERVAL": 200,
+          "TRAIN": {
+            "DATASETS_NAME": [
+              "LASOT",
+              "GOT10K_vottrain",
+              "COCO17",
+              "TRACKINGNET"
+            ],
+            "DATASETS_RATIO": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "SAMPLE_PER_EPOCH": 60000
+          },
+          "VAL": {
+            "DATASETS_NAME": [
+              "GOT10K_votval"
+            ],
+            "DATASETS_RATIO": [
+              1
+            ],
+            "SAMPLE_PER_EPOCH": 10000
+          },
+          "SEARCH": {
+            "SIZE": 256,
+            "FACTOR": 4.0,
+            "CENTER_JITTER": 3,
+            "SCALE_JITTER": 0.25,
+            "NUMBER": 1
+          },
+          "TEMPLATE": {
+            "NUMBER": 1,
+            "SIZE": 128,
+            "FACTOR": 2.0,
+            "CENTER_JITTER": 0,
+            "SCALE_JITTER": 0
+          }
+        },
+        "TEST": {
+          "TEMPLATE_FACTOR": 2.0,
+          "TEMPLATE_SIZE": 128,
+          "SEARCH_FACTOR": 4.0,
+          "SEARCH_SIZE": 256,
+          "EPOCH": 297
+        }
+      },
+      "torch": "2.7.1+cu118",
+      "cuda": "11.8",
+      "device": "NVIDIA L20",
+      "lens_z": 64,
+      "lens_x": 256,
+      "embed_dim": 192
+    },
+    "opencv": "5.0.0",
+    "numpy": "1.26.4",
+    "gpu_uuid": "75aa7472-dbcf-3dfa-c22b-a1b755c44605",
+    "model_state_sha256": "13af4170053b1e6f4b371c872fce2036cd5c225dffd0831093ddd790eb11e70f"
+  },
+  "runtime_binding": {
+    "source_runtime": {
+      "tracker": {
+        "parameter": "deit_distilled",
+        "checkpoint_sha256": "88447c7724704edaf03488f519d3e300385fef05c2f1fac02fe22f7941cf334e",
+        "config": {
+          "MODEL": {
+            "PRETRAIN_FILE": "deit_tiny_distilled_patch16_224.pth",
+            "EXTRA_MERGER": false,
+            "RETURN_INTER": false,
+            "RETURN_STAGES": [],
+            "BACKBONE": {
+              "TYPE": "deit_tiny_distilled_patch16",
+              "STRIDE": 16,
+              "MID_PE": false,
+              "SEP_SEG": false,
+              "CAT_MODE": "direct",
+              "MERGE_LAYER": 0,
+              "ADD_CLS_TOKEN": false,
+              "CLS_TOKEN_USE_MODE": "ignore",
+              "CE_LOC": [],
+              "CE_KEEP_RATIO": [],
+              "CE_TEMPLATE_RANGE": "ALL"
+            },
+            "HEAD": {
+              "TYPE": "CENTER",
+              "NUM_CHANNELS": 256
+            }
+          },
+          "TRAIN": {
+            "LR": 0.0004,
+            "WEIGHT_DECAY": 0.0001,
+            "EPOCH": 300,
+            "LR_DROP_EPOCH": 240,
+            "BATCH_SIZE": 32,
+            "NUM_WORKER": 4,
+            "OPTIMIZER": "ADAMW",
+            "BACKBONE_MULTIPLIER": 0.1,
+            "GIOU_WEIGHT": 2.0,
+            "L1_WEIGHT": 5.0,
+            "FREEZE_LAYERS": [
+              0
+            ],
+            "PRINT_INTERVAL": 50,
+            "VAL_EPOCH_INTERVAL": 999,
+            "GRAD_CLIP_NORM": 0.1,
+            "AMP": false,
+            "CE_START_EPOCH": 20,
+            "CE_WARM_EPOCH": 80,
+            "DROP_PATH_RATE": 0.1,
+            "SCHEDULER": {
+              "TYPE": "step",
+              "DECAY_RATE": 0.1
+            }
+          },
+          "DATA": {
+            "SAMPLER_MODE": "causal",
+            "MEAN": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "STD": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "MAX_SAMPLE_INTERVAL": 200,
+            "TRAIN": {
+              "DATASETS_NAME": [
+                "LASOT",
+                "GOT10K_vottrain",
+                "COCO17",
+                "TRACKINGNET"
+              ],
+              "DATASETS_RATIO": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "SAMPLE_PER_EPOCH": 60000
+            },
+            "VAL": {
+              "DATASETS_NAME": [
+                "GOT10K_votval"
+              ],
+              "DATASETS_RATIO": [
+                1
+              ],
+              "SAMPLE_PER_EPOCH": 10000
+            },
+            "SEARCH": {
+              "SIZE": 256,
+              "FACTOR": 4.0,
+              "CENTER_JITTER": 3,
+              "SCALE_JITTER": 0.25,
+              "NUMBER": 1
+            },
+            "TEMPLATE": {
+              "NUMBER": 1,
+              "SIZE": 128,
+              "FACTOR": 2.0,
+              "CENTER_JITTER": 0,
+              "SCALE_JITTER": 0
+            }
+          },
+          "TEST": {
+            "TEMPLATE_FACTOR": 2.0,
+            "TEMPLATE_SIZE": 128,
+            "SEARCH_FACTOR": 4.0,
+            "SEARCH_SIZE": 256,
+            "EPOCH": 297
+          }
+        },
+        "torch": "2.7.1+cu118",
+        "cuda": "11.8",
+        "device": "NVIDIA L20",
+        "lens_z": 64,
+        "lens_x": 256,
+        "embed_dim": 192
+      },
+      "opencv": "5.0.0",
+      "numpy": "1.26.4",
+      "gpu_uuid": "75aa7472-dbcf-3dfa-c22b-a1b755c44605",
+      "model_state_sha256": "13af4170053b1e6f4b371c872fce2036cd5c225dffd0831093ddd790eb11e70f"
+    },
+    "bound_runtime": {
+      "tracker": {
+        "parameter": "deit_distilled",
+        "checkpoint_sha256": "88447c7724704edaf03488f519d3e300385fef05c2f1fac02fe22f7941cf334e",
+        "config": {
+          "MODEL": {
+            "PRETRAIN_FILE": "deit_tiny_distilled_patch16_224.pth",
+            "EXTRA_MERGER": false,
+            "RETURN_INTER": false,
+            "RETURN_STAGES": [],
+            "BACKBONE": {
+              "TYPE": "deit_tiny_distilled_patch16",
+              "STRIDE": 16,
+              "MID_PE": false,
+              "SEP_SEG": false,
+              "CAT_MODE": "direct",
+              "MERGE_LAYER": 0,
+              "ADD_CLS_TOKEN": false,
+              "CLS_TOKEN_USE_MODE": "ignore",
+              "CE_LOC": [],
+              "CE_KEEP_RATIO": [],
+              "CE_TEMPLATE_RANGE": "ALL"
+            },
+            "HEAD": {
+              "TYPE": "CENTER",
+              "NUM_CHANNELS": 256
+            }
+          },
+          "TRAIN": {
+            "LR": 0.0004,
+            "WEIGHT_DECAY": 0.0001,
+            "EPOCH": 300,
+            "LR_DROP_EPOCH": 240,
+            "BATCH_SIZE": 32,
+            "NUM_WORKER": 4,
+            "OPTIMIZER": "ADAMW",
+            "BACKBONE_MULTIPLIER": 0.1,
+            "GIOU_WEIGHT": 2.0,
+            "L1_WEIGHT": 5.0,
+            "FREEZE_LAYERS": [
+              0
+            ],
+            "PRINT_INTERVAL": 50,
+            "VAL_EPOCH_INTERVAL": 999,
+            "GRAD_CLIP_NORM": 0.1,
+            "AMP": false,
+            "CE_START_EPOCH": 20,
+            "CE_WARM_EPOCH": 80,
+            "DROP_PATH_RATE": 0.1,
+            "SCHEDULER": {
+              "TYPE": "step",
+              "DECAY_RATE": 0.1
+            }
+          },
+          "DATA": {
+            "SAMPLER_MODE": "causal",
+            "MEAN": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "STD": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "MAX_SAMPLE_INTERVAL": 200,
+            "TRAIN": {
+              "DATASETS_NAME": [
+                "LASOT",
+                "GOT10K_vottrain",
+                "COCO17",
+                "TRACKINGNET"
+              ],
+              "DATASETS_RATIO": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "SAMPLE_PER_EPOCH": 60000
+            },
+            "VAL": {
+              "DATASETS_NAME": [
+                "GOT10K_votval"
+              ],
+              "DATASETS_RATIO": [
+                1
+              ],
+              "SAMPLE_PER_EPOCH": 10000
+            },
+            "SEARCH": {
+              "SIZE": 256,
+              "FACTOR": 4.0,
+              "CENTER_JITTER": 3,
+              "SCALE_JITTER": 0.25,
+              "NUMBER": 1
+            },
+            "TEMPLATE": {
+              "NUMBER": 1,
+              "SIZE": 128,
+              "FACTOR": 2.0,
+              "CENTER_JITTER": 0,
+              "SCALE_JITTER": 0
+            }
+          },
+          "TEST": {
+            "TEMPLATE_FACTOR": 2.0,
+            "TEMPLATE_SIZE": 128,
+            "SEARCH_FACTOR": 4.0,
+            "SEARCH_SIZE": 256,
+            "EPOCH": 297
+          }
+        },
+        "torch": "2.7.1+cu118",
+        "cuda": "11.8",
+        "device": "NVIDIA L20",
+        "lens_z": 64,
+        "lens_x": 256,
+        "embed_dim": 192
+      },
+      "opencv": "5.0.0",
+      "numpy": "1.26.4",
+      "gpu_uuid": "75aa7472-dbcf-3dfa-c22b-a1b755c44605",
+      "model_state_sha256": "13af4170053b1e6f4b371c872fce2036cd5c225dffd0831093ddd790eb11e70f"
+    },
+    "declared_differences": [],
+    "reference_policy": "fresh native/mm and exact historical non-timing endpoint gates"
+  },
+  "source226": "ca1d79fabfee39b08e718767ede95b8b85da10fad73aad09a5d9183f6ec044b3",
+  "historical_source": "ca1d79fabfee39b08e718767ede95b8b85da10fad73aad09a5d9183f6ec044b3",
+  "source_paths": {
+    "76": "/home/u25600003160604/workspace/paper/output/stage76/matched_four_candidate_horizon_v1",
+    "89": "/home/u25600003160604/workspace/paper/output/stage89/conflict_sampled_write_support_v1",
+    "93": "/home/u25600003160604/workspace/paper/output/stage93/appearance_closed_loop_v1",
+    "121": "/home/u25600003160604/workspace/paper/output/stage121/alternate_search_state_v1",
+    "170": "/home/u25600003160604/workspace/paper/output/stage170/full_video_cooldown_v1",
+    "188": "/home/u25600003160604/workspace/paper/output/stage188/temporal_support_v1",
+    "191": "/home/u25600003160604/workspace/paper/output/stage191/grid_writeback_v1"
+  },
+  "dataset": null,
+  "code_sha256": {
+    "tools/stage194_module_ablation.py": "2287cd073391f9d443a7ce2331b7a42c77464f60be329b57b95f273c211323a6",
+    "tools/stage194_module_common.py": "d23d31dd0fdde83d8946c9c54823eba7e22283fc2836488467ab1fef43dfd480",
+    "tools/stage194_module_model.py": "3f1001695d8c61f193f4a0712de57c7197b882c0856a2bd38b997cf2ce88551b",
+    "tools/experiment_progress.py": "7ff4cc0eaa5f6e9f49db20f16ee580ce7cf606236855a6573b29c3743f670568",
+    "tracking/stage18_tracking_loss.py": "f27d766f16b898c92eb9605858c05a4acbb8394d4cd7b22aa6dec7dbf8c297c6",
+    "tracking/stage18_environment.py": "12cef693ed44336e4ab949e1f789f5ca702bf5e41c0acc2ea7dc4e330d778a65",
+    "tracking/stage46_motion_runtime.py": "a910415e6351739127eec63828c089803991a099a8922a37c38c12ad6bb78a8b",
+    "tools/stage192_development_grid_rescue.py": "65424d976ff3dbc7c97c1f9017a55c2354c11be5c09afc5f2fa97893decbee8f",
+    "tracking/stage4_runtime.py": "a592ad522826471706e364b98868546238c0a97b10e5ada021c7af5c5cfffd9b",
+    "tracking/stage1_validate.py": "27d5567278a5a80735564b8abac74ed8c4c4e22d396fe7c79eec07a4f76896c3",
+    "tracking/validation_metrics.py": "40806c122a967f8205fb19144dfc947c4d2f673d0eb87204e04d52a13c662970",
+    "lib/models/sglatrack/base_backbone.py": "206fed66b3b05a0f97becf4d25e1adc820c330450be762b90cc1246deb604ead",
+    "lib/models/sglatrack/sglatrack.py": "cc3894bdf11e1530a6e2e188712e5edea0d8b88afb60687f907abc6a52f26de7",
+    "lib/models/layers/head.py": "62cb2f363ea8bce491c9e6fc528076dd1e14c7d371ad69d6efd0b4062d063326",
+    "lib/test/tracker/sglatrack.py": "95970b6daeaa5d3f49f86507a144af288eb847471fe5a31fb40d259571e60fac",
+    "lib/train/data/processing_utils.py": "a2406f133c78e8685ba197c95a5a8a8796677ff3c3f03d067cbaff737a05c2f7",
+    "tools/stage61_runtime_replay.py": "065a2e003edc9db7225512af0c8e3928093c042a5ea193d8ebdbbfbb122eeeb8",
+    "tools/stage202_regret_routing.py": "840fa832781a6e6ca8662bfad0b970be9bb563f4dc5bfa83aa77d998649e9c9c",
+    "tools/stage202_regret_common.py": "659b00477da56a3ae68166c17c4b7fbf424933e398425746f7554de6cd378821",
+    "tools/stage200_pair_common.py": "730c5f10a68bb9f0a9b98d838b02844f32dc8b2ef4fa47615f0393ba704030c6",
+    "tools/stage200_within_video.py": "c5af53c9eb6036e3de0f19b52a3525cd296a85fd8f38c1af596fb5ce4556e2f2",
+    "tools/stage201_score_baseline.py": "6126eec5c63de14b59b1f7f9bf078b0c28279a3db473d269ae0688318582cee6",
+    "tools/stage199_residual_model.py": "85d321b96e52446953da5b1b6842dcf5f35440f7215fd22f4e48bd2d4d681931",
+    "tools/stage195_router_objective_audit.py": "d34102a8d2c17922f830a33f86f250c40813dc894f7022236ee3a3bdccc212bf",
+    "tools/stage195_routing_common.py": "3177256db063fcfcbb3e0c4418e7c54808e1c99271861d1d4bd90041b52c8ebf",
+    "tools/stage199_residual_routing.py": "5a5873edd240160b1011393e1bad5bc89d363bceddd3242a8c11235efc649a75",
+    "tools/stage198_routing_calibration.py": "458792b65c7655a4fc16128dc65b2b25f795e89c5389c258080b7614d864bc00",
+    "tools/stage196_relative_loss.py": "186aa9b2432957b001936557dea654e1644271da4fa4c472892907ff7b8ed5d4",
+    "tools/stage203_loss_clipping.py": "7b84d1f2612d5cffbca3416034d7667715a595137a735232b8855b852e824440",
+    "tools/stage203_clipping_common.py": "0c569384b0cd69348c757ad33c612832a3ee2ec4095f1543efb2b965dbe453a2",
+    "tools/stage204_target_relation.py": "d86748595fde0f09290af2eb90bc04f6ae299184693a1c0ce0551070daa44287",
+    "tools/stage204_relation_common.py": "a8437cda61cd8f17492526189177efd06dafc0483e5a119f0f30a3d23530ae91",
+    "tools/stage204_relation_model.py": "77dc54898dae9496b387c49276db50ca12c10d14af285a420e8eb8ae2842b29f",
+    "tools/stage205_crossfit_shrinkage.py": "6beb7ac46b7a26d5d087dd536f0cf175027579b85366cb67c7cb000b197b3c16",
+    "tools/stage205_shrinkage_common.py": "aefb083c8bfdb53cc25333d87677e305053e7afd71ef67ed7e0e915471ce5a3f",
+    "tools/stage206_spatial_adaptation.py": "6143f756b0f89e938ba027494f371cc0f12bac0ef68659a0395d55f03e11be45",
+    "tools/stage206_spatial_model.py": "e69cb994081ef627b1c9cc0588fb9fab9dbd0c43935b0c965a1280ea875fc054",
+    "tools/stage206_spatial_common.py": "cccb75c03d282a1b69b59f64cbc2224d4c10d6448eaedfec2f9f3594ea6533f4",
+    "tools/stage207_state_training.py": "8bcdf74350d3579a76327569723c500df28cc5173ca84c84574b700f656e35d5",
+    "tools/stage207_state_common.py": "7d7e911c1c2251d29d405c4e7062187618104f042534b8924b6aa617380927e1",
+    "tools/stage208_state_interaction.py": "49b62ad6b399ad2e2a05e7dfeccc80116e0240e2e23af5efa42e3feaf5db913c",
+    "tools/stage208_factor_common.py": "d9d1870e9ba9aaa8c81965be1042c03bcb366b6712e7e0140c3c0f06ffec2fe8",
+    "tools/run_stage208_state_interaction.sh": "5f4b796c07f5cb183f59e472c9ac6fa33387e861799680fff5949934bd65616e",
+    "tools/stage209_reference_intervention.py": "7d05a1d4c3bed225ef51fcafdab2f1e6382c9a234f10f85041f2ad2bfcbd337f",
+    "tools/stage209_reference_common.py": "12e22783689419afbf0fa6051eaf49304f02316fec2c4df5311efcf1eaf8ecf2",
+    "tools/run_stage209_reference_intervention.sh": "0c0340f347947bb1f2dba40d35a58ce2ad493b7ab2c38978ebe7a2fccc51684d",
+    "tools/stage210_recovery_audit.py": "a30b2e7e1095a5571a0f71f815588a3f7f3de6c7398d7f0821092b43023d4ae4",
+    "tools/stage210_recovery_common.py": "9b43ff2398b9898bc14635400557acd38cfce25bd87ce15b45d4243fcea64f46",
+    "tools/run_stage210_recovery_audit.sh": "c07cf465549c9e600c6a5c197e01f3ca103ee95d3d3a1f7174779f273f2f7a0d",
+    "tools/stage211_geometry_audit.py": "e955d2eb85099e46c20b08694d27544d2e5ee29c489c48e8d1f54a81ad37dadb",
+    "tools/stage211_geometry_common.py": "c818a44bd161405ab9286e635d80cdba5177e13b3a97e4109c71a40b30f64075",
+    "tools/run_stage211_geometry_audit.sh": "eb2185ca741f2e1c7500328734300682ec8100d65d9f39188fab3b8f678abc20",
+    "tools/stage212_state_experiment.py": "ca9a76893a802c1d272664ef46574c2ffe9db10dac0ffe5ad8dee227f1e736e0",
+    "tools/stage212_state_common.py": "0d98ec23b652999884be24caf24a3c9d9dbf371483755a18884a228f8a608beb",
+    "tools/run_stage212_state_experiment.sh": "37ea49f6ded920eede303cb00869186cf5d6004f46cdb8bf38d74ede9162822c",
+    "tools/stage225_state_feedback.py": "fbfae096b4d2b6220221587e11e16aab8c6920485aef6140ef6a8d226d48f992",
+    "tools/stage225_state_feedback_common.py": "b653ae1925efbce4c2f68ac5f1228e4a0d3381fd7c053e7de08ab1c70669e36e",
+    "tools/run_stage225_state_feedback.sh": "c255b58953f9c7b4bdac04b376cf1f138e6b470b4214722c5a5e666168034020",
+    "tools/stage215_same_model_replay.py": "168c2037e0ac69d9accf7c1c7a91544f0b7420388536cf6f0fce9bbbf3772925",
+    "tools/stage226_adapter_placement.py": "a9e22f064aed94e76cc5df10b4b0f538e9ca1c3c0b53dcd10613a75857d487f9",
+    "tools/run_stage226_adapter_placement.sh": "0d61db7823886128a1f9c28fe3e166478bf3ed32eb53e4a45a3bbe4f02b58b92",
+    "tools/stage227_confirmation.py": "c8d65ef3ac0f9c71f2b7f4cb09c0fac3c8aaf7a12f329f79e73e3b2bcdea644b",
+    "tools/stage79_confirmation.py": "33dc9d761ed5ec6b778a402c1be5e7c5eb64ec412c797a19de53a8895591b32d",
+    "tools/stage228_deployment_cost.py": "810a56c0f42af12dbfeec0e9a14918e4b18bf9aeae0f066468f0cc5912add577",
+    "tools/stage229_uav123_transfer.py": "fcbff5da3ab1f9f369288c5473153aa52697a914ed5d8fbbbff9e72fe52850ec",
+    "tools/stage230_adapter_strength.py": "32a9e76ea4e73613959d0f38b5c7cf82cd143c9c67d57f9836572a42b81eba8e",
+    "tools/run_stage230_adapter_strength.sh": "acd051b0ba25eb9dd067888c06c1e0e1b4350facb7deabeaca2aa8e3350ca7ba"
+  },
+  "protocol_sha256": "cf14e53be2ea399d00cfbb545bc5993fe6fead53216c602899daa74cd377241b",
+  "design": {
+    "strengths": [
+      0,
+      0.5,
+      1
+    ],
+    "new_training_updates": 0,
+    "primary": "half_minus_full_auc",
+    "exploratory": false
+  },
+  "fingerprint": "5d8ecadb57dad953c2c844d8666262a0033e8d3844db809c023c155b8197b16c"
+}
+
+===== stage230_model_scope.csv =====
+model_fold,seed,position,state_sha256,source_file_sha256,training_fit_groups,training_held_groups,new_training_updates
+0,2132,post,a909d03b1ab91e9bad9e7127310af20332f78596f12b9e7f5ccdd5d7a2f855fb,33b9dac2195b7f65e404c57eb21fbf1440d03f3bf575593314cfde2775d65478,uav0000003|uav0000076|uav0000080|uav0000089|uav0000090|uav0000091|uav0000126|uav0000147|uav0000169|uav0000170|uav0000173|uav0000199|uav0000235|uav0000304|uav0000308|uav0000329|uav0000331|uav0000342|uav0000349,uav0000016|uav0000070|uav0000085|uav0000107|uav0000148|uav0000149|uav0000174|uav0000176|uav0000200|uav0000204|uav0000205|uav0000226|uav0000236|uav0000237|uav0000238|uav0000239|uav0000303|uav0000307|uav0000348,0
+0,2133,post,176898b6e12f6e1976b32abedfea016d9172aeb112e9ec16c1d542e2e66d55fc,5501c11e9dfe7d4b92cd735eb9c990d6aa9314cc38277a54f7074de7984ab1e0,uav0000003|uav0000076|uav0000080|uav0000089|uav0000090|uav0000091|uav0000126|uav0000147|uav0000169|uav0000170|uav0000173|uav0000199|uav0000235|uav0000304|uav0000308|uav0000329|uav0000331|uav0000342|uav0000349,uav0000016|uav0000070|uav0000085|uav0000107|uav0000148|uav0000149|uav0000174|uav0000176|uav0000200|uav0000204|uav0000205|uav0000226|uav0000236|uav0000237|uav0000238|uav0000239|uav0000303|uav0000307|uav0000348,0
+1,2132,post,f7c4ec0ef509cb31a5801e68d0c6830ed9b1604087e784e2eb99a897fec28e5f,e21f09d8aa06a299d935be87b3b534f742a6417600824492220d79cbcde0c062,uav0000016|uav0000070|uav0000085|uav0000107|uav0000148|uav0000149|uav0000174|uav0000176|uav0000200|uav0000204|uav0000205|uav0000226|uav0000236|uav0000237|uav0000238|uav0000239|uav0000303|uav0000307|uav0000348,uav0000003|uav0000076|uav0000080|uav0000089|uav0000090|uav0000091|uav0000126|uav0000147|uav0000169|uav0000170|uav0000173|uav0000199|uav0000235|uav0000304|uav0000308|uav0000329|uav0000331|uav0000342|uav0000349,0
+1,2133,post,9b5744491758cb7434b84dcf20159347f61e1f5ed867e9a49291a6379eaedd1a,e52388084fc070d3d1c7296533971c35a748987587057a16e74926541234db2a,uav0000016|uav0000070|uav0000085|uav0000107|uav0000148|uav0000149|uav0000174|uav0000176|uav0000200|uav0000204|uav0000205|uav0000226|uav0000236|uav0000237|uav0000238|uav0000239|uav0000303|uav0000307|uav0000348,uav0000003|uav0000076|uav0000080|uav0000089|uav0000090|uav0000091|uav0000126|uav0000147|uav0000169|uav0000170|uav0000173|uav0000199|uav0000235|uav0000304|uav0000308|uav0000329|uav0000331|uav0000342|uav0000349,0
+
+===== stage230_identity.csv =====
+sequence,model_fold,seed,alpha0_exact_native,alpha1_exact_source
+uav0000003_00000_s,1,2132,True,True
+uav0000003_00000_s,1,2133,True,True
+uav0000016_00000_s,0,2132,True,True
+uav0000016_00000_s,0,2133,True,True
+
+===== stage230_source_replay.csv =====
+sequence,arm,model_fold,seed,exact
+uav0000003_00000_s,native,-1,0,True
+uav0000003_00000_s,full,1,2132,True
+uav0000003_00000_s,full,1,2133,True
+uav0000016_00000_s,native,-1,0,True
+uav0000016_00000_s,full,0,2132,True
+uav0000016_00000_s,full,0,2133,True
+uav0000070_01344_s,native,-1,0,True
+uav0000070_01344_s,full,0,2132,True
+uav0000070_01344_s,full,0,2133,True
+uav0000076_00241_s,native,-1,0,True
+uav0000076_00241_s,full,1,2132,True
+uav0000076_00241_s,full,1,2133,True
+uav0000080_01680_s,native,-1,0,True
+uav0000080_01680_s,full,1,2132,True
+uav0000080_01680_s,full,1,2133,True
+uav0000085_00000_s,native,-1,0,True
+uav0000085_00000_s,full,0,2132,True
+uav0000085_00000_s,full,0,2133,True
+uav0000089_00920_s,native,-1,0,True
+uav0000089_00920_s,full,1,2132,True
+uav0000089_00920_s,full,1,2133,True
+uav0000090_01104_s,native,-1,0,True
+uav0000090_01104_s,full,1,2132,True
+uav0000090_01104_s,full,1,2133,True
+uav0000091_00460_s,native,-1,0,True
+uav0000091_00460_s,full,1,2132,True
+uav0000091_00460_s,full,1,2133,True
+uav0000107_01763_s,native,-1,0,True
+uav0000107_01763_s,full,0,2132,True
+uav0000107_01763_s,full,0,2133,True
+uav0000126_07915_s,native,-1,0,True
+uav0000126_07915_s,full,1,2132,True
+uav0000126_07915_s,full,1,2133,True
+uav0000147_00000_s,native,-1,0,True
+uav0000147_00000_s,full,1,2132,True
+uav0000147_00000_s,full,1,2133,True
+uav0000148_00840_s,native,-1,0,True
+uav0000148_00840_s,full,0,2132,True
+uav0000148_00840_s,full,0,2133,True
+uav0000149_00317_s,native,-1,0,True
+uav0000149_00317_s,full,0,2132,True
+uav0000149_00317_s,full,0,2133,True
+uav0000169_00000_s,native,-1,0,True
+uav0000169_00000_s,full,1,2132,True
+uav0000169_00000_s,full,1,2133,True
+uav0000170_00000_s,native,-1,0,True
+uav0000170_00000_s,full,1,2132,True
+uav0000170_00000_s,full,1,2133,True
+uav0000173_00781_s,native,-1,0,True
+uav0000173_00781_s,full,1,2132,True
+uav0000173_00781_s,full,1,2133,True
+uav0000174_00000_s,native,-1,0,True
+uav0000174_00000_s,full,0,2132,True
+uav0000174_00000_s,full,0,2133,True
+uav0000176_00000_s,native,-1,0,True
+uav0000176_00000_s,full,0,2132,True
+uav0000176_00000_s,full,0,2133,True
+uav0000199_00000_s,native,-1,0,True
+uav0000199_00000_s,full,1,2132,True
+uav0000199_00000_s,full,1,2133,True
+uav0000200_00000_s,native,-1,0,True
+uav0000200_00000_s,full,0,2132,True
+uav0000200_00000_s,full,0,2133,True
+uav0000204_00000_s,native,-1,0,True
+uav0000204_00000_s,full,0,2132,True
+uav0000204_00000_s,full,0,2133,True
+uav0000205_00000_s,native,-1,0,True
+uav0000205_00000_s,full,0,2132,True
+uav0000205_00000_s,full,0,2133,True
+uav0000226_05370_s,native,-1,0,True
+uav0000226_05370_s,full,0,2132,True
+uav0000226_05370_s,full,0,2133,True
+uav0000235_00001_s,native,-1,0,True
+uav0000235_00001_s,full,1,2132,True
+uav0000235_00001_s,full,1,2133,True
+uav0000236_00001_s,native,-1,0,True
+uav0000236_00001_s,full,0,2132,True
+uav0000236_00001_s,full,0,2133,True
+uav0000237_00001_s,native,-1,0,True
+uav0000237_00001_s,full,0,2132,True
+uav0000237_00001_s,full,0,2133,True
+uav0000238_00001_s,native,-1,0,True
+uav0000238_00001_s,full,0,2132,True
+uav0000238_00001_s,full,0,2133,True
+uav0000239_11136_s,native,-1,0,True
+uav0000239_11136_s,full,0,2132,True
+uav0000239_11136_s,full,0,2133,True
+uav0000303_01250_s,native,-1,0,True
+uav0000303_01250_s,full,0,2132,True
+uav0000303_01250_s,full,0,2133,True
+uav0000304_00253_s,native,-1,0,True
+uav0000304_00253_s,full,1,2132,True
+uav0000304_00253_s,full,1,2133,True
+uav0000307_04531_s,native,-1,0,True
+uav0000307_04531_s,full,0,2132,True
+uav0000307_04531_s,full,0,2133,True
+uav0000308_04600_s,native,-1,0,True
+uav0000308_04600_s,full,1,2132,True
+uav0000308_04600_s,full,1,2133,True
+uav0000329_00276_s,native,-1,0,True
+uav0000329_00276_s,full,1,2132,True
+uav0000329_00276_s,full,1,2133,True
+uav0000331_02691_s,native,-1,0,True
+uav0000331_02691_s,full,1,2132,True
+uav0000331_02691_s,full,1,2133,True
+uav0000342_01518_s,native,-1,0,True
+uav0000342_01518_s,full,1,2132,True
+uav0000342_01518_s,full,1,2133,True
+uav0000348_02415_s,native,-1,0,True
+uav0000348_02415_s,full,0,2132,True
+uav0000348_02415_s,full,0,2133,True
+uav0000349_02668_s,native,-1,0,True
+uav0000349_02668_s,full,1,2132,True
+uav0000349_02668_s,full,1,2133,True
+
+===== stage230_seed_video.csv =====
+sequence,group,arm,model_fold,seed,auc,official_style_auc,mean_valid_iou,valid_low_iou_fraction,native_good_frame_loss
+uav0000003_00000_s,uav0000003,native,-1,0,79.2989417989418,79.4088669950739,0.8087779149227846,0.0,0.0
+uav0000003_00000_s,uav0000003,full,1,2132,79.96031746031747,80.0656814449918,0.815500678594767,0.0,0.010966252500978876
+uav0000003_00000_s,uav0000003,full,1,2133,80.15873015873017,80.26272577996716,0.8163114274621063,0.0,0.010521499851834754
+uav0000003_00000_s,uav0000003,half,1,2132,79.96031746031747,80.0656814449918,0.8156409035556744,0.0,0.006761787500395332
+uav0000003_00000_s,uav0000003,half,1,2133,79.96031746031747,80.0656814449918,0.8156332893029022,0.0,0.0069619746769406365
+uav0000016_00000_s,uav0000016,native,-1,0,80.35527690700106,80.37856770251136,0.820110593629913,0.05329153605015674,0.0
+uav0000016_00000_s,uav0000016,full,0,2132,79.57904164800716,79.603547209181,0.8123809169756167,0.05172413793103448,0.02073687208145556
+uav0000016_00000_s,uav0000016,full,0,2133,79.73578145991938,79.7600417318727,0.8138229492728116,0.05172413793103448,0.019458273287706156
+uav0000016_00000_s,uav0000016,half,0,2132,80.23585609792507,80.25933378046054,0.8185971766107485,0.05172413793103448,0.012976545439770455
+uav0000016_00000_s,uav0000016,half,0,2133,80.29556650246306,80.31895074148596,0.8194661518275075,0.05172413793103448,0.011956052171977366
+uav0000070_01344_s,uav0000070,native,-1,0,68.10515873015873,68.2457438934123,0.689800830278918,0.0,0.0
+uav0000070_01344_s,uav0000070,full,0,2132,66.24503968253968,66.39526276831975,0.6701415577511964,0.0,0.02260047505677895
+uav0000070_01344_s,uav0000070,full,0,2133,66.69146825396825,66.83937823834196,0.6750532994051238,0.0,0.017133258840437256
+uav0000070_01344_s,uav0000070,half,0,2132,67.23710317460318,67.38218603503577,0.680665676642671,0.0,0.011029605536656795
+uav0000070_01344_s,uav0000070,half,0,2133,67.36111111111111,67.50555144337528,0.6829403263352091,0.0,0.008597417057402872
+uav0000076_00241_s,uav0000076,native,-1,0,39.98289501817404,40.018315018315015,0.40769646521848546,0.531109685695959,0.0
+uav0000076_00241_s,uav0000076,full,1,2132,40.373866031338764,40.4090354090354,0.4123761339164562,0.531109685695959,0.0013239356767020345
+uav0000076_00241_s,uav0000076,full,1,2133,40.40135618070192,40.43650793650794,0.4126229427506812,0.531109685695959,0.0014581080042711477
+uav0000076_00241_s,uav0000076,half,1,2132,40.2089251351599,40.24420024420024,0.4102073426535823,0.531109685695959,0.0008710718493537327
+uav0000076_00241_s,uav0000076,half,1,2133,40.22419744036165,40.25946275946276,0.4102963203000846,0.531109685695959,0.0009221995783709923
+uav0000080_01680_s,uav0000080,native,-1,0,66.65476190476191,66.67856151619682,0.6757833123900148,0.0008333333333333334,0.0
+uav0000080_01680_s,uav0000080,full,1,2132,68.03174603174604,68.05439911185124,0.6889149225296001,0.0008333333333333334,0.002364309116596789
+uav0000080_01680_s,uav0000080,full,1,2133,67.95238095238095,67.97510011498355,0.6884344640189488,0.0008333333333333334,0.0024873654161371413
+uav0000080_01680_s,uav0000080,half,1,2132,67.30555555555556,67.32881329051187,0.6826333389279787,0.0008333333333333334,0.0020522731425101984
+uav0000080_01680_s,uav0000080,half,1,2133,67.32539682539682,67.34863803972878,0.682525835439998,0.0008333333333333334,0.0018198593833115458
+uav0000085_00000_s,uav0000085,native,-1,0,69.68196037539103,69.69749601968446,0.7069221333588014,0.016423357664233577,0.0
+uav0000085_00000_s,uav0000085,full,0,2132,70.6957478855289,70.71066724562165,0.7170681387087594,0.015815085158150853,0.01178436184102746
+uav0000085_00000_s,uav0000085,full,0,2133,70.78264395782644,70.79751049355912,0.7187554546605744,0.015206812652068127,0.00843139206177233
+uav0000085_00000_s,uav0000085,half,0,2132,70.30761209593325,70.32276740483425,0.7135692279961203,0.015206812652068127,0.006628566855732201
+uav0000085_00000_s,uav0000085,half,0,2133,70.3945081682308,70.40961065277175,0.714685845719158,0.014598540145985401,0.004895381579499145
+uav0000089_00920_s,uav0000089,native,-1,0,63.14699792960663,63.170235509120374,0.6387685180998988,0.016666666666666666,0.0
+uav0000089_00920_s,uav0000089,full,1,2132,64.89648033126294,64.91845108789352,0.6571536259297472,0.017391304347826087,0.0073553095030606174
+uav0000089_00920_s,uav0000089,full,1,2133,64.79641131815045,64.81845453605048,0.6558551972627771,0.017391304347826087,0.007783483259685889
+uav0000089_00920_s,uav0000089,half,1,2132,63.93719806763285,63.95986345298437,0.6474856572915773,0.017391304347826087,0.005489266522978457
+uav0000089_00920_s,uav0000089,half,1,2133,63.97170462387854,63.99434502258543,0.647615393469706,0.016666666666666666,0.0048101481498715225
+uav0000090_01104_s,uav0000090,native,-1,0,76.4751552795031,76.50061381404664,0.779589601695733,0.0,0.0
+uav0000090_01104_s,uav0000090,full,1,2132,76.6110248447205,76.63629902435872,0.7806713362458789,0.0,0.016835016689440204
+uav0000090_01104_s,uav0000090,full,1,2133,76.65631469979296,76.68152742779608,0.7811287065480037,0.0,0.016637656060387914
+uav0000090_01104_s,uav0000090,half,1,2132,76.63043478260869,76.65568262583186,0.781325028966557,0.0,0.009197215016594817
+uav0000090_01104_s,uav0000090,half,1,2133,76.59161490683229,76.61691542288555,0.780810926551572,0.0,0.009573534993330595
+uav0000091_00460_s,uav0000091,native,-1,0,29.77225672877847,30.0556586270872,0.30305927214749984,0.6043478260869565,0.0
+uav0000091_00460_s,uav0000091,full,1,2132,30.082815734989648,30.36487322201608,0.306224526376892,0.6043478260869565,0.016261149584552593
+uav0000091_00460_s,uav0000091,full,1,2133,30.124223602484474,30.40610183467327,0.30623024973477697,0.6043478260869565,0.013871561796862004
+uav0000091_00460_s,uav0000091,half,1,2132,29.87577639751553,30.15873015873016,0.3035072712617848,0.6043478260869565,0.00948775917934071
+uav0000091_00460_s,uav0000091,half,1,2133,30.0,30.28241599670171,0.30502688479393375,0.6043478260869565,0.005974656472971929
+uav0000107_01763_s,uav0000107,native,-1,0,40.57017543859649,40.749414519906324,0.41130606282636284,0.46381578947368424,0.0
+uav0000107_01763_s,uav0000107,full,0,2132,40.53884711779448,40.71818891491022,0.4124585573202917,0.45723684210526316,0.010889034887077981
+uav0000107_01763_s,uav0000107,full,0,2133,40.695488721804516,40.87431693989071,0.4131381524719858,0.45723684210526316,0.009270994432723554
+uav0000107_01763_s,uav0000107,half,0,2132,40.585839598997495,40.76502732240437,0.4116814983576342,0.4605263157894737,0.006420444440811403
+uav0000107_01763_s,uav0000107,half,0,2133,40.664160401002505,40.84309133489461,0.41204309431605524,0.4605263157894737,0.005592824209968739
+uav0000126_07915_s,uav0000126,native,-1,0,88.00060564766447,88.01209372637943,0.897482397244832,0.0,0.0
+uav0000126_07915_s,uav0000126,full,1,2132,88.62896509955334,88.63945578231292,0.9051663160485048,0.0,0.0019498634528385917
+uav0000126_07915_s,uav0000126,full,1,2133,88.62139450374744,88.63189720332576,0.904868473338014,0.0,0.001982868212450539
+uav0000126_07915_s,uav0000126,half,1,2132,88.29585888409419,88.30687830687832,0.9017724013141295,0.0,0.002014162569646276
+uav0000126_07915_s,uav0000126,half,1,2133,88.25043530925883,88.2615268329554,0.9016806107165725,0.0,0.0020473266931354066
+uav0000147_00000_s,uav0000147,native,-1,0,37.674817674817675,37.70073540447246,0.38105027824862764,0.4292792792792793,0.0
+uav0000147_00000_s,uav0000147,full,1,2132,38.560703560703566,38.586222422332284,0.39047020099351676,0.42882882882882883,0.0022672627542590137
+uav0000147_00000_s,uav0000147,full,1,2133,38.49420849420849,38.51975729508372,0.39012278035537784,0.4292792792792793,0.0021494759980708465
+uav0000147_00000_s,uav0000147,half,1,2132,38.060918060918056,38.08666194978666,0.3857654232141653,0.4292792792792793,0.0018096692860752818
+uav0000147_00000_s,uav0000147,half,1,2133,38.05019305019305,38.07594176797239,0.3855802458242098,0.4292792792792793,0.0016645351137346029
+uav0000148_00840_s,uav0000148,native,-1,0,73.08283114734728,73.11028500619578,0.7423433926187181,0.0,0.0
+uav0000148_00840_s,uav0000148,full,0,2132,73.43731537279923,73.46432996990616,0.7464558294008891,0.0,0.013348223786402618
+uav0000148_00840_s,uav0000148,full,0,2133,73.60864941510103,73.6354517023662,0.7475872752894499,0.0,0.012405032045027032
+uav0000148_00840_s,uav0000148,half,0,2132,73.48457993619284,73.51153596506757,0.7453744563927748,0.0,0.009604708052721648
+uav0000148_00840_s,uav0000148,half,0,2133,73.39005080940565,73.4171239747448,0.744775909363541,0.0,0.009587144495397087
+uav0000149_00317_s,uav0000149,native,-1,0,73.37199837199837,73.3813388661744,0.7454924428820596,0.0,0.0
+uav0000149_00317_s,uav0000149,full,0,2132,75.58404558404558,75.59244116271027,0.7682014805536426,0.0,0.002338017706656439
+uav0000149_00317_s,uav0000149,full,0,2133,75.40903540903541,75.41750574642502,0.766591692640644,0.0,0.0020806484306957916
+uav0000149_00317_s,uav0000149,half,0,2132,74.4973544973545,74.50621427554363,0.757133967428292,0.0,0.001576139848029814
+uav0000149_00317_s,uav0000149,half,0,2133,74.43223443223444,74.44112202762354,0.7562826556270453,0.0,0.0015283234087143252
+uav0000169_00000_s,uav0000169,native,-1,0,62.06320657759507,62.0930133059513,0.6275824117517774,0.0044964028776978415,0.0
+uav0000169_00000_s,uav0000169,full,1,2132,63.99023638232272,64.01831172720661,0.6483005336728814,0.002697841726618705,0.002404243621004238
+uav0000169_00000_s,uav0000169,full,1,2133,63.878896882494004,63.9070722628674,0.6474706333046899,0.0017985611510791368,0.0024968357937184033
+uav0000169_00000_s,uav0000169,half,1,2132,62.983898595409386,63.01287810721772,0.6376219865596421,0.0035971223021582736,0.0021021257855849055
+uav0000169_00000_s,uav0000169,half,1,2133,62.971051730044536,63.00004278440936,0.6375565860007444,0.0035971223021582736,0.002003275829943742
+uav0000170_00000_s,uav0000170,native,-1,0,75.05572441742655,75.07002801120449,0.7625582890280729,0.0,0.0
+uav0000170_00000_s,uav0000170,full,1,2132,77.18338399189463,77.19617967668995,0.7839719772489392,0.0,0.0035196096751274253
+uav0000170_00000_s,uav0000170,full,1,2133,77.11921648091861,77.13205764233403,0.78390775872427,0.0,0.003164299130282709
+uav0000170_00000_s,uav0000170,half,1,2132,76.13644039175954,76.14997806351455,0.7734614339550387,0.0,0.002995934614213701
+uav0000170_00000_s,uav0000170,half,1,2133,76.13644039175954,76.14997806351455,0.7735616747842311,0.0,0.002811230404574346
+uav0000173_00781_s,uav0000173,native,-1,0,21.9336975230113,21.972076788830716,0.22341016534799107,0.7239392352016762,0.0
+uav0000173_00781_s,uav0000173,full,1,2132,22.539848836339146,22.57791074545001,0.22900035119200396,0.7234154007333683,0.0009930032804426234
+uav0000173_00781_s,uav0000173,full,1,2133,22.50742098830103,22.545499875342806,0.22879283706805678,0.7239392352016762,0.0007438000991804937
+uav0000173_00781_s,uav0000173,half,1,2132,22.245503754147023,22.28371977063076,0.2259073302463439,0.7239392352016762,0.001188103668530216
+uav0000173_00781_s,uav0000173,half,1,2133,22.255481553543365,22.293692346048363,0.2259756318948906,0.7239392352016762,0.0011002222391949847
+uav0000174_00000_s,uav0000174,native,-1,0,71.13081554460865,71.14189425770309,0.7213289090959187,0.0,0.0
+uav0000174_00000_s,uav0000174,full,0,2132,73.04214559386973,73.05234593837535,0.7407214812926546,0.0,0.010410606391487146
+uav0000174_00000_s,uav0000174,full,0,2133,72.91735084838533,72.92760854341736,0.7397378971777397,0.0,0.008493874737008134
+uav0000174_00000_s,uav0000174,half,0,2132,72.08538587848933,72.09602591036415,0.731515184143871,0.0,0.006804706644097339
+uav0000174_00000_s,uav0000174,half,0,2133,71.96934865900383,71.98004201680672,0.7300817597829339,0.0,0.005970964326706743
+uav0000176_00000_s,uav0000176,native,-1,0,16.098310291858677,16.200294550810014,0.16371991249088144,0.7935483870967742,0.0
+uav0000176_00000_s,uav0000176,full,0,2132,15.619047619047619,15.721649484536082,0.15890509995718277,0.7974193548387096,0.032069241071070925
+uav0000176_00000_s,uav0000176,full,0,2133,15.692780337941628,15.795287187039763,0.15953199859466,0.7974193548387096,0.027485459939602608
+uav0000176_00000_s,uav0000176,half,0,2132,15.883256528417819,15.98551791850761,0.16139444688348076,0.7961290322580645,0.015393345391452118
+uav0000176_00000_s,uav0000176,half,0,2133,15.913978494623656,16.01620029455081,0.16150264806148473,0.7948387096774193,0.01449751938769732
+uav0000199_00000_s,uav0000199,native,-1,0,67.78676623107239,67.80383795309167,0.6869511884911967,0.0006222775357809583,0.0
+uav0000199_00000_s,uav0000199,full,1,2132,69.92325243725368,69.93899549869698,0.709504047499002,0.0006222775357809583,0.0006165640518649468
+uav0000199_00000_s,uav0000199,full,1,2133,69.88769372092334,69.90345889599621,0.7093701728593238,0.0006222775357809583,0.0004846153643032894
+uav0000199_00000_s,uav0000199,half,1,2132,68.82685868373486,68.84328358208955,0.698079646437801,0.0006222775357809583,0.00046416501730362164
+uav0000199_00000_s,uav0000199,half,1,2133,68.8001896464871,68.81663113006397,0.6980099064200135,0.0006222775357809583,0.0003180916931486046
+uav0000200_00000_s,uav0000200,native,-1,0,83.83458646616542,83.85455758485531,0.8569311620605408,0.0,0.0
+uav0000200_00000_s,uav0000200,full,0,2132,86.63324979114452,86.64831957301307,0.8850733653828783,0.0,0.000847214551506455
+uav0000200_00000_s,uav0000200,full,0,2133,86.52464494569759,86.53990492869653,0.8832317528351907,0.0,0.0008277516292010088
+uav0000200_00000_s,uav0000200,half,0,2132,85.421888053467,85.43907930948211,0.872491948902242,0.0,0.0008315878284543223
+uav0000200_00000_s,uav0000200,half,0,2133,85.27986633249792,85.29730631306813,0.8709800236084918,0.0,0.001052715173874036
+uav0000204_00000_s,uav0000204,native,-1,0,53.92172069696499,53.966532383018276,0.546480684321322,0.248642779587405,0.0
+uav0000204_00000_s,uav0000204,full,0,2132,56.01054754149216,56.05309368866851,0.5676032328521438,0.249728555917481,0.0038064225597436896
+uav0000204_00000_s,uav0000204,full,0,2133,55.896799545008015,55.939469063113314,0.5668557483625986,0.249728555917481,0.003339200775147961
+uav0000204_00000_s,uav0000204,half,0,2132,54.86789721317409,54.91168267740936,0.5569000419655821,0.249728555917481,0.0039291479684343475
+uav0000204_00000_s,uav0000204,half,0,2133,54.83170466883822,54.87552938745997,0.5566660637701988,0.249728555917481,0.0037644270516279696
+uav0000205_00000_s,uav0000205,native,-1,0,71.52988855116514,71.5500485908649,0.7255178469294635,0.0,0.0
+uav0000205_00000_s,uav0000205,full,0,2132,75.0435663627153,75.06073858114674,0.7631398791448384,0.0,0.00029037353673427163
+uav0000205_00000_s,uav0000205,full,0,2133,74.61398176291793,74.63151927437642,0.7591171295276117,0.0,0.00034573764179124747
+uav0000205_00000_s,uav0000205,half,0,2132,73.21985815602837,73.23858114674441,0.7435841634937834,0.0,0.0007057561151256084
+uav0000205_00000_s,uav0000205,half,0,2133,73.01317122593719,73.03206997084548,0.7414264458446769,0.0,0.0006885599868477535
+uav0000226_05370_s,uav0000226,native,-1,0,55.06144393241167,55.08303267572477,0.5535464106546122,0.0532258064516129,0.0
+uav0000226_05370_s,uav0000226,full,0,2132,56.94572452636969,56.96630075996008,0.5731742029114438,0.0553763440860215,0.0019837674058841813
+uav0000226_05370_s,uav0000226,full,0,2133,56.95596518177163,56.97653591259179,0.5728911905712921,0.053763440860215055,0.0017978340428020183
+uav0000226_05370_s,uav0000226,half,0,2132,56.013824884792626,56.034901870474144,0.5633638000225214,0.0532258064516129,0.0013219240394111782
+uav0000226_05370_s,uav0000226,half,0,2133,55.9626216077829,55.983726107315576,0.5630888444010903,0.0543010752688172,0.0012965200253787748
+uav0000235_00001_s,uav0000235,native,-1,0,66.99768288646143,67.0256991685563,0.6809393704869708,0.11221449851042702,0.0
+uav0000235_00001_s,uav0000235,full,1,2132,65.59795715704355,65.62736205593347,0.6672280215112087,0.11221449851042702,0.017257411590659445
+uav0000235_00001_s,uav0000235,full,1,2133,65.57431314134392,65.60374149659863,0.6672279676516852,0.11221449851042702,0.0172897617711059
+uav0000235_00001_s,uav0000235,half,1,2132,66.29309121861256,66.3218065003779,0.6740495051332075,0.11221449851042702,0.010260639150735029
+uav0000235_00001_s,uav0000235,half,1,2133,66.27417600605287,66.30291005291005,0.6740803468463271,0.11221449851042702,0.010179182677989444
+uav0000236_00001_s,uav0000236,native,-1,0,75.66045548654245,75.69444444444444,0.7693625685984299,0.0,0.0
+uav0000236_00001_s,uav0000236,full,0,2132,74.97308488612836,75.00826719576719,0.7618083153455965,0.0,0.024059847371848783
+uav0000236_00001_s,uav0000236,full,0,2133,75.05590062111801,75.09093915343914,0.7628419277452694,0.0,0.021470476148688047
+uav0000236_00001_s,uav0000236,half,0,2132,75.39544513457557,75.42989417989418,0.7679647502395391,0.0,0.011419634977537509
+uav0000236_00001_s,uav0000236,half,0,2133,75.49482401656314,75.52910052910052,0.7682029597508215,0.0,0.01026407342853124
+uav0000237_00001_s,uav0000237,native,-1,0,72.8380315336837,72.87542729946736,0.7420254262079874,0.08695652173913043,0.0
+uav0000237_00001_s,uav0000237,full,0,2132,74.08026755852842,74.11558947452102,0.754675344823417,0.08528428093645485,0.009816646476152659
+uav0000237_00001_s,uav0000237,full,0,2133,74.03248924988056,74.06789092932665,0.754659292661919,0.08528428093645485,0.009171813716622386
+uav0000237_00001_s,uav0000237,half,0,2132,73.610447523491,73.6465537801097,0.7499868500733043,0.08695652173913043,0.007424443389056703
+uav0000237_00001_s,uav0000237,half,0,2133,73.59452142060837,73.63065426504491,0.7497604000031429,0.08695652173913043,0.0070771683057200925
+uav0000238_00001_s,uav0000238,native,-1,0,81.3773382580722,81.38888888888889,0.829914337080466,0.0,0.0
+uav0000238_00001_s,uav0000238,full,0,2132,79.99523412367449,80.0079365079365,0.814692758852209,0.0,0.022154226199289508
+uav0000238_00001_s,uav0000238,full,0,2133,80.19381230390404,80.2063492063492,0.8168567335307407,0.0,0.019961822222373457
+uav0000238_00001_s,uav0000238,half,0,2132,80.8372056078478,80.84920634920636,0.8237994345677014,0.0,0.013038897793976377
+uav0000238_00001_s,uav0000238,half,0,2133,80.9285515707534,80.94047619047619,0.8245955528004206,0.0,0.01233192132348161
+uav0000239_11136_s,uav0000239,native,-1,0,83.11507936507937,83.12769436598782,0.8487047108465108,0.0,0.0
+uav0000239_11136_s,uav0000239,full,0,2132,82.1626984126984,82.17630444477479,0.8385860852814798,0.0,0.015951563490395324
+uav0000239_11136_s,uav0000239,full,0,2133,82.33630952380952,82.34973489916256,0.841154481476604,0.0,0.01384185741766661
+uav0000239_11136_s,uav0000239,half,0,2132,82.77281746031746,82.78578861305188,0.8454359810162141,0.0,0.009927867607796188
+uav0000239_11136_s,uav0000239,half,0,2133,82.80753968253968,82.82047470392943,0.8456037454468979,0.0,0.009513735695823216
+uav0000303_01250_s,uav0000303,native,-1,0,85.24014399859513,85.24628524628525,0.8697745493719662,0.0,0.0
+uav0000303_01250_s,uav0000303,full,0,2132,85.79916293499575,85.8049608049608,0.8767925342612807,0.0,0.004378982603626579
+uav0000303_01250_s,uav0000303,full,0,2133,85.80501653642403,85.8108108108108,0.8760210408122576,0.0,0.004144870305966499
+uav0000303_01250_s,uav0000303,half,0,2132,85.67916410571604,85.68503568503569,0.8740639183803892,0.0,0.0035606578322948932
+uav0000303_01250_s,uav0000303,half,0,2133,85.58843328357773,85.59436059436061,0.8736620455318306,0.0,0.0035016269267931473
+uav0000304_00253_s,uav0000304,native,-1,0,72.28709454796412,72.30039176736744,0.7337260372006176,0.0,0.0
+uav0000304_00253_s,uav0000304,full,1,2132,72.37819185645272,72.3914362964189,0.7351917142684367,0.0,0.007676660548268003
+uav0000304_00253_s,uav0000304,full,1,2133,72.2567287784679,72.27004359101693,0.7338910992124226,0.0,0.007947735722395214
+uav0000304_00253_s,uav0000304,half,1,2132,72.36162870945479,72.37488274568227,0.73478616475555,0.0,0.004514154218757457
+uav0000304_00253_s,uav0000304,half,1,2133,72.29537612146308,72.30866854273575,0.7339325340542249,0.0,0.0045543826492480816
+uav0000307_04531_s,uav0000307,native,-1,0,66.50981868373172,66.54761904761904,0.6737779286814658,0.052700922266139656,0.0
+uav0000307_04531_s,uav0000307,full,0,2132,67.16858021205847,67.20551378446115,0.6808146950764125,0.06455862977602109,0.013681594997191317
+uav0000307_04531_s,uav0000307,full,0,2133,67.48227617792834,67.51879699248119,0.6842209502055174,0.061923583662714096,0.010501095982144748
+uav0000307_04531_s,uav0000307,half,0,2132,67.29405859840642,67.33082706766916,0.6815440152532776,0.05665349143610013,0.005932404008225258
+uav0000307_04531_s,uav0000307,half,0,2133,67.25014116318464,67.28696741854635,0.6817059703952175,0.05533596837944664,0.005594638318971214
+uav0000308_04600_s,uav0000308,native,-1,0,74.78260869565217,74.82698068381364,0.7598615894433952,0.0,0.0
+uav0000308_04600_s,uav0000308,full,1,2132,76.79089026915113,76.830905898151,0.781678065905664,0.0,0.0005783375462702797
+uav0000308_04600_s,uav0000308,full,1,2133,75.93167701863354,75.97355645077987,0.7726000503207032,0.0,0.001651714878023759
+uav0000308_04600_s,uav0000308,half,1,2132,75.80745341614907,75.84960231381055,0.7707971997018865,0.0,0.0015043854301173933
+uav0000308_04600_s,uav0000308,half,1,2133,75.44513457556936,75.48806941431668,0.7667308786523884,0.0,0.0019141690199031972
+uav0000329_00276_s,uav0000329,native,-1,0,73.34766682592769,73.38421178154064,0.7445241709095095,0.0,0.0
+uav0000329_00276_s,uav0000329,full,1,2132,74.74916387959865,74.78336910724221,0.7597547257734554,0.0,0.004073440413524307
+uav0000329_00276_s,uav0000329,full,1,2133,74.72527472527473,74.75951983464505,0.7595967239676445,0.0,0.0038892011605017977
+uav0000329_00276_s,uav0000329,half,1,2132,74.12804586717631,74.16328801971541,0.752490707032766,0.0,0.0028146669882468914
+uav0000329_00276_s,uav0000329,half,1,2133,74.11211976429368,74.1473885046506,0.7524342423411315,0.0,0.0026917457275309566
+uav0000331_02691_s,uav0000331,native,-1,0,71.35549872122762,71.41642371234208,0.7272929184352707,0.10997442455242967,0.0
+uav0000331_02691_s,uav0000331,full,1,2132,71.28242601388382,71.343537414966,0.7266720979145772,0.10485933503836317,0.008116256636708664
+uav0000331_02691_s,uav0000331,full,1,2133,71.31896236755571,71.37998056365403,0.7262294024773723,0.10485933503836317,0.008341197680348526
+uav0000331_02691_s,uav0000331,half,1,2132,71.27024722932651,71.33138969873664,0.7267907160224728,0.10741687979539642,0.006184415050591171
+uav0000331_02691_s,uav0000331,half,1,2133,71.24588966021192,71.30709426627794,0.7262625267011147,0.10741687979539642,0.006520901141630846
+uav0000342_01518_s,uav0000342,native,-1,0,71.32000201989598,71.33267721503016,0.7250228673831308,0.07051961823966066,0.0
+uav0000342_01518_s,uav0000342,full,1,2132,73.62015856183407,73.6316148080854,0.7488814504319657,0.07051961823966066,0.0004306403603334448
+uav0000342_01518_s,uav0000342,full,1,2133,73.69337979094077,73.70479723420901,0.7497984274734959,0.07051961823966066,0.000465632790996656
+uav0000342_01518_s,uav0000342,half,1,2132,72.489016815634,72.50107250107251,0.736831437640809,0.07051961823966066,0.001043699712881101
+uav0000342_01518_s,uav0000342,half,1,2133,72.5672877846791,72.5793019910667,0.7374005511212399,0.07051961823966066,0.0009498125750841724
+uav0000348_02415_s,uav0000348,native,-1,0,58.71783496007098,58.77445551864155,0.5917958282707648,0.055900621118012424,0.0
+uav0000348_02415_s,uav0000348,full,0,2132,62.082224194025436,62.13362864525655,0.6291121050666997,0.055900621118012424,0.0005830412092808073
+uav0000348_02415_s,uav0000348,full,0,2133,61.57202011239278,61.624215577703936,0.6238922000356976,0.05434782608695652,0.0006748177433579247
+uav0000348_02415_s,uav0000348,half,0,2132,60.38154392191659,60.43558508674787,0.6103186841113216,0.055900621118012424,0.0010766518900598861
+uav0000348_02415_s,uav0000348,half,0,2133,60.218870156758356,60.27316352897748,0.6079678215661873,0.055900621118012424,0.0010027636702204395
+uav0000349_02668_s,uav0000349,native,-1,0,29.761904761904763,29.880306553000946,0.30192360533188184,0.5652173913043478,0.0
+uav0000349_02668_s,uav0000349,full,1,2132,29.977570738440303,30.09558253681219,0.3036379922456824,0.5652173913043478,0.0055924873446271915
+uav0000349_02668_s,uav0000349,full,1,2133,29.91718426501035,30.035305261345044,0.30329305113116223,0.5652173913043478,0.006325325609500602
+uav0000349_02668_s,uav0000349,half,1,2132,29.899930986887508,30.018083182640144,0.30303607097293195,0.5652173913043478,0.002933706357956123
+uav0000349_02668_s,uav0000349,half,1,2133,29.891304347826086,30.009472143287695,0.3027736824460497,0.5652173913043478,0.0032927265182283224
+
+===== stage230_source_model.csv =====
+arm,model_fold,seed,group,sequences,auc,official_style_auc,mean_valid_iou,valid_low_iou_fraction,native_good_frame_loss
+full,0,2132,uav0000016,1,79.57904164800716,79.603547209181,0.8123809169756167,0.05172413793103448,0.02073687208145556
+full,0,2132,uav0000070,1,66.24503968253968,66.39526276831975,0.6701415577511964,0.0,0.02260047505677895
+full,0,2132,uav0000085,1,70.6957478855289,70.71066724562165,0.7170681387087594,0.015815085158150853,0.01178436184102746
+full,0,2132,uav0000107,1,40.53884711779448,40.71818891491022,0.4124585573202917,0.45723684210526316,0.010889034887077981
+full,0,2132,uav0000148,1,73.43731537279923,73.46432996990616,0.7464558294008891,0.0,0.013348223786402618
+full,0,2132,uav0000149,1,75.58404558404558,75.59244116271027,0.7682014805536426,0.0,0.002338017706656439
+full,0,2132,uav0000174,1,73.04214559386973,73.05234593837535,0.7407214812926546,0.0,0.010410606391487146
+full,0,2132,uav0000176,1,15.619047619047619,15.721649484536082,0.15890509995718277,0.7974193548387096,0.032069241071070925
+full,0,2132,uav0000200,1,86.63324979114452,86.64831957301307,0.8850733653828783,0.0,0.000847214551506455
+full,0,2132,uav0000204,1,56.01054754149216,56.05309368866851,0.5676032328521438,0.249728555917481,0.0038064225597436896
+full,0,2132,uav0000205,1,75.0435663627153,75.06073858114674,0.7631398791448384,0.0,0.00029037353673427163
+full,0,2132,uav0000226,1,56.94572452636969,56.96630075996008,0.5731742029114438,0.0553763440860215,0.0019837674058841813
+full,0,2132,uav0000236,1,74.97308488612836,75.00826719576719,0.7618083153455965,0.0,0.024059847371848783
+full,0,2132,uav0000237,1,74.08026755852842,74.11558947452102,0.754675344823417,0.08528428093645485,0.009816646476152659
+full,0,2132,uav0000238,1,79.99523412367449,80.0079365079365,0.814692758852209,0.0,0.022154226199289508
+full,0,2132,uav0000239,1,82.1626984126984,82.17630444477479,0.8385860852814798,0.0,0.015951563490395324
+full,0,2132,uav0000303,1,85.79916293499575,85.8049608049608,0.8767925342612807,0.0,0.004378982603626579
+full,0,2132,uav0000307,1,67.16858021205847,67.20551378446115,0.6808146950764125,0.06455862977602109,0.013681594997191317
+full,0,2132,uav0000348,1,62.082224194025436,62.13362864525655,0.6291121050666997,0.055900621118012424,0.0005830412092808073
+full,0,2133,uav0000016,1,79.73578145991938,79.7600417318727,0.8138229492728116,0.05172413793103448,0.019458273287706156
+full,0,2133,uav0000070,1,66.69146825396825,66.83937823834196,0.6750532994051238,0.0,0.017133258840437256
+full,0,2133,uav0000085,1,70.78264395782644,70.79751049355912,0.7187554546605744,0.015206812652068127,0.00843139206177233
+full,0,2133,uav0000107,1,40.695488721804516,40.87431693989071,0.4131381524719858,0.45723684210526316,0.009270994432723554
+full,0,2133,uav0000148,1,73.60864941510103,73.6354517023662,0.7475872752894499,0.0,0.012405032045027032
+full,0,2133,uav0000149,1,75.40903540903541,75.41750574642502,0.766591692640644,0.0,0.0020806484306957916
+full,0,2133,uav0000174,1,72.91735084838533,72.92760854341736,0.7397378971777397,0.0,0.008493874737008134
+full,0,2133,uav0000176,1,15.692780337941628,15.795287187039763,0.15953199859466,0.7974193548387096,0.027485459939602608
+full,0,2133,uav0000200,1,86.52464494569759,86.53990492869653,0.8832317528351907,0.0,0.0008277516292010088
+full,0,2133,uav0000204,1,55.896799545008015,55.939469063113314,0.5668557483625986,0.249728555917481,0.003339200775147961
+full,0,2133,uav0000205,1,74.61398176291793,74.63151927437642,0.7591171295276117,0.0,0.00034573764179124747
+full,0,2133,uav0000226,1,56.95596518177163,56.97653591259179,0.5728911905712921,0.053763440860215055,0.0017978340428020183
+full,0,2133,uav0000236,1,75.05590062111801,75.09093915343914,0.7628419277452694,0.0,0.021470476148688047
+full,0,2133,uav0000237,1,74.03248924988056,74.06789092932665,0.754659292661919,0.08528428093645485,0.009171813716622386
+full,0,2133,uav0000238,1,80.19381230390404,80.2063492063492,0.8168567335307407,0.0,0.019961822222373457
+full,0,2133,uav0000239,1,82.33630952380952,82.34973489916256,0.841154481476604,0.0,0.01384185741766661
+full,0,2133,uav0000303,1,85.80501653642403,85.8108108108108,0.8760210408122576,0.0,0.004144870305966499
+full,0,2133,uav0000307,1,67.48227617792834,67.51879699248119,0.6842209502055174,0.061923583662714096,0.010501095982144748
+full,0,2133,uav0000348,1,61.57202011239278,61.624215577703936,0.6238922000356976,0.05434782608695652,0.0006748177433579247
+full,1,2132,uav0000003,1,79.96031746031747,80.0656814449918,0.815500678594767,0.0,0.010966252500978876
+full,1,2132,uav0000076,1,40.373866031338764,40.4090354090354,0.4123761339164562,0.531109685695959,0.0013239356767020345
+full,1,2132,uav0000080,1,68.03174603174604,68.05439911185124,0.6889149225296001,0.0008333333333333334,0.002364309116596789
+full,1,2132,uav0000089,1,64.89648033126294,64.91845108789352,0.6571536259297472,0.017391304347826087,0.0073553095030606174
+full,1,2132,uav0000090,1,76.6110248447205,76.63629902435872,0.7806713362458789,0.0,0.016835016689440204
+full,1,2132,uav0000091,1,30.082815734989648,30.36487322201608,0.306224526376892,0.6043478260869565,0.016261149584552593
+full,1,2132,uav0000126,1,88.62896509955334,88.63945578231292,0.9051663160485048,0.0,0.0019498634528385917
+full,1,2132,uav0000147,1,38.560703560703566,38.586222422332284,0.39047020099351676,0.42882882882882883,0.0022672627542590137
+full,1,2132,uav0000169,1,63.99023638232272,64.01831172720661,0.6483005336728814,0.002697841726618705,0.002404243621004238
+full,1,2132,uav0000170,1,77.18338399189463,77.19617967668995,0.7839719772489392,0.0,0.0035196096751274253
+full,1,2132,uav0000173,1,22.539848836339146,22.57791074545001,0.22900035119200396,0.7234154007333683,0.0009930032804426234
+full,1,2132,uav0000199,1,69.92325243725368,69.93899549869698,0.709504047499002,0.0006222775357809583,0.0006165640518649468
+full,1,2132,uav0000235,1,65.59795715704355,65.62736205593347,0.6672280215112087,0.11221449851042702,0.017257411590659445
+full,1,2132,uav0000304,1,72.37819185645272,72.3914362964189,0.7351917142684367,0.0,0.007676660548268003
+full,1,2132,uav0000308,1,76.79089026915113,76.830905898151,0.781678065905664,0.0,0.0005783375462702797
+full,1,2132,uav0000329,1,74.74916387959865,74.78336910724221,0.7597547257734554,0.0,0.004073440413524307
+full,1,2132,uav0000331,1,71.28242601388382,71.343537414966,0.7266720979145772,0.10485933503836317,0.008116256636708664
+full,1,2132,uav0000342,1,73.62015856183407,73.6316148080854,0.7488814504319657,0.07051961823966066,0.0004306403603334448
+full,1,2132,uav0000349,1,29.977570738440303,30.09558253681219,0.3036379922456824,0.5652173913043478,0.0055924873446271915
+full,1,2133,uav0000003,1,80.15873015873017,80.26272577996716,0.8163114274621063,0.0,0.010521499851834754
+full,1,2133,uav0000076,1,40.40135618070192,40.43650793650794,0.4126229427506812,0.531109685695959,0.0014581080042711477
+full,1,2133,uav0000080,1,67.95238095238095,67.97510011498355,0.6884344640189488,0.0008333333333333334,0.0024873654161371413
+full,1,2133,uav0000089,1,64.79641131815045,64.81845453605048,0.6558551972627771,0.017391304347826087,0.007783483259685889
+full,1,2133,uav0000090,1,76.65631469979296,76.68152742779608,0.7811287065480037,0.0,0.016637656060387914
+full,1,2133,uav0000091,1,30.124223602484474,30.40610183467327,0.30623024973477697,0.6043478260869565,0.013871561796862004
+full,1,2133,uav0000126,1,88.62139450374744,88.63189720332576,0.904868473338014,0.0,0.001982868212450539
+full,1,2133,uav0000147,1,38.49420849420849,38.51975729508372,0.39012278035537784,0.4292792792792793,0.0021494759980708465
+full,1,2133,uav0000169,1,63.878896882494004,63.9070722628674,0.6474706333046899,0.0017985611510791368,0.0024968357937184033
+full,1,2133,uav0000170,1,77.11921648091861,77.13205764233403,0.78390775872427,0.0,0.003164299130282709
+full,1,2133,uav0000173,1,22.50742098830103,22.545499875342806,0.22879283706805678,0.7239392352016762,0.0007438000991804937
+full,1,2133,uav0000199,1,69.88769372092334,69.90345889599621,0.7093701728593238,0.0006222775357809583,0.0004846153643032894
+full,1,2133,uav0000235,1,65.57431314134392,65.60374149659863,0.6672279676516852,0.11221449851042702,0.0172897617711059
+full,1,2133,uav0000304,1,72.2567287784679,72.27004359101693,0.7338910992124226,0.0,0.007947735722395214
+full,1,2133,uav0000308,1,75.93167701863354,75.97355645077987,0.7726000503207032,0.0,0.001651714878023759
+full,1,2133,uav0000329,1,74.72527472527473,74.75951983464505,0.7595967239676445,0.0,0.0038892011605017977
+full,1,2133,uav0000331,1,71.31896236755571,71.37998056365403,0.7262294024773723,0.10485933503836317,0.008341197680348526
+full,1,2133,uav0000342,1,73.69337979094077,73.70479723420901,0.7497984274734959,0.07051961823966066,0.000465632790996656
+full,1,2133,uav0000349,1,29.91718426501035,30.035305261345044,0.30329305113116223,0.5652173913043478,0.006325325609500602
+half,0,2132,uav0000016,1,80.23585609792507,80.25933378046054,0.8185971766107485,0.05172413793103448,0.012976545439770455
+half,0,2132,uav0000070,1,67.23710317460318,67.38218603503577,0.680665676642671,0.0,0.011029605536656795
+half,0,2132,uav0000085,1,70.30761209593325,70.32276740483425,0.7135692279961203,0.015206812652068127,0.006628566855732201
+half,0,2132,uav0000107,1,40.585839598997495,40.76502732240437,0.4116814983576342,0.4605263157894737,0.006420444440811403
+half,0,2132,uav0000148,1,73.48457993619284,73.51153596506757,0.7453744563927748,0.0,0.009604708052721648
+half,0,2132,uav0000149,1,74.4973544973545,74.50621427554363,0.757133967428292,0.0,0.001576139848029814
+half,0,2132,uav0000174,1,72.08538587848933,72.09602591036415,0.731515184143871,0.0,0.006804706644097339
+half,0,2132,uav0000176,1,15.883256528417819,15.98551791850761,0.16139444688348076,0.7961290322580645,0.015393345391452118
+half,0,2132,uav0000200,1,85.421888053467,85.43907930948211,0.872491948902242,0.0,0.0008315878284543223
+half,0,2132,uav0000204,1,54.86789721317409,54.91168267740936,0.5569000419655821,0.249728555917481,0.0039291479684343475
+half,0,2132,uav0000205,1,73.21985815602837,73.23858114674441,0.7435841634937834,0.0,0.0007057561151256084
+half,0,2132,uav0000226,1,56.013824884792626,56.034901870474144,0.5633638000225214,0.0532258064516129,0.0013219240394111782
+half,0,2132,uav0000236,1,75.39544513457557,75.42989417989418,0.7679647502395391,0.0,0.011419634977537509
+half,0,2132,uav0000237,1,73.610447523491,73.6465537801097,0.7499868500733043,0.08695652173913043,0.007424443389056703
+half,0,2132,uav0000238,1,80.8372056078478,80.84920634920636,0.8237994345677014,0.0,0.013038897793976377
+half,0,2132,uav0000239,1,82.77281746031746,82.78578861305188,0.8454359810162141,0.0,0.009927867607796188
+half,0,2132,uav0000303,1,85.67916410571604,85.68503568503569,0.8740639183803892,0.0,0.0035606578322948932
+half,0,2132,uav0000307,1,67.29405859840642,67.33082706766916,0.6815440152532776,0.05665349143610013,0.005932404008225258
+half,0,2132,uav0000348,1,60.38154392191659,60.43558508674787,0.6103186841113216,0.055900621118012424,0.0010766518900598861
+half,0,2133,uav0000016,1,80.29556650246306,80.31895074148596,0.8194661518275075,0.05172413793103448,0.011956052171977366
+half,0,2133,uav0000070,1,67.36111111111111,67.50555144337528,0.6829403263352091,0.0,0.008597417057402872
+half,0,2133,uav0000085,1,70.3945081682308,70.40961065277175,0.714685845719158,0.014598540145985401,0.004895381579499145
+half,0,2133,uav0000107,1,40.664160401002505,40.84309133489461,0.41204309431605524,0.4605263157894737,0.005592824209968739
+half,0,2133,uav0000148,1,73.39005080940565,73.4171239747448,0.744775909363541,0.0,0.009587144495397087
+half,0,2133,uav0000149,1,74.43223443223444,74.44112202762354,0.7562826556270453,0.0,0.0015283234087143252
+half,0,2133,uav0000174,1,71.96934865900383,71.98004201680672,0.7300817597829339,0.0,0.005970964326706743
+half,0,2133,uav0000176,1,15.913978494623656,16.01620029455081,0.16150264806148473,0.7948387096774193,0.01449751938769732
+half,0,2133,uav0000200,1,85.27986633249792,85.29730631306813,0.8709800236084918,0.0,0.001052715173874036
+half,0,2133,uav0000204,1,54.83170466883822,54.87552938745997,0.5566660637701988,0.249728555917481,0.0037644270516279696
+half,0,2133,uav0000205,1,73.01317122593719,73.03206997084548,0.7414264458446769,0.0,0.0006885599868477535
+half,0,2133,uav0000226,1,55.9626216077829,55.983726107315576,0.5630888444010903,0.0543010752688172,0.0012965200253787748
+half,0,2133,uav0000236,1,75.49482401656314,75.52910052910052,0.7682029597508215,0.0,0.01026407342853124
+half,0,2133,uav0000237,1,73.59452142060837,73.63065426504491,0.7497604000031429,0.08695652173913043,0.0070771683057200925
+half,0,2133,uav0000238,1,80.9285515707534,80.94047619047619,0.8245955528004206,0.0,0.01233192132348161
+half,0,2133,uav0000239,1,82.80753968253968,82.82047470392943,0.8456037454468979,0.0,0.009513735695823216
+half,0,2133,uav0000303,1,85.58843328357773,85.59436059436061,0.8736620455318306,0.0,0.0035016269267931473
+half,0,2133,uav0000307,1,67.25014116318464,67.28696741854635,0.6817059703952175,0.05533596837944664,0.005594638318971214
+half,0,2133,uav0000348,1,60.218870156758356,60.27316352897748,0.6079678215661873,0.055900621118012424,0.0010027636702204395
+half,1,2132,uav0000003,1,79.96031746031747,80.0656814449918,0.8156409035556744,0.0,0.006761787500395332
+half,1,2132,uav0000076,1,40.2089251351599,40.24420024420024,0.4102073426535823,0.531109685695959,0.0008710718493537327
+half,1,2132,uav0000080,1,67.30555555555556,67.32881329051187,0.6826333389279787,0.0008333333333333334,0.0020522731425101984
+half,1,2132,uav0000089,1,63.93719806763285,63.95986345298437,0.6474856572915773,0.017391304347826087,0.005489266522978457
+half,1,2132,uav0000090,1,76.63043478260869,76.65568262583186,0.781325028966557,0.0,0.009197215016594817
+half,1,2132,uav0000091,1,29.87577639751553,30.15873015873016,0.3035072712617848,0.6043478260869565,0.00948775917934071
+half,1,2132,uav0000126,1,88.29585888409419,88.30687830687832,0.9017724013141295,0.0,0.002014162569646276
+half,1,2132,uav0000147,1,38.060918060918056,38.08666194978666,0.3857654232141653,0.4292792792792793,0.0018096692860752818
+half,1,2132,uav0000169,1,62.983898595409386,63.01287810721772,0.6376219865596421,0.0035971223021582736,0.0021021257855849055
+half,1,2132,uav0000170,1,76.13644039175954,76.14997806351455,0.7734614339550387,0.0,0.002995934614213701
+half,1,2132,uav0000173,1,22.245503754147023,22.28371977063076,0.2259073302463439,0.7239392352016762,0.001188103668530216
+half,1,2132,uav0000199,1,68.82685868373486,68.84328358208955,0.698079646437801,0.0006222775357809583,0.00046416501730362164
+half,1,2132,uav0000235,1,66.29309121861256,66.3218065003779,0.6740495051332075,0.11221449851042702,0.010260639150735029
+half,1,2132,uav0000304,1,72.36162870945479,72.37488274568227,0.73478616475555,0.0,0.004514154218757457
+half,1,2132,uav0000308,1,75.80745341614907,75.84960231381055,0.7707971997018865,0.0,0.0015043854301173933
+half,1,2132,uav0000329,1,74.12804586717631,74.16328801971541,0.752490707032766,0.0,0.0028146669882468914
+half,1,2132,uav0000331,1,71.27024722932651,71.33138969873664,0.7267907160224728,0.10741687979539642,0.006184415050591171
+half,1,2132,uav0000342,1,72.489016815634,72.50107250107251,0.736831437640809,0.07051961823966066,0.001043699712881101
+half,1,2132,uav0000349,1,29.899930986887508,30.018083182640144,0.30303607097293195,0.5652173913043478,0.002933706357956123
+half,1,2133,uav0000003,1,79.96031746031747,80.0656814449918,0.8156332893029022,0.0,0.0069619746769406365
+half,1,2133,uav0000076,1,40.22419744036165,40.25946275946276,0.4102963203000846,0.531109685695959,0.0009221995783709923
+half,1,2133,uav0000080,1,67.32539682539682,67.34863803972878,0.682525835439998,0.0008333333333333334,0.0018198593833115458
+half,1,2133,uav0000089,1,63.97170462387854,63.99434502258543,0.647615393469706,0.016666666666666666,0.0048101481498715225
+half,1,2133,uav0000090,1,76.59161490683229,76.61691542288555,0.780810926551572,0.0,0.009573534993330595
+half,1,2133,uav0000091,1,30.0,30.28241599670171,0.30502688479393375,0.6043478260869565,0.005974656472971929
+half,1,2133,uav0000126,1,88.25043530925883,88.2615268329554,0.9016806107165725,0.0,0.0020473266931354066
+half,1,2133,uav0000147,1,38.05019305019305,38.07594176797239,0.3855802458242098,0.4292792792792793,0.0016645351137346029
+half,1,2133,uav0000169,1,62.971051730044536,63.00004278440936,0.6375565860007444,0.0035971223021582736,0.002003275829943742
+half,1,2133,uav0000170,1,76.13644039175954,76.14997806351455,0.7735616747842311,0.0,0.002811230404574346
+half,1,2133,uav0000173,1,22.255481553543365,22.293692346048363,0.2259756318948906,0.7239392352016762,0.0011002222391949847
+half,1,2133,uav0000199,1,68.8001896464871,68.81663113006397,0.6980099064200135,0.0006222775357809583,0.0003180916931486046
+half,1,2133,uav0000235,1,66.27417600605287,66.30291005291005,0.6740803468463271,0.11221449851042702,0.010179182677989444
+half,1,2133,uav0000304,1,72.29537612146308,72.30866854273575,0.7339325340542249,0.0,0.0045543826492480816
+half,1,2133,uav0000308,1,75.44513457556936,75.48806941431668,0.7667308786523884,0.0,0.0019141690199031972
+half,1,2133,uav0000329,1,74.11211976429368,74.1473885046506,0.7524342423411315,0.0,0.0026917457275309566
+half,1,2133,uav0000331,1,71.24588966021192,71.30709426627794,0.7262625267011147,0.10741687979539642,0.006520901141630846
+half,1,2133,uav0000342,1,72.5672877846791,72.5793019910667,0.7374005511212399,0.07051961823966066,0.0009498125750841724
+half,1,2133,uav0000349,1,29.891304347826086,30.009472143287695,0.3027736824460497,0.5652173913043478,0.0032927265182283224
+native,-1,0,uav0000003,1,79.2989417989418,79.4088669950739,0.8087779149227846,0.0,0.0
+native,-1,0,uav0000016,1,80.35527690700106,80.37856770251136,0.820110593629913,0.05329153605015674,0.0
+native,-1,0,uav0000070,1,68.10515873015873,68.2457438934123,0.689800830278918,0.0,0.0
+native,-1,0,uav0000076,1,39.98289501817404,40.018315018315015,0.40769646521848546,0.531109685695959,0.0
+native,-1,0,uav0000080,1,66.65476190476191,66.67856151619682,0.6757833123900148,0.0008333333333333334,0.0
+native,-1,0,uav0000085,1,69.68196037539103,69.69749601968446,0.7069221333588014,0.016423357664233577,0.0
+native,-1,0,uav0000089,1,63.14699792960663,63.170235509120374,0.6387685180998988,0.016666666666666666,0.0
+native,-1,0,uav0000090,1,76.4751552795031,76.50061381404664,0.779589601695733,0.0,0.0
+native,-1,0,uav0000091,1,29.77225672877847,30.0556586270872,0.30305927214749984,0.6043478260869565,0.0
+native,-1,0,uav0000107,1,40.57017543859649,40.749414519906324,0.41130606282636284,0.46381578947368424,0.0
+native,-1,0,uav0000126,1,88.00060564766447,88.01209372637943,0.897482397244832,0.0,0.0
+native,-1,0,uav0000147,1,37.674817674817675,37.70073540447246,0.38105027824862764,0.4292792792792793,0.0
+native,-1,0,uav0000148,1,73.08283114734728,73.11028500619578,0.7423433926187181,0.0,0.0
+native,-1,0,uav0000149,1,73.37199837199837,73.3813388661744,0.7454924428820596,0.0,0.0
+native,-1,0,uav0000169,1,62.06320657759507,62.0930133059513,0.6275824117517774,0.0044964028776978415,0.0
+native,-1,0,uav0000170,1,75.05572441742655,75.07002801120449,0.7625582890280729,0.0,0.0
+native,-1,0,uav0000173,1,21.9336975230113,21.972076788830716,0.22341016534799107,0.7239392352016762,0.0
+native,-1,0,uav0000174,1,71.13081554460865,71.14189425770309,0.7213289090959187,0.0,0.0
+native,-1,0,uav0000176,1,16.098310291858677,16.200294550810014,0.16371991249088144,0.7935483870967742,0.0
+native,-1,0,uav0000199,1,67.78676623107239,67.80383795309167,0.6869511884911967,0.0006222775357809583,0.0
+native,-1,0,uav0000200,1,83.83458646616542,83.85455758485531,0.8569311620605408,0.0,0.0
+native,-1,0,uav0000204,1,53.92172069696499,53.966532383018276,0.546480684321322,0.248642779587405,0.0
+native,-1,0,uav0000205,1,71.52988855116514,71.5500485908649,0.7255178469294635,0.0,0.0
+native,-1,0,uav0000226,1,55.06144393241167,55.08303267572477,0.5535464106546122,0.0532258064516129,0.0
+native,-1,0,uav0000235,1,66.99768288646143,67.0256991685563,0.6809393704869708,0.11221449851042702,0.0
+native,-1,0,uav0000236,1,75.66045548654245,75.69444444444444,0.7693625685984299,0.0,0.0
+native,-1,0,uav0000237,1,72.8380315336837,72.87542729946736,0.7420254262079874,0.08695652173913043,0.0
+native,-1,0,uav0000238,1,81.3773382580722,81.38888888888889,0.829914337080466,0.0,0.0
+native,-1,0,uav0000239,1,83.11507936507937,83.12769436598782,0.8487047108465108,0.0,0.0
+native,-1,0,uav0000303,1,85.24014399859513,85.24628524628525,0.8697745493719662,0.0,0.0
+native,-1,0,uav0000304,1,72.28709454796412,72.30039176736744,0.7337260372006176,0.0,0.0
+native,-1,0,uav0000307,1,66.50981868373172,66.54761904761904,0.6737779286814658,0.052700922266139656,0.0
+native,-1,0,uav0000308,1,74.78260869565217,74.82698068381364,0.7598615894433952,0.0,0.0
+native,-1,0,uav0000329,1,73.34766682592769,73.38421178154064,0.7445241709095095,0.0,0.0
+native,-1,0,uav0000331,1,71.35549872122762,71.41642371234208,0.7272929184352707,0.10997442455242967,0.0
+native,-1,0,uav0000342,1,71.32000201989598,71.33267721503016,0.7250228673831308,0.07051961823966066,0.0
+native,-1,0,uav0000348,1,58.71783496007098,58.77445551864155,0.5917958282707648,0.055900621118012424,0.0
+native,-1,0,uav0000349,1,29.761904761904763,29.880306553000946,0.30192360533188184,0.5652173913043478,0.0
+
+===== stage230_group_metrics.csv =====
+arm,group,models,auc,official_style_auc,mean_valid_iou,valid_low_iou_fraction,native_good_frame_loss
+native,uav0000003,1,79.2989417989418,79.4088669950739,0.8087779149227846,0.0,0.0
+native,uav0000016,1,80.35527690700106,80.37856770251136,0.820110593629913,0.05329153605015674,0.0
+native,uav0000070,1,68.10515873015873,68.2457438934123,0.689800830278918,0.0,0.0
+native,uav0000076,1,39.98289501817404,40.018315018315015,0.40769646521848546,0.531109685695959,0.0
+native,uav0000080,1,66.65476190476191,66.67856151619682,0.6757833123900148,0.0008333333333333334,0.0
+native,uav0000085,1,69.68196037539103,69.69749601968446,0.7069221333588014,0.016423357664233577,0.0
+native,uav0000089,1,63.14699792960663,63.170235509120374,0.6387685180998988,0.016666666666666666,0.0
+native,uav0000090,1,76.4751552795031,76.50061381404664,0.779589601695733,0.0,0.0
+native,uav0000091,1,29.77225672877847,30.0556586270872,0.30305927214749984,0.6043478260869565,0.0
+native,uav0000107,1,40.57017543859649,40.749414519906324,0.41130606282636284,0.46381578947368424,0.0
+native,uav0000126,1,88.00060564766447,88.01209372637943,0.897482397244832,0.0,0.0
+native,uav0000147,1,37.674817674817675,37.70073540447246,0.38105027824862764,0.4292792792792793,0.0
+native,uav0000148,1,73.08283114734728,73.11028500619578,0.7423433926187181,0.0,0.0
+native,uav0000149,1,73.37199837199837,73.3813388661744,0.7454924428820596,0.0,0.0
+native,uav0000169,1,62.06320657759507,62.0930133059513,0.6275824117517774,0.0044964028776978415,0.0
+native,uav0000170,1,75.05572441742655,75.07002801120449,0.7625582890280729,0.0,0.0
+native,uav0000173,1,21.9336975230113,21.972076788830716,0.22341016534799107,0.7239392352016762,0.0
+native,uav0000174,1,71.13081554460865,71.14189425770309,0.7213289090959187,0.0,0.0
+native,uav0000176,1,16.098310291858677,16.200294550810014,0.16371991249088144,0.7935483870967742,0.0
+native,uav0000199,1,67.78676623107239,67.80383795309167,0.6869511884911967,0.0006222775357809583,0.0
+native,uav0000200,1,83.83458646616542,83.85455758485531,0.8569311620605408,0.0,0.0
+native,uav0000204,1,53.92172069696499,53.966532383018276,0.546480684321322,0.248642779587405,0.0
+native,uav0000205,1,71.52988855116514,71.5500485908649,0.7255178469294635,0.0,0.0
+native,uav0000226,1,55.06144393241167,55.08303267572477,0.5535464106546122,0.0532258064516129,0.0
+native,uav0000235,1,66.99768288646143,67.0256991685563,0.6809393704869708,0.11221449851042702,0.0
+native,uav0000236,1,75.66045548654245,75.69444444444444,0.7693625685984299,0.0,0.0
+native,uav0000237,1,72.8380315336837,72.87542729946736,0.7420254262079874,0.08695652173913043,0.0
+native,uav0000238,1,81.3773382580722,81.38888888888889,0.829914337080466,0.0,0.0
+native,uav0000239,1,83.11507936507937,83.12769436598782,0.8487047108465108,0.0,0.0
+native,uav0000303,1,85.24014399859513,85.24628524628525,0.8697745493719662,0.0,0.0
+native,uav0000304,1,72.28709454796412,72.30039176736744,0.7337260372006176,0.0,0.0
+native,uav0000307,1,66.50981868373172,66.54761904761904,0.6737779286814658,0.052700922266139656,0.0
+native,uav0000308,1,74.78260869565217,74.82698068381364,0.7598615894433952,0.0,0.0
+native,uav0000329,1,73.34766682592769,73.38421178154064,0.7445241709095095,0.0,0.0
+native,uav0000331,1,71.35549872122762,71.41642371234208,0.7272929184352707,0.10997442455242967,0.0
+native,uav0000342,1,71.32000201989598,71.33267721503016,0.7250228673831308,0.07051961823966066,0.0
+native,uav0000348,1,58.71783496007098,58.77445551864155,0.5917958282707648,0.055900621118012424,0.0
+native,uav0000349,1,29.761904761904763,29.880306553000946,0.30192360533188184,0.5652173913043478,0.0
+half,uav0000003,2,79.96031746031747,80.0656814449918,0.8156370964292883,0.0,0.006861881088667985
+half,uav0000016,2,80.26571130019406,80.28914226097325,0.819031664219128,0.05172413793103448,0.01246629880587391
+half,uav0000070,2,67.29910714285714,67.44386873920553,0.68180300148894,0.0,0.009813511297029833
+half,uav0000076,2,40.216561287760776,40.251831501831504,0.4102518314768334,0.531109685695959,0.0008966357138623625
+half,uav0000080,2,67.31547619047619,67.33872566512034,0.6825795871839884,0.0008333333333333334,0.001936066262910872
+half,uav0000085,2,70.35106013208203,70.366189028803,0.7141275368576392,0.014902676399026763,0.005761974217615673
+half,uav0000089,2,63.95445134575569,63.9771042377849,0.6475505253806416,0.017028985507246377,0.00514970733642499
+half,uav0000090,2,76.61102484472049,76.6362990243587,0.7810679777590646,0.0,0.009385375004962705
+half,uav0000091,2,29.937888198757765,30.220573077715937,0.30426707802785924,0.6043478260869565,0.00773120782615632
+half,uav0000107,2,40.625,40.80405932864949,0.4118622963368447,0.4605263157894737,0.006006634325390071
+half,uav0000126,2,88.27314709667651,88.28420256991686,0.901726506015351,0.0,0.002030744631390841
+half,uav0000147,2,38.05555555555556,38.08130185887953,0.38567283451918755,0.4292792792792793,0.0017371021999049423
+half,uav0000148,2,73.43731537279925,73.46432996990617,0.7450751828781579,0.0,0.009595926274059367
+half,uav0000149,2,74.46479446479447,74.47366815158358,0.7567083115276687,0.0,0.0015522316283720695
+half,uav0000169,2,62.97747516272696,63.006460445813545,0.6375892862801933,0.0035971223021582736,0.0020527008077643235
+half,uav0000170,2,76.13644039175954,76.14997806351455,0.7735115543696349,0.0,0.0029035825093940235
+half,uav0000173,2,22.250492653845193,22.288706058339564,0.22594148107061723,0.7239392352016762,0.0011441629538626002
+half,uav0000174,2,72.02736726874659,72.03803396358543,0.7307984719634024,0.0,0.006387835485402041
+half,uav0000176,2,15.898617511520737,16.00085910652921,0.16144854747248275,0.7954838709677419,0.01494543238957472
+half,uav0000199,2,68.81352416511098,68.82995735607676,0.6980447764289073,0.0006222775357809583,0.0003911283552261131
+half,uav0000200,2,85.35087719298247,85.36819281127512,0.8717359862553669,0.0,0.0009421515011641792
+half,uav0000204,2,54.84980094100615,54.89360603243466,0.5567830528678904,0.249728555917481,0.0038467875100311587
+half,uav0000205,2,73.11651469098277,73.13532555879495,0.7425053046692301,0.0,0.0006971580509866809
+half,uav0000226,2,55.98822324628776,56.00931398889486,0.5632263222118059,0.05376344086021505,0.0013092220323949765
+half,uav0000235,2,66.28363361233272,66.31235827664398,0.6740649259897673,0.11221449851042702,0.010219910914362237
+half,uav0000236,2,75.44513457556936,75.47949735449734,0.7680838549951803,0.0,0.010841854203034375
+half,uav0000237,2,73.6024844720497,73.63860402257731,0.7498736250382236,0.08695652173913043,0.007250805847388398
+half,uav0000238,2,80.8828785893006,80.89484126984127,0.824197493684061,0.0,0.012685409558728994
+half,uav0000239,2,82.79017857142857,82.80313165849066,0.8455198632315559,0.0,0.009720801651809701
+half,uav0000303,2,85.63379869464688,85.63969813969814,0.8738629819561099,0.0,0.0035311423795440205
+half,uav0000304,2,72.32850241545893,72.34177564420901,0.7343593494048875,0.0,0.004534268434002769
+half,uav0000307,2,67.27209988079554,67.30889724310777,0.6816249928242475,0.055994729907773384,0.005763521163598236
+half,uav0000308,2,75.62629399585921,75.66883586406362,0.7687640391771375,0.0,0.0017092772250102953
+half,uav0000329,2,74.120082815735,74.15533826218301,0.7524624746869488,0.0,0.002753206357888924
+half,uav0000331,2,71.25806844476921,71.3192419825073,0.7265266213617938,0.10741687979539642,0.006352658096111009
+half,uav0000342,2,72.52815230015655,72.5401872460696,0.7371159943810245,0.07051961823966066,0.0009967561439826367
+half,uav0000348,2,60.30020703933747,60.35437430786267,0.6091432528387545,0.055900621118012424,0.001039707780140163
+half,uav0000349,2,29.895617667356795,30.013777662963918,0.30290487670949084,0.5652173913043478,0.0031132164380922225
+full,uav0000003,2,80.05952380952382,80.16420361247947,0.8159060530284367,0.0,0.010743876176406816
+full,uav0000016,2,79.65741155396327,79.68179447052685,0.8131019331242142,0.05172413793103448,0.02009757268458086
+full,uav0000070,2,66.46825396825398,66.61732050333086,0.6725974285781602,0.0,0.019866866948608106
+full,uav0000076,2,40.387611106020344,40.42277167277167,0.41249953833356867,0.531109685695959,0.001391021840486591
+full,uav0000080,2,67.9920634920635,68.0147496134174,0.6886746932742744,0.0008333333333333334,0.002425837266366965
+full,uav0000085,2,70.73919592167766,70.75408886959039,0.7179117966846669,0.015510948905109491,0.010107876951399895
+full,uav0000089,2,64.84644582470669,64.86845281197199,0.6565044115962622,0.017391304347826087,0.007569396381373253
+full,uav0000090,2,76.63366977225672,76.6589132260774,0.7809000213969413,0.0,0.01673633637491406
+full,uav0000091,2,30.10351966873706,30.385487528344676,0.3062273880558345,0.6043478260869565,0.015066355690707299
+full,uav0000107,2,40.6171679197995,40.79625292740047,0.41279835489613875,0.45723684210526316,0.010080014659900768
+full,uav0000126,2,88.62517980165039,88.63567649281934,0.9050173946932594,0.0,0.0019663658326445656
+full,uav0000147,2,38.527456027456026,38.552989858708,0.39029649067444727,0.42905405405405406,0.00220836937616493
+full,uav0000148,2,73.52298239395013,73.54989083613617,0.7470215523451695,0.0,0.012876627915714825
+full,uav0000149,2,75.49654049654049,75.50497345456765,0.7673965865971433,0.0,0.002209333068676115
+full,uav0000169,2,63.93456663240836,63.962691995037005,0.6478855834887857,0.0022482014388489208,0.0024505397073613204
+full,uav0000170,2,77.15130023640663,77.16411865951198,0.7839398679866045,0.0,0.003341954402705067
+full,uav0000173,2,22.523634912320087,22.561705310396405,0.22889659413003038,0.7236773179675222,0.0008684016898115586
+full,uav0000174,2,72.97974822112752,72.98997724089637,0.7402296892351972,0.0,0.009452240564247639
+full,uav0000176,2,15.655913978494624,15.758468335787922,0.15921854927592138,0.7974193548387096,0.029777350505336767
+full,uav0000199,2,69.90547307908851,69.9212271973466,0.7094371101791629,0.0006222775357809583,0.0005505897080841181
+full,uav0000200,2,86.57894736842105,86.5941122508548,0.8841525591090345,0.0,0.0008374830903537319
+full,uav0000204,2,55.95367354325009,55.996281375890916,0.5672294906073712,0.249728555917481,0.0035728116674458256
+full,uav0000205,2,74.82877406281662,74.84612892776158,0.761128504336225,0.0,0.00031805558926275955
+full,uav0000226,2,56.95084485407066,56.97141833627593,0.5730326967413679,0.054569892473118276,0.0018908007243430998
+full,uav0000235,2,65.58613514919374,65.61555177626605,0.667227994581447,0.11221449851042702,0.01727358668088267
+full,uav0000236,2,75.01449275362319,75.04960317460316,0.762325121545433,0.0,0.022765161760268417
+full,uav0000237,2,74.05637840420448,74.09174020192384,0.754667318742668,0.08528428093645485,0.009494230096387522
+full,uav0000238,2,80.09452321378927,80.10714285714286,0.8157747461914748,0.0,0.021058024210831482
+full,uav0000239,2,82.24950396825396,82.26301967196866,0.8398702833790419,0.0,0.014896710454030966
+full,uav0000303,2,85.8020897357099,85.80788580788581,0.8764067875367691,0.0,0.004261926454796539
+full,uav0000304,2,72.3174603174603,72.33073994371792,0.7345414067404297,0.0,0.007812198135331608
+full,uav0000307,2,67.3254281949934,67.36215538847117,0.6825178226409649,0.06324110671936758,0.012091345489668032
+full,uav0000308,2,76.36128364389234,76.40223117446544,0.7771390581131836,0.0,0.0011150262121470194
+full,uav0000329,2,74.7372193024367,74.77144447094363,0.7596757248705499,0.0,0.003981320787013052
+full,uav0000331,2,71.30069419071977,71.36175898931,0.7264507501959747,0.10485933503836317,0.008228727158528595
+full,uav0000342,2,73.65676917638743,73.6682060211472,0.7493399389527309,0.07051961823966066,0.00044813657566505037
+full,uav0000348,2,61.8271221532091,61.87892211148024,0.6265021525511987,0.05512422360248447,0.000628929476319366
+full,uav0000349,2,29.947377501725327,30.065443899078616,0.30346552168842233,0.5652173913043478,0.005958906477063897
+
+===== stage230_summary.csv =====
+arm,source_groups,auc,official_style_auc,mean_valid_iou,valid_low_iou_fraction,native_good_frame_loss
+native,38,64.41845141920605,64.46486180035834,0.6546014764206,0.13141385159819377,0.0
+half,38,64.89852307085562,64.94442024157092,0.6596697515781397,0.13134492114268712,0.005159420905318863
+full,38,65.27411516712114,65.3197247630607,0.6636291820025924,0.13136668913110797,0.008326850231206084
+
+===== stage230_paired.csv =====
+contrast,metric,primary,exploratory,videos,mean_delta,median_delta,ci_low,ci_high,positive,negative,worst_leave_one_video_out
+half_minus_full,auc,True,False,38,-0.3755920962655156,-0.3125874817243872,-0.5773062844481517,-0.1689381360851065,9,29,-0.40819872520791234
+half_minus_full,official_style_auc,False,False,38,-0.37530452148977966,-0.31223658747966354,-0.5767631620235744,-0.16901284343017256,9,29,-0.4077870284455755
+half_minus_full,mean_valid_iou,False,False,38,-0.003959430424452622,-0.003123000868660769,-0.006103587069587649,-0.001780053122127017,9,29,-0.004315241325404851
+half_minus_full,valid_low_iou_fraction,False,False,38,-2.176798842083483e-05,0.0,-0.0005337858488428133,0.00038672136606558494,7,5,-0.00011126100660006033
+half_minus_full,native_good_frame_loss,False,False,38,-0.0031674293258872207,-0.002059746655708355,-0.004427106417770669,-0.0020176673071630002,8,30,-0.0032690963620696663
+half_minus_native,auc,False,False,38,0.4800716516495478,0.5271844908830161,0.2871051745435919,0.6694590743836327,30,8,0.45016477359095114
+half_minus_native,official_style_auc,False,False,38,0.47955844121258523,0.5251136716653946,0.2868788352470112,0.6686952347092731,30,8,0.449674156706708
+half_minus_native,mean_valid_iou,False,False,38,0.005068275157539828,0.005709415532266754,0.003066078175549729,0.007052107450583582,30,8,0.004736406254554698
+half_minus_native,valid_low_iou_fraction,False,False,38,-6.893045550666363e-05,0.0,-0.00039512217386302313,0.0002486876033419649,5,5,-0.00015981526894289042
+half_minus_native,native_good_frame_loss,False,False,38,0.005159420905318863,0.004190527972016964,0.003918309868399996,0.00645219192908551,38,0,0.004894934108447083
+full_minus_native,auc,False,False,38,0.8556637479150636,0.7880957609218555,0.46074660643900145,1.2444011298703852,30,8,0.7896307272735389
+full_minus_native,official_style_auc,False,False,38,0.8548629627023648,0.7849364791288522,0.46059361637670226,1.2429899349804985,30,8,0.7888841147511672
+full_minus_native,mean_valid_iou,False,False,38,0.00902770558199245,0.008137445703963242,0.00487980370559819,0.01310974505205024,30,8,0.00830924742456626
+full_minus_native,valid_low_iou_fraction,False,False,38,-4.7162467085828796e-05,0.0,-0.0007495623909588011,0.000747440794659521,5,9,-0.00033330697844566006
+full_minus_native,native_good_frame_loss,False,False,38,0.008326850231206084,0.006764151429218575,0.005990953167791726,0.0108151193312935,38,0,0.007747106980553903
+
+===== stage230_sequence_equal.csv =====
+arm,sequences,auc,official_style_auc,mean_valid_iou,valid_low_iou_fraction,native_good_frame_loss
+native,38,64.41845141920605,64.46486180035834,0.6546014764206,0.13141385159819377,0.0
+half,38,64.89852307085562,64.94442024157092,0.6596697515781397,0.13134492114268714,0.005159420905318862
+full,38,65.27411516712112,65.31972476306069,0.6636291820025925,0.13136668913110797,0.00832685023120608
+
+===== stage230_model_summary.csv =====
+arm,model_fold,seed,sequences,auc,official_style_auc,mean_valid_iou,valid_low_iou_fraction,native_good_frame_loss
+full,0,2132,19,68.19134584460333,68.23363611336984,0.6932529253136122,0.09647599220353416,0.011670027011768981
+full,0,2133,19,68.21065338762286,68.25280354373497,0.6934716403830363,0.09613867552583669,0.01004401112635446
+full,1,2132,19,62.37784206414984,62.42682227739183,0.6342262483315358,0.16642407059902475,0.005820092334066277
+full,1,2133,19,62.316619372108455,62.365637117746154,0.6335659139821849,0.16642801819603625,0.005773270452634609
+half,0,2132,19,67.88479676145509,67.9271444409496,0.6899676432884985,0.09610796291015672,0.006821212403139161
+half,0,2133,19,67.86269493195351,67.90502744712516,0.6897599086395743,0.0959952866298316,0.00624809350234911
+half,1,2132,19,61.93247894800493,61.98192083996859,0.6295889245075736,0.16665728692804216,0.0038783790032532843
+half,1,2133,19,61.91412164200891,61.963588238240284,0.6293625298769124,0.166619148102718,0.00368999871253389
+native,-1,0,38,64.41845141920605,64.46486180035834,0.6546014764206,0.13141385159819377,0.0
+
+===== stage230_execution.csv =====
+cohort,sequences,source_groups,full_trajectories,new_training_updates,strengths,workers,offline,exploratory,wall_seconds
+dev,38,38,190,0,0|0.5|1,1,True,False,3600.3625599220395

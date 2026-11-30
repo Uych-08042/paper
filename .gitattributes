@@ -356,6 +356,15 @@ tools/review_stage227_results.py text eol=lf
 tools/stage228_deployment_cost.py text eol=lf
 tools/stage229_uav123_transfer.py text eol=lf
 tools/stage230_adapter_strength.py text eol=lf
+tools/stage231_selection_common.py text eol=lf
+tools/stage231_selectability.py text eol=lf
+tools/test_stage231_selectability.py text eol=lf
+tools/run_stage231_selectability.sh text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md text eol=lf
+tools/review_stage230_results.py text eol=lf
+docs/experiments/06_sgla_uav_tracking/STAGE230_RESULTS_REVIEW.md text eol=lf
+docs/experiments/06_sgla_uav_tracking/results/stage230_dev_results_20261130T072325Z_1632910.txt -text
+docs/experiments/06_sgla_uav_tracking/results/stage230_uav123_results_20261130T103649Z_1632910.txt -text
 tools/test_stage230_adapter_strength.py text eol=lf
 tools/run_stage230_adapter_strength.sh text eol=lf
 docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md text eol=lf

@@ -2,6 +2,10 @@
 
 更新日期：2026-11-30（Asia/Hong_Kong）
 
+**Stage-231已按最新授权实现可选择性诊断，见0.258；真实GPU待服务器。** 复用230同原生状态native/half/full，测GT选择上限与原生4响应信号的线性净收益探针。为避免泄漏，每适配器只在其19fit源收集标签/拟合、19held源评价；新增38 native+152fit轨迹，UAV123只补123 native并冻结复用开发探针。适配器0更新、CPU探针4次拟合。8政策含fit最佳常量、低置信、同动作预算离线打乱与不可部署oracle；主probe−fit_best AUC。4项CPU测试40.304秒通过，含两完整合成队列/目标域参数精确复制/GT不改变非oracle动作/来源与续用；9表TXT/队列与离线后台齐备。本机无CUDA/物理树，不代启动GPU或commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md)
+
+**最新：Stage-230两队列真实结果已复核，见0.257；是取舍，开发主提升未通过。** 开发native/half/full AUC64.418451/64.898523/65.274115，half−full−.375592、名义CI[−.577306,−.168938]、9正29负；half−native+.480072、CI[+.287105,+.669459]，保留56.1%原生增益。UAV123探索91path half−full+.106692、CI[+.038868,+.174756]；half−native+.009010、CI[−.057964,+.077182]，未建立跨域正增益/等效。好帧损伤开发/探索约减38.04%/38.84%，不是恢复全保；开销仍7block/2head。两队列各11表、190/1107摘要全部汇总配对复算差0，原生/full114/615历史摘要精确。建议先查可观测信号能否预测选择净收益，不直接门控或扫α；231未启动。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE230_RESULTS_REVIEW.md)
+
 **Stage-230已按最新授权实现固定半强度对照，见0.256；真实GPU待服务器。** 用户先搁置66.9复现问题，直接检验修正强度。冻结226后置4权重，只新增特征α.5，不训练/选模/扫α；α0直接原特征、α1直接原适配，保持原生状态。开发38源OOF190轨迹、主half−full AUC；UAV123全123序列/91path1107轨迹单列探索，默认依次执行两队列不按开发分数改方案。原生/full精确绑定226/229，0/1端点、状态链、SHA/续跑/11表TXT。3项CPU测试65.462秒通过，含六路由端点和两完整合成队列；本机无CUDA/真实树，不代启动GPU、commit/push。[协议与入口](docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md)
 
 **最新：Stage-229真实UAV123迁移已复核，见0.255；主增益未建立。** 91目录等权native/pre/post AUC66.176229/66.173396/66.078547；主post−native−.097683、名义CI[−.230614,+.036026]、42正49负；post−pre−.094849、CI[−.139279,−.051058]、28正62负1平，四模型对对应pre均负。123序列等权排初始化同方向，原生含首帧66.514288与旧66.5143对齐。11表/1107摘要/六类汇总配对复算差0，8权重来源精确、18控制通过报告。VisDrone收益与228速度事实保留，但不支持普遍跨域定位提升；本轮未设非劣，不以跨零称等效。229完成，230未启动。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE229_RESULTS_REVIEW.md)
@@ -3989,6 +3993,36 @@ post/native纯跟踪比1.367688、含读图1.131216，仍慢36.7688%/13.1216%，
 默认STAGE230_ROOT=output/stage230/fixed_post_strength_v1，分dev/uav123；bash tools/run_stage230_adapter_strength.sh默认先开发再探索，可STAGE230_COHORT=dev/uav123分开调度，开发质量负也按计划继续探索，程序控制失败停止。GPU0单进程offline、总体进度、nohup后台，自动分别stage230_dev_results_*.txt与stage230_uav123_results_*.txt。开发需要226与七开发树；探索另需229物理run/原包/UAV123；无需194/208训练缓存或227确认树。
 
 3项完整CPU回归65.462秒通过：真实小CENTER、原始public backbone/track方法体，六选层α0/1端点精确/半强度公式/模板保持/权重不变，非法α拒绝；两队列190+1107合成轨迹（每条2搜索帧）、114+615源桥接、11表/队列、分组统计/缺格点拒绝、229原包SHA、缓存续用/产物篡改拒绝。Python3.10/CLI/Bash语法/diff通过。旧226/229/230建议未被写回成成功实验；本机无CUDA与真实物理树，真实分数待服务器，未登录启动、commit/push。[协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage230_local_validation_20261130.json)。
+
+### 0.257 Stage-230真实结果：固定减半牺牲开发增益、缓解UAV123负均值
+
+用户同时提供stage230_dev_results_20261130T072325Z_1632910.txt和stage230_uav123_results_20261130T103649Z_1632910.txt；原字节分别179884/19025948，SHA分别f14fa7dc5001b190987d0ff928dc89146a6fc5541243b7c1e5813180cfbb5005、24ee4105326c519de84971c6c8417dd30ec259404e507e4388ef243788df3c81。各11表/两个JSON/固定设计/协议/4后置模型state/PT SHA/fit与held来源/清单/runtime绑定通过；开发代码59精确8仅EOL，探索60精确9仅EOL。α0/1端点4/8均报告精确，原生/full114/615轨迹精确历史报告；对应摘要AUC/IoU/低IoU/好帧损失逐行精确226/229至1e−12。
+
+190/1107摘要重算全部source_model/group_metrics/summary/paired/sequence_equal/model_summary，六类最大差均0。开发native/half/full AUC64.418451/64.898523/65.274115；唯一主要half−full−.375592、名义CI[−.577306,−.168938]、9正29负，中位−.312587，最差留一−.408199。half−native+.480072、CI[+.287105,+.669459]、30正8负，均值保留full增益56.105%。四fold/seed模型half−full均负（−.306549/−.347958/−.445363/−.402498），不能因支持项正而宣布主提升通过。
+
+UAV123探索91path native/half/full66.176229/66.185239/66.078547；half−full+.106692、名义CI[+.038868,+.174756]、53正38负；half−native+.009010、CI[−.057964,+.077182]、49正42负。123序列等权排初始化half66.436680仍略低native66.455289，含首帧66.495743对66.514288；不能称迁移正增益/不退步/等效已建立。四模型序列等权half−full均正（+.249905/+.210267/+.041043/+.042995），不挑最好fold。两域方向差是描述，不冒充预设正式交互检验。
+
+开发原生好帧IoU损失full.008327→half.005159，差−.003167、CI[−.004427,−.002018]、30源减少8增加，均值损伤降38.039%；探索full.012688→half.007760，差−.004928、CI[−.005571,−.004303]、88path减少2增1平，降38.838%。这是好帧下降正部均值，不是丢帧比例，也不代表恢复全保；本轮未输出逐恢复表。低IoU差异区间跨零，两队列meanIoU方向随AUC。三布尔开发False/True/True、探索True/False/True（half超full/超native/损伤下降）。
+
+每队列单worker/offline，开发3600.36秒约1时，探索11588.19秒约3时13分8秒；382/2216内部文件仅哈希引用，本机无原张量/逐帧数组/GT/像素或GPU重演，不独立证明全部逐帧链和时序。半/full均7block/2head，参数相同，无新增速度结果，不能称双头成本已降低。
+
+结论为真实收缩取舍：半强度保留部分开发收益、降低损伤并缓解探索域负均值，但开发相对full明显下降，不能称半强度普遍更优、全强度过冲是已确立主因或门控必有效。后续建议先用相同原生状态的native/half/full缓存核理想选择上限与净收益分布，再看在线原生信号可否预测净收益；GT限离线标签/oracle，门控拟合/评价源隔离。无可预测性就不直接追加门控；若新门控，须固定half/full及等触发预算简单控制。UAV123继续探索身份，不扫α/挑fold，未见数据清点可并行。231未实现、不改冻结协议、不训练/commit/push。[完整复核](docs/experiments/06_sgla_uav_tracking/STAGE230_RESULTS_REVIEW.md) · [开发机器核验](docs/experiments/06_sgla_uav_tracking/results/stage230_dev_review_audit_20261130.json) · [探索机器核验](docs/experiments/06_sgla_uav_tracking/results/stage230_uav123_review_audit_20261130.json)。
+
+### 0.258 Stage-231可选择性：原生响应净收益探针与oracle诊断入口已实现
+
+用户在230结果复核后授权执行下一步。实验不是正式部署门控，也不做延迟加速声明；先用同原生状态native/half/full的既有框核选择空间，再检验原生在线信号的预测增量。新增stage231_selection_common.py/stage231_selectability.py/test/shell及独立协议，原230/226冻结实验不改。严格绑定230两原包SHA和物理manifest/decision/NPZ/receipt，校验source230原代码与协议；适配器继续冻结226后置4模型，0适配训练更新。
+
+230无原生响应图，须补原生推理。新native_features临时head hook采raw peak、Hann peak、3×3之外主次峰相对差、归一化Hann熵4标量；只输入原生CENTER响应，不用适配响应/框、GT或未来帧。完整native状态/框逐帧精确桥接230，hook异常清理。开发38原生轨迹补采；为防止二层交叉拟合混入另一适配器训练过的held标签，每fold/seed只在原19fit源额外收half/full，共152fit轨迹，开发新GPU轨迹190。探针fit标签对冻结适配器是训练内，诚实记录，held19仍源隔离；不能把38个跨适配器OOF标签随便再切成训练/测试。
+
+4个CPU闭式加权ridge探针（λ固定1e−3，4输入+截距、2输出，截距不惩罚），预测IoU_half/full−IoU_native。按源等权、有效帧源内等权，均值/尺度和低置信阈值全fit源估计，scale下限1e−6。决策argmax(0,half收益,full收益)，平局native→half→full；不扫描超参。UAV123只补123 native轨迹，读取开发同4探针（normalizer/coef/阈值/常量选择均冻结），所有UAV123 GT仅评分/oracle，不拟合或校准。目标域流程先验证开发来源身份再开始重放。
+
+八政策：native/half/full，fit_best（19fit源AUC选一个固定动作）、low_conf（fit源raw peak加权30%分位触发full）、probe、shuffled（同序列打乱probe动作且精确保留3动作数，离线预算控制非在线算法）、oracle（GT IoU逐帧择优不可部署、不用于拟合）。输出政策仍保持原生状态，离线选框质量重放有效；不代表实际分支跳过已实现。主开发probe−fit_best AUC，38源先seed平均再源等权，20000次bootstrap/24194；对native/half/full/低置信/打乱和oracle−fit_best为支持比较，6指标含触发比例共42配对。触发比例不换算延迟。UAV123按原91path来源代理全部exploratory，另报123序列等权。
+
+默认STAGE231_ROOT=output/stage231/native_response_selectability_v1，分dev/uav123，bash tools/run_stage231_selectability.sh先开发再探索，质量无论正负都继续固定方案，控制错误停。可STAGE231_COHORT=dev/uav123分开，UAV123必须有完成dev探针，STAGE231_PROBE_ROOT可指定。GPU0单进程offline、总体进度、nohup后台、完整原生/fit视频/探针/动作原子续用，runtime锁定。需要226、230两物理队列/原包、checkpoint/七开发树/UAV123；无需194缓存/227确认。
+
+每队列9表TXT。开发scope4/replay190/seed_video570/source_model570/group_metrics304/summary8/paired42/sequence_equal8/execution1；探索scope4/replay1107/seed_video3567/source_model2639/group_metrics728/summary8/paired42/sequence_equal8/execution1。探针训练4次明确非完全0训练，但适配器0更新。oracle空间小才说明现候选选择余地小；oracle高probe无增量只限制当前4信号+线性探针，不宣称所有信号不可能。若正也须新数据/实际门控执行验证，不能自动上软写回/门控网络。
+
+4项CPU回归40.304秒通过，真实小CENTER与原始public方法、两完整合成队列（每条2搜索帧），38/123原生特征、152fit轨迹、4探针和目标域参数精确复制；源均衡重复不变/fit-held重叠拒绝、GT改变不影响非oracle动作、oracle平局原生/打乱计数一致、实际230原包及改字节拒绝、hook异常清理/缓存复用/输出拒篡改。ResourceWarning作错误全通过，Python3.10/CLI/Bash语法/diff通过。本机无CUDA/真实树，实际oracle上限及预测增量待服务器，无GPU真实结果/服务器启动/commit/push。[协议与后台](docs/experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md) · [本地核验](docs/experiments/06_sgla_uav_tracking/results/stage231_local_validation_20261130.json)。
 
 ## 1. 接手后首先要知道的结论
 

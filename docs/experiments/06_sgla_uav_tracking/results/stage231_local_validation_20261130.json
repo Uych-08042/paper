@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "stage": 231,
+  "status": "CPU_PASSED_REAL_SELECTABILITY_NOT_RUN",
+  "tests": 4,
+  "seconds": 40.304,
+  "synthetic_policy_video_rows": {
+    "dev": 570,
+    "uav123": 3567
+  },
+  "synthetic_search_frames_per_sequence": 2,
+  "policies": 8,
+  "tables_per_cohort": 9,
+  "new_adapter_training_updates": 0,
+  "linear_probe_training_runs": 4,
+  "new_dev_native_trajectories": 38,
+  "new_dev_fit_adapter_trajectories": 152,
+  "new_uav_native_trajectories": 123,
+  "original_public_methods_and_real_small_CENTER": true,
+  "native_response_exact_to_original_boxes": true,
+  "source_isolated_probe_fit": true,
+  "source_weight_invariance_to_frame_duplication": true,
+  "gt_changes_do_not_change_nonoracle_actions": true,
+  "oracle_ties_prefer_native": true,
+  "shuffled_action_counts_exact": true,
+  "uav_probe_parameters_identical_to_development": true,
+  "actual_stage230_bundle_bindings_tested": true,
+  "hook_exception_cleanup": true,
+  "complete_cache_resume_and_artifact_tamper_rejection": true,
+  "python310_ast": true,
+  "cli_help": true,
+  "bash_syntax": true,
+  "diff_check": true,
+  "resource_warning_as_error": true,
+  "limitations": [
+    "CPU uses synthetic RGB and 8-dimensional token fixtures with two search frames per sequence, not real benchmark performance.",
+    "No local CUDA or real Stage226/230/data trees; no real selectability, GPU latency or deployed gate claimed.",
+    "Probe fit targets are in-sample for each frozen adapter; probe evaluation sources are disjoint, target-domain probes are frozen.",
+    "Oracle uses GT and shuffled-budget policy uses full action sequence; neither is an online algorithm.",
+    "No server login, old experiment edits, commit or push."
+  ],
+  "files": {
+    "tools/stage231_selection_common.py": "b29c4ede4209acd79a68a7e8ce0ab634a75b951096d82cc852c4770c670a4f26",
+    "tools/stage231_selectability.py": "96eb8f6c93a0439ec1ea781c0c26fdaaf84a2f0f50e9461da190d8193e5f75ec",
+    "tools/test_stage231_selectability.py": "307e96c46f657cd74e980f4ed184520dbba701257252c424923589071dad4d2a",
+    "tools/run_stage231_selectability.sh": "0fcdc9b089fcccc38dec0de2b93b334c36a1d05b9258aaf1e6a5ebe710f13081",
+    "docs/experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md": "d8b1f629510c7d0faf284c554e35005b99b403003fa4a7bcd7ad162240d75775"
+  }
+}

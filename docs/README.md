@@ -1,5 +1,9 @@
 # 实验说明索引
 
+Stage-231已实现同状态选择上限/净收益可预测性诊断：复用230候选，原生4响应标量→固定ridge线性探针，19fit训练/19held评价，UAV123冻结加载开发探针、GT只作评分/oracle。新增38 native+152fit轨迹，目标域123 native；适配器0更新、CPU探针4拟合。8政策含fit最佳固定/低置信/同动作数离线打乱/oracle，主probe−fit_best AUC，9表TXT/队列。4项CPU完整测试40.304秒通过，含两合成队列、目标域参数精确复制和无GT动作泄漏；真实GPU待服务器。[协议与入口](experiments/06_sgla_uav_tracking/STAGE231_SELECTABILITY.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage231_local_validation_20261130.json)
+
+Stage-230两队列结果已复核：开发native/half/full64.4185/64.8985/65.2741，主half−full−.3756、名义区间全负；half仍超原生+.4801，保留56.1%增益。UAV123探索half−full+.1067区间正，但half−native+.0090区间跨零；未建立跨域增益或等效。好帧损伤开发/探索约减38.04%/38.84%，四模型方向一致；双头成本未变。22表及两队列190/1107摘要汇总配对复算差0，历史原生/full精确。建议先核选择净收益可预测性，不直接加门控/扫α。以下待运行描述为历史。[完整复核](experiments/06_sgla_uav_tracking/STAGE230_RESULTS_REVIEW.md) · [开发核验](experiments/06_sgla_uav_tracking/results/stage230_dev_review_audit_20261130.json) · [探索核验](experiments/06_sgla_uav_tracking/results/stage230_uav123_review_audit_20261130.json)
+
 Stage-230已实现固定半强度后置对照，取代未实现的原生复现审计建议：冻结权重/0训练/不扫α，只新增特征α.5，原生状态推进保持。开发38源OOF190轨迹主half−full AUC，UAV123全123序列/91path1107轨迹另列探索；原生/full精确绑定226/229，端点与状态链/SHA/续跑、每队列11表TXT/离线后台。3项CPU回归65.462秒通过，含六路由精确端点、两合成全队列与篡改拒绝；真实GPU待服务器。[协议与入口](experiments/06_sgla_uav_tracking/STAGE230_ADAPTER_STRENGTH.md) · [本地核验](experiments/06_sgla_uav_tracking/results/stage230_local_validation_20261130.json)
 
 Stage-229真实UAV123结果已复核：91path等权native/pre/post AUC66.176229/66.173396/66.078547，主post−native−.097683、名义CI[−.230614,+.036026]、42正49负，跨域正增益未建立。post−pre−.094849、CI[−.139279,−.051058]、28正62负1平，四模型对pre均负。序列等权同方向，原生含首帧66.514288对齐旧66.5143。11表与1107摘要全部汇总配对复算差0、8权重来源精确。保留VisDrone收益与228成本事实，不能称通用定位改进；未设非劣，不把跨零解释等效。以下待运行描述为历史。[完整复核](experiments/06_sgla_uav_tracking/STAGE229_RESULTS_REVIEW.md) · [机器记录](experiments/06_sgla_uav_tracking/results/stage229_review_audit_20261130.json)
